@@ -226,6 +226,32 @@ button{font:inherit;color:inherit}
 .nav button span{font-size:21px;filter:grayscale(1);opacity:.55;transition:.2s}
 .nav button.on{background:var(--soft);color:var(--tomato)}
 .nav button.on span{filter:none;opacity:1;transform:translateY(-1px)}
+/* dziś polecane */
+.today{margin:14px 0 0;padding:0 16px}
+.today h3{font-family:'Bricolage Grotesque';font-size:17px;margin:0 2px 8px;display:flex;align-items:center;gap:6px}
+.trow{display:flex;gap:10px;overflow-x:auto;margin:0 -16px;padding:2px 16px 6px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.trow::-webkit-scrollbar{display:none}
+.tcard{flex:0 0 78%;max-width:320px;scroll-snap-align:start;border-radius:20px;padding:14px;color:#fff;background:linear-gradient(135deg,#d93a22,#f48a22);box-shadow:0 10px 22px rgba(232,69,44,.28);cursor:pointer;position:relative;overflow:hidden}
+.tcard::after{content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.12)}
+.tcard.frog{background:linear-gradient(135deg,#1f9d3a,#68c95a)}
+.tcard small{font-size:11.5px;font-weight:700;opacity:.9;text-transform:uppercase;letter-spacing:.05em}
+.tcard b{display:block;font-family:'Bricolage Grotesque';font-size:18px;margin:2px 0 4px}
+.tcard p{margin:0;font-size:13.5px;line-height:1.35;opacity:.95}
+.tcard .pr{display:inline-block;margin-top:8px;background:#fff;color:#c2361d;font-weight:800;font-size:13px;padding:4px 10px;border-radius:10px}
+.tcard.frog .pr{color:#1f7a32}
+.tag.me{background:rgba(18,160,102,.12);color:var(--mint)}
+.dist{font-weight:700;color:var(--ink)}
+/* moje notatki */
+.mine .visit{width:100%;margin-bottom:10px}
+.rate{display:flex;gap:4px;margin:4px 0 10px}
+.rate button{border:0;background:none;font-size:26px;cursor:pointer;filter:grayscale(1);opacity:.3;padding:0}
+.rate button.on{filter:none;opacity:1}
+.mine textarea{width:100%;min-height:64px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:14.5px;padding:10px 12px;resize:vertical}
+.vlist{font-size:12.5px;color:var(--muted);margin-top:8px}
+.sh-acts.four{grid-template-columns:repeat(4,1fr)}
+.winacts{display:flex;gap:8px;margin:10px 0 0}
+.toast{position:fixed;left:50%;bottom:100px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:11px 16px;border-radius:14px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:40;max-width:88vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
 .foot{color:var(--muted);font-size:11px;text-align:center;padding:22px 24px 0;line-height:1.6}
 .foot button{border:0;background:none;color:var(--tomato);font-size:11px;font-weight:700;cursor:pointer;text-decoration:underline}
 </style>
@@ -268,10 +294,12 @@ button{font:inherit;color:inherit}
       </div>
       <div class="chips" id="chips"></div>
     </div>
+    <div class="today" id="today"></div>
     <div class="head">
       <h2 id="title">Wszystkie miejsca</h2>
       <label class="sort"><select id="sort">
         <option value="open">Otwarte najpierw</option>
+        <option value="near">📍 Najbliżej mnie</option>
         <option value="late">Najdłużej otwarte</option>
         <option value="az">Alfabetycznie</option>
       </select></label>
@@ -314,6 +342,7 @@ button{font:inherit;color:inherit}
     <div class="opts">
       <div class="opt on" id="rOpen">Tylko otwarte<div class="sw"></div></div>
       <div class="opt" id="rFav">Tylko ulubione<div class="sw"></div></div>
+      <div class="opt on" id="rRecent" style="grid-column:1/3">Pomiń knajpy, gdzie jadłem w ostatnie 3 dni<div class="sw"></div></div>
     </div>
     <div class="chips wchips" id="wChips"></div>
     <div class="list" id="wResult"></div>
@@ -335,6 +364,7 @@ button{font:inherit;color:inherit}
 <div class="scrim" id="scrim"></div>
 <div class="sheet" id="sheet"><div class="grab"></div><div class="sh-scroll" id="shBody"></div></div>
 <canvas id="confetti"></canvas>
+<div class="toast" id="toast"></div>
 
 <script>
 /* ================= DANE =================
@@ -445,6 +475,23 @@ const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(k)||"null");re
 let favs=store.get("jw-favs",null);if(!Array.isArray(favs))favs=KNAJPY.filter(p=>p.fav).map(p=>p.n);
 let hidden=store.get("jw-hidden",[]);if(!Array.isArray(hidden))hidden=[];
 const saveFavs=()=>store.set("jw-favs",favs);
+let me=store.get("jw-me",{});if(!me||typeof me!=="object")me={};
+const saveMe=()=>store.set("jw-me",me);
+const meOf=n=>me[n]||(me[n]={v:[],r:0,note:""});
+const daysAgo=d=>Math.round((new Date(ymd())-new Date(d))/864e5);
+const lastVisit=n=>{const v=(me[n]&&me[n].v)||[];return v.length?v[v.length-1]:null};
+let myPos=store.get("jw-pos",null);
+const km=(a,b)=>{const R=6371,r=x=>x*Math.PI/180,dLa=r(b[0]-a[0]),dLo=r(b[1]-a[1]);const h=Math.sin(dLa/2)**2+Math.cos(r(a[0]))*Math.cos(r(b[0]))*Math.sin(dLo/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
+const distOf=p=>myPos&&p.g?km(myPos,p.g):null;
+const fmtKm=d=>d<1?Math.round(d*1000/10)*10+" m":d.toFixed(1).replace(".",",")+" km";
+function toast(t){const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),2600)}
+function locate(cb){
+  if(!navigator.geolocation){toast("Ten telefon nie udostępnia lokalizacji");return cb(false)}
+  toast("📍 Szukam, gdzie jesteś…");
+  navigator.geolocation.getCurrentPosition(pos=>{myPos=[pos.coords.latitude,pos.coords.longitude];store.set("jw-pos",myPos);toast("📍 Mam! Sortuję od najbliższej");cb(true)},
+    ()=>{toast("Brak dostępu do lokalizacji – zezwól w ustawieniach");cb(false)},{enableHighAccuracy:true,timeout:10000,maximumAge:120000});
+}
+const waLink=t=>"https://wa.me/?text="+encodeURIComponent(t);
 let mode="all",cat="wszystko";
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -475,6 +522,7 @@ function sortList(v){
   const s=$("sort").value,f=p=>favs.includes(p.n)?0:1,z=p=>p.t==="zabka"?0:1;
   return v.sort((a,b)=>{
     if(s==="az")return a.n.localeCompare(b.n,"pl");
+    if(s==="near"){const da=distOf(a)??1e9,db=distOf(b)??1e9;return (isOpen(b.st)?1:0)-(isOpen(a.st)?1:0)||da-db}
     if(s==="late"){const ca=isOpen(a.st)?a.st.close:-1,cb=isOpen(b.st)?b.st.close:-1;return cb-ca||a.st.rank-b.st.rank||a.n.localeCompare(b.n,"pl")}
     return a.st.rank-b.st.rank||z(a)-z(b)||f(a)-f(b)||(a.st.next||0)-(b.st.next||0)||a.n.localeCompare(b.n,"pl");
   });
@@ -482,12 +530,13 @@ function sortList(v){
 function card(p,i,extra=""){
   const st=p.st||status(p),fv=favs.includes(p.n),c=CAT[p.t]||CAT.wszystko,fr=p.t==="zabka";
   const prog=isOpen(st)?`<div class="bar-time"><b style="width:${st.pct}%"></b></div>`:"";
-  const tags=[dtOn(p)?`<span class="tag dt">🔥 ${esc(p.dt.l||"Danie tygodnia")}${p.dt.cena?" · "+esc(p.dt.cena):""}</span>`:"",p.m?`<span class="tag menu">📋 Menu ${p.m.length} pozycji</span>`:"",fr?`<span class="tag" style="background:#d5f5d9;color:#1f7a32">od ${fmt(p.night[0])} do ${fmt(p.night[1])} 😏</span>`:""].join("");
+  const lv=lastVisit(p.n),myr=(me[p.n]||{}).r;
+  const tags=[lv!=null?`<span class="tag me">✅ ${daysAgo(lv)===0?"byłeś dziś":daysAgo(lv)===1?"byłeś wczoraj":"byłeś "+daysAgo(lv)+" dni temu"}</span>`:"",myr?`<span class="tag me">${"★".repeat(myr)} twoja ocena</span>`:"",dtOn(p)?`<span class="tag dt">🔥 ${esc(p.dt.l||"Danie tygodnia")}${p.dt.cena?" · "+esc(p.dt.cena):""}</span>`:"",p.m?`<span class="tag menu">📋 Menu ${p.m.length} pozycji</span>`:"",fr?`<span class="tag" style="background:#d5f5d9;color:#1f7a32">od ${fmt(p.night[0])} do ${fmt(p.night[1])} 😏</span>`:""].join("");
   return `<div class="card ${st.s==="closed"?"closed":""} ${fr?"frog":""} ${extra}" data-open="${esc(p.n)}" style="animation-delay:${Math.min(i,12)*22}ms">
     <div class="tile" style="background:${c.c}">${c.e}</div>
     <div>
       <div class="name">${esc(p.n)}</div>
-      <div class="sub">${esc(p.k)} · ${esc(p.a)}</div>
+      <div class="sub">${distOf(p)!=null?`<span class="dist">📍 ${fmtKm(distOf(p))}</span> · `:""}${esc(p.k)} · ${esc(p.a)}</div>
       ${tags?`<div class="tags">${tags}</div>`:""}
       ${dtOn(p)?`<div class="dtline">${esc(p.dt.t)}</div>`:""}
       <div class="status"><span class="pill ${st.s}"><i></i>${st.t}</span>${prog}</div>
@@ -513,7 +562,9 @@ function render(){
     html=`<div class="empty"><b>${mode==="open"?"😴":mode==="fav"?"⭐":"🥲"}</b>${
       mode==="open"?"Teraz nic tu nie jest otwarte.<br>Zajrzyj do zakładki „Wszystkie”.":
       mode==="fav"?"Nie masz tu jeszcze ulubionych.<br>Kliknij gwiazdkę przy knajpie.":"Nic nie pasuje do wyszukiwania."}</div>`;
-  }else if($("sort").value==="az"){
+  }else if($("sort").value==="az"||$("sort").value==="near"){
+    if($("sort").value==="near"){const op=v.filter(p=>isOpen(p.st)),rest=v.filter(p=>!isOpen(p.st));let i=0;
+      html=(op.length?`<div class="sec"><span class="dot" style="background:var(--mint)"></span>Otwarte – najbliżej · ${op.length}</div>`+op.map(p=>card(p,i++)).join(""):"")+(rest.length?`<div class="sec"><span class="dot" style="background:var(--closed)"></span>Teraz zamknięte · ${rest.length}</div>`+rest.map(p=>card(p,i++)).join(""):"")}else
     html=v.map(card).join("");
   }else{
     const groups=[["Otwarte","var(--mint)",p=>p.st.s==="open"],["Zamyka się wkrótce","var(--amber)",p=>p.st.s==="soon"],["Godziny nieznane","var(--muted)",p=>p.st.s==="unk"],["Zamknięte","var(--closed)",p=>p.st.s==="closed"]];
@@ -523,6 +574,10 @@ function render(){
       html+=`<div class="sec"><span class="dot" style="background:${col}"></span>${l} · ${g.length}</div>`+g.map(p=>card(p,i++)).join("")}
   }
   $("list").innerHTML=html;
+  const tod=visibleAll().filter(p=>dtOn(p)||(p.t==="zabka"&&nightOK(p)));
+  $("today").innerHTML=(mode!=="fav"&&!$("q").value&&cat==="wszystko"&&tod.length)?`<h3>🔥 Dziś polecane</h3><div class="trow">${tod.map(p=>{
+    const fr=p.t==="zabka",st=status(p);
+    return `<div class="tcard ${fr?"frog":""}" data-open="${esc(p.n)}"><small>${fr?"🐸 tylko teraz":esc(p.dt.l||"Danie tygodnia")} · ${st.t}</small><b>${esc(p.n.replace(/ \(.*\)/,""))}</b><p>${esc(fr?"Pizza Książula – Fat Peppa albo Fat Cheese":p.dt.t)}</p>${(fr?"24,99 zł":p.dt.cena)?`<span class="pr">${esc(fr?"24,99 zł":p.dt.cena)}</span>`:""}</div>`}).join("")}</div>`:"";
   hud();
   if(dataDate)$("dataInfo").textContent="Dane z "+dataDate.split("-").reverse().join(".");
   $("hiddenInfo").innerHTML=hidden.length?`Ukryte jako zamknięte: ${hidden.length} · <button id="unhide">pokaż je z powrotem</button>`:"";
@@ -572,15 +627,27 @@ function openSheet(n){
       <button class="sh-x" id="shX" aria-label="Zamknij">✕</button>
     </div>
     <div class="status"><span class="pill ${st.s}"><i></i>${st.t}</span><button class="star ${fv?"on":""}" data-n="${esc(p.n)}" style="margin-left:auto">⭐</button></div>
-    <div class="sh-acts">
+    <div class="sh-acts four">
       <a class="btn hot" href="${gnav(p)}" target="_blank" rel="noopener">${ICON.nav}Prowadź</a>
       ${p.tel?`<a class="btn" href="${telHref(p)}">${ICON.tel}${p.tel}</a>`:`<span class="btn" style="opacity:.45">${ICON.tel}brak tel.</span>`}
       ${p.glovo?`<a class="btn" href="https://glovoapp.com/pl/pl/wagrowiec/stores/${p.glovo}" target="_blank" rel="noopener">${ICON.bag}Zamów</a>`:`<a class="btn" href="${gmaps(p)}" target="_blank" rel="noopener">${ICON.map}Mapa</a>`}
+      <a class="btn" href="${waLink(`🍽️ Może ${p.n.replace(/ \(.*\)/,"")}? ${p.a}, Wągrowiec${dtOn(p)?`\n🔥 ${p.dt.l||"Danie tygodnia"}: ${p.dt.t}${p.dt.cena?" – "+p.dt.cena:""}`:""}\n${st.t}\n${gnav(p)}`)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"/></svg>Wyślij</a>
     </div>
     ${dtOn(p)?`<div class="box dtbox"><h4>🔥 ${esc(p.dt.l||"Danie tygodnia")} <small>${p.dt.od?(p.dt.od===p.dt.do?"dziś, "+dmy(p.dt.od):dmy(p.dt.od)+"–"+dmy(p.dt.do)):""}${p.dt.src?" · "+esc(p.dt.src):""}</small></h4><div class="dttxt">${esc(p.dt.t)}</div>${p.dt.cena?`<div class="mrow"><span>Cena</span><b>${esc(p.dt.cena)}</b></div>`:""}</div>`:""}
     ${menu}${hrs}
+    <div class="box mine"><h4>📝 Moje <small>zapisane tylko na tym telefonie</small></h4>
+      <button class="btn hot visit" id="shVisit">✅ Jadłem tu dziś</button>
+      <div class="sub" style="margin-top:2px">Twoja ocena:</div>
+      <div class="rate" id="shRate">${[1,2,3,4,5].map(i=>`<button data-r="${i}" class="${(me[p.n]||{}).r>=i?"on":""}">⭐</button>`).join("")}</div>
+      <textarea id="shNote" placeholder="Notatka, np. „brać kurachrupa”, „długo się czeka”…">${esc((me[p.n]||{}).note||"")}</textarea>
+      <div class="vlist" id="shVis"></div>
+    </div>
     ${p.t==="zabka"?"":`<button class="hide-btn" id="shHide">🚫 Ten lokal jest zamknięty na stałe – ukryj go</button>`}`;
   $("shX").onclick=closeSheet;
+  const visTxt=()=>{const v=(me[p.n]||{}).v||[];$("shVis").textContent=v.length?`Byłeś tu ${v.length}× · ostatnio ${v.slice(-3).reverse().map(dmy).join(", ")}`:"Jeszcze nie zaznaczyłeś wizyty."};visTxt();
+  $("shVisit").onclick=()=>{const m=meOf(p.n);if(m.v[m.v.length-1]!==ymd())m.v.push(ymd());saveMe();visTxt();render();toast("✅ Zapisane! Koło pominie to miejsce przez 3 dni")};
+  $("shRate").querySelectorAll("button").forEach(b=>b.onclick=()=>{const m=meOf(p.n),r=+b.dataset.r;m.r=m.r===r?0:r;saveMe();$("shRate").querySelectorAll("button").forEach(x=>x.classList.toggle("on",+x.dataset.r<=m.r));render()});
+  $("shNote").oninput=e=>{meOf(p.n).note=e.target.value;saveMe()};
   if($("shHide"))$("shHide").onclick=()=>{hidden=[...new Set([...hidden,p.n])];store.set("jw-hidden",hidden);closeSheet();chips();render();refreshViews()};
   $("sheet").classList.add("on");$("scrim").classList.add("on");document.body.classList.add("lock");
   $("shBody").scrollTop=0;
@@ -690,8 +757,8 @@ opt($("mOpen"),drawMap);
 const WCOL=[["#ff7a59","#ffb199"],["#ffc93c","#ffe39a"],["#4cc38a","#a6ecc8"],["#4aa8ff","#a9d5ff"],["#ff6fae","#ffb6d6"],["#ff9f43","#ffd0a1"],["#9b7bff","#cdbdff"],["#2ec4b6","#9be8df"],["#ff5d5d","#ffb0b0"],["#7bc043","#c2e6a3"],["#f9a03f","#fcd29f"],["#5c7cfa","#b3c2ff"],["#e64980","#f7a8c8"],["#20c997","#9aeccf"]];
 let wCat="wszystko",wPool=[],wAngle=0,spinning=false,lastSeg=-1;
 function wheelPool(){
-  const ro=$("rOpen").classList.contains("on"),rf=$("rFav").classList.contains("on");
-  return visibleAll().map(p=>({...p,st:status(p)})).filter(p=>(!ro||isOpen(p.st))&&(!rf||favs.includes(p.n))&&(wCat==="wszystko"||p.t===wCat));
+  const ro=$("rOpen").classList.contains("on"),rf=$("rFav").classList.contains("on"),rr=$("rRecent").classList.contains("on");
+  return visibleAll().map(p=>({...p,st:status(p)})).filter(p=>(!ro||isOpen(p.st))&&(!rf||favs.includes(p.n))&&(wCat==="wszystko"||p.t===wCat)&&(!rr||lastVisit(p.n)==null||daysAgo(lastVisit(p.n))>3));
 }
 function wheelChips(){
   const vis=visibleAll();
@@ -757,13 +824,16 @@ $("hub").onclick=()=>{
     if(t<1){requestAnimationFrame(frame);return}
     spinning=false;$("hub").disabled=false;$("stage").classList.remove("spinning");
     const p=wPool[win];
-    $("wResult").innerHTML=`<div class="winlabel">🎉 Dziś jesz w: ${esc(p.n.replace(/ \(.*\)/,""))}!</div>`+card({...p,st:status(p)},0,"win");
+    const nm=p.n.replace(/ \(.*\)/,"");
+    $("wResult").innerHTML=`<div class="winlabel">🎉 Dziś jesz w: ${esc(nm)}!</div>`+card({...p,st:status(p)},0,"win")+
+      `<div class="winacts"><button class="btn hot" id="wGo">✅ Idę tam!</button><a class="btn" href="${waLink(`🎡 Koło fortuny wylosowało: ${nm}! (${p.a}, Wągrowiec)\n${status(p).t}\nIdziemy? ${gnav(p)}`)}" target="_blank" rel="noopener">📤 Wyślij ekipie</a></div>`;
+    $("wGo").onclick=()=>{const m=meOf(p.n);if(m.v[m.v.length-1]!==ymd())m.v.push(ymd());saveMe();render();toast("✅ Smacznego! Zapisałem wizytę");$("wGo").textContent="✅ Zapisane";$("wGo").disabled=true};
     confetti();
     try{navigator.vibrate&&navigator.vibrate([30,40,60])}catch(e){}
     setTimeout(()=>$("wResult").scrollIntoView({behavior:"smooth",block:"nearest"}),250);
   })(t0);
 };
-opt($("rOpen"),buildWheel);opt($("rFav"),buildWheel);
+opt($("rOpen"),buildWheel);opt($("rFav"),buildWheel);opt($("rRecent"),buildWheel);
 
 /* konfetti */
 function confetti(){
@@ -790,7 +860,9 @@ document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>{
 });
 $("q").oninput=()=>{$("clr").classList.toggle("on",!!$("q").value);chips();render()};
 $("clr").onclick=e=>{e.preventDefault();$("q").value="";$("clr").classList.remove("on");chips();render()};
-$("sort").onchange=render;
+let prevSort="open";
+$("sort").onchange=()=>{const s=$("sort").value;if(s==="near"&&!myPos){locate(ok=>{if(!ok)$("sort").value=prevSort;prevSort=$("sort").value;render()});return}
+  if(s==="near")locate(()=>render());prevSort=s;render()};
 const bar=$("bar");addEventListener("scroll",()=>bar.classList.toggle("stuck",scrollY>100),{passive:true});
 
 /* baner „pobierz apkę” – nie pokazuj w samej apce */
