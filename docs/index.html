@@ -513,7 +513,8 @@ let KNAJPY=[
    m:[["Frytki","10,00 zł"],["Hamburger","20,00 zł"],["Grochówka wiejska","20,00 zł"],["Flaki domowe","20,00 zł"],["Fasolka po bretońsku","20,00 zł"],["Golonka pieczona / po bawarsku","30,00 zł"],["Zestaw z kurczakiem","33,00 zł"],["Bigos domowy","35,00 zł"],["Kurczak z rożna","46,00 zł"]]},
   {n:"Domowy Talerz",t:"obiady",k:"obiady na wynos",a:"ul. Rogozińska 51",tel:"",h:null,g:[52.80585,17.17986],glovo:"domowy-talerz-wag",
    m:[["Zupa krem","12,00 zł"],["Kotlet schabowy","35,00 zł"],["Ryba smażona","35,00 zł"]]},
-  {n:"Kraina Urwisa – Pizzeria Napoletana",t:"pizza",k:"pizza neapolitańska, sala zabaw, kręgle",a:"ul. Kcyńska 108",tel:"500 751 607",h:D("13-20","13-20","13-20","13-20","13-21","11-21","11-20"),g:[52.82288,17.23030]},
+  {n:"Kraina Urwisa – Pizzeria Napoletana",t:"pizza",k:"pizza neapolitańska, sala zabaw, kręgle",a:"ul. Kcyńska 108",tel:"500 751 607",h:D("13-20","13-20","13-20","13-20","13-21","11-21","11-20"),g:[52.82288,17.23030],
+   dt:{l:"Wtorkowa promocja",t:"Każda pizza za 30 zł",cena:"30 zł",dni:[1]}},
   {n:"Kawałek Szczęścia",t:"pizza",k:"pizza",a:"ul. Mikołajczyka 62",tel:"725 611 312",h:ALL("12-22"),g:[52.80969,17.22603]},
   {n:"Pizzeria Tanzo",t:"pizza",k:"pizza, burgery, kebab",a:"Rynek 7",tel:"511 817 707",h:D("12-22","12-22","12-22","12-22","12-22","12-22","13-22"),g:[52.80669,17.19965]},
   {n:"Pizzeria Mexicana",t:"pizza",k:"pizza",a:"ul. Rgielska 2",tel:"67 262 26 41",h:D("12-21","12-21","12-21","12-21","12-22","12-22","12-21"),g:[52.81488,17.21735]},
@@ -577,7 +578,8 @@ function status(p,now=new Date()){
   return{s:"closed",t:"Zamknięte",rank:3,next:1e9};
 }
 const ymd=(d=new Date())=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
-const dtOn=p=>p.dt&&p.dt.t&&(!p.dt.od||ymd()>=p.dt.od)&&(!p.dt.do||ymd()<=p.dt.do);
+const dtOn=p=>p.dt&&p.dt.t&&(!p.dt.od||ymd()>=p.dt.od)&&(!p.dt.do||ymd()<=p.dt.do)&&(!p.dt.dni||p.dt.dni.includes((new Date().getDay()+6)%7));
+const DNI_CO=["co poniedziałek","co wtorek","co środę","co czwartek","co piątek","co sobotę","co niedzielę"];
 const dmy=x=>x?x.split("-").reverse().slice(0,2).join("."):"";
 const isOpen=st=>st.s==="open"||st.s==="soon";
 const nightOK=p=>!p.night||(nowMin()>=p.night[0]&&nowMin()<p.night[1]);
@@ -746,7 +748,7 @@ function openSheet(n){
       ${p.glovo?`<a class="btn" href="https://glovoapp.com/pl/pl/wagrowiec/stores/${p.glovo}" target="_blank" rel="noopener">${ICON.bag}Zamów</a>`:`<a class="btn" href="${gmaps(p)}" target="_blank" rel="noopener">${ICON.map}Mapa</a>`}
       <a class="btn" href="${waLink(`🍽️ Może ${p.n.replace(/ \(.*\)/,"")}? ${p.a}, Wągrowiec${dtOn(p)?`\n🔥 ${p.dt.l||"Danie tygodnia"}: ${p.dt.t}${p.dt.cena?" – "+p.dt.cena:""}`:""}\n${st.t}\n${gnav(p)}`)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"/></svg>Wyślij</a>
     </div>
-    ${dtOn(p)?`<div class="box dtbox"><h4>🔥 ${esc(p.dt.l||"Danie tygodnia")} <small>${p.dt.od?(p.dt.od===p.dt.do?"dziś, "+dmy(p.dt.od):dmy(p.dt.od)+"–"+dmy(p.dt.do)):""}${p.dt.src?" · "+esc(p.dt.src):""}</small></h4><div class="dttxt">${esc(p.dt.t)}</div>${p.dt.cena?`<div class="mrow"><span>Cena</span><b>${esc(p.dt.cena)}</b></div>`:""}</div>`:""}
+    ${dtOn(p)?`<div class="box dtbox"><h4>🔥 ${esc(p.dt.l||"Danie tygodnia")} <small>${p.dt.dni?p.dt.dni.map(d=>DNI_CO[d]).join(", "):p.dt.od?(p.dt.od===p.dt.do?"dziś, "+dmy(p.dt.od):dmy(p.dt.od)+"–"+dmy(p.dt.do)):""}${p.dt.src?" · "+esc(p.dt.src):""}</small></h4><div class="dttxt">${esc(p.dt.t)}</div>${p.dt.cena?`<div class="mrow"><span>Cena</span><b>${esc(p.dt.cena)}</b></div>`:""}</div>`:""}
     ${menu}${hrs}
     <div class="box mine"><h4>📝 Moje <small>zapisane tylko na tym telefonie</small></h4>
       <button class="btn hot visit" id="shVisit">✅ Jadłem tu dziś</button>
