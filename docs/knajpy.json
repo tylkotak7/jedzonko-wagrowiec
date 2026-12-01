@@ -1,6 +1,6 @@
 {
  "zaktualizowano": "2026-12-01",
- "info": "Lista knajp do apki Jedzonko Wągrowiec. h = godziny [pon..nd], \"x\" = zamknięte, null = brak danych; m = menu [nazwa, cena]; glovo = adres sklepu w Glovo.",
+ "info": "Lista knajp do apki Jedzonko Wągrowiec. h = godziny [pon..nd], \"x\" = zamknięte, null = brak danych; m = menu [nazwa, cena]; glovo = adres sklepu w Glovo. dt = danie tygodnia/dnia {t: opis, od, do: daty RRRR-MM-DD, cena?: tekst, src?: skąd}.",
  "knajpy": [
   {
    "n": "RejaNo1",
@@ -99,7 +99,13 @@
     17.20098
    ],
    "fav": 1,
-   "glovo": "luka-bistroburger-bar-wag"
+   "glovo": "luka-bistroburger-bar-wag",
+   "dt": {
+    "t": "Gnocchi z kurczakiem, sos toskański, szpinak, rukola, suszone pomidory, parmezan",
+    "od": "2026-11-30",
+    "do": "2026-12-06",
+    "src": "Facebook LUKA"
+   }
   },
   {
    "n": "Chrupiąca Przystań (Kebab u Werki)",

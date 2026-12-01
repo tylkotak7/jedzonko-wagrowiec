@@ -95,6 +95,10 @@ button{font:inherit;color:inherit}
 .sub{color:var(--muted);font-size:13px;margin-top:2px}
 .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
 .tag{font-size:11px;font-weight:700;padding:3px 8px;border-radius:8px;background:var(--soft);color:var(--muted)}
+.tag.dt{background:linear-gradient(135deg,var(--tomato),var(--orange));color:#fff}
+.dtline{font-size:13.5px;margin-top:6px;line-height:1.35;padding:8px 10px;border-radius:12px;background:color-mix(in srgb,var(--orange) 12%,var(--card));border-left:3px solid var(--orange)}
+.dtbox{border:2px solid var(--orange);background:color-mix(in srgb,var(--orange) 8%,var(--card))}
+.dttxt{font-size:15.5px;font-weight:600;line-height:1.4}
 .tag.menu{background:#fff1d6;color:#9a6200}
 @media (prefers-color-scheme:dark){.tag.menu{background:#3a2b12;color:#ffc861}}
 .star{border:0;background:none;cursor:pointer;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:20px;filter:grayscale(1);opacity:.3;transition:.15s}
@@ -343,7 +347,8 @@ let KNAJPY=[
   {n:"RejaNo1",t:"restauracja",k:"kuchnia europejska",a:"ul. Reja 1",tel:"502 913 568",h:D("11-22","11-22","11-22","11-22","11-24","11-24","11-22"),g:[52.81676,17.20391],fav:1,glovo:"rejano1-wag",
    m:[["Bulion wołowy","31,20 zł"],["Pierogi ruskie (10 szt.)","32,50 zł"],["Pierogi z pieczonym łososiem (10 szt.)","41,60 zł"],["Tatar wołowy ręcznie siekany","46,80 zł"],["Sałata Cezar","48,10 zł"],["Krewetki z chorizo","49,40 zł"],["Szaszłyk z kurczaka","62,40 zł"],["Udon","62,40 zł"],["Sznycel z indyka","70,20 zł"],["Łosoś na makaronie pappardelle","81,90 zł"]]},
   {n:"Hotel i Restauracja Jamajka",t:"restauracja",k:"kuchnia polska",a:"ul. Kcyńska 129",tel:"67 268 58 60",h:null,g:[52.82549,17.23346],fav:1},
-  {n:"LUKA Bistro & Burger Bar",t:"burgery",k:"burgery, bistro",a:"ul. Kościuszki 49a",tel:"511 969 675",h:ALL("12-21"),g:[52.81711,17.20098],fav:1,glovo:"luka-bistroburger-bar-wag"},
+  {n:"LUKA Bistro & Burger Bar",t:"burgery",k:"burgery, bistro",a:"ul. Kościuszki 49a",tel:"511 969 675",h:ALL("12-21"),g:[52.81711,17.20098],fav:1,glovo:"luka-bistroburger-bar-wag",
+   dt:{t:"Gnocchi z kurczakiem, sos toskański, szpinak, rukola, suszone pomidory, parmezan",od:"2026-11-30",do:"2026-12-06",src:"Facebook LUKA"}},
   {n:"Chrupiąca Przystań (Kebab u Werki)",t:"kebab",k:"kebab, zapiekanki",a:"ul. Straszewska 40",tel:"663 352 688",h:D("x","12-19","12-19","12-19","12-20","12-20","12-19"),g:[52.80412,17.22199],fav:1},
   {n:"Gang Burger",t:"burgery",k:"burgery smash",a:"ul. Reja 59 (parking Twój Market)",tel:"",h:ALL("12-20"),g:[52.81795,17.21115]},
   {n:"McDonald's",t:"burgery",k:"fast food, McDrive",a:"ul. 11 Listopada 18",tel:"694 496 007",h:D("6-24","6-24","6-24","6-24","6-2","6-2","6-24"),g:[52.80835,17.23166],glovo:"mcdonalds-wag",
@@ -428,6 +433,9 @@ function status(p,now=new Date()){
   for(let i=1;i<=7;i++){const n=span(p.h[(d+i)%7]);if(n)return{s:"closed",t:`Otwiera ${i===1?"jutro":DNI[(d+i)%7]} o ${fmt(n[0])}`,rank:3,next:i*1440+n[0]-m}}
   return{s:"closed",t:"Zamknięte",rank:3,next:1e9};
 }
+const ymd=(d=new Date())=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const dtOn=p=>p.dt&&p.dt.t&&(!p.dt.od||ymd()>=p.dt.od)&&(!p.dt.do||ymd()<=p.dt.do);
+const dmy=x=>x?x.split("-").reverse().slice(0,2).join("."):"";
 const isOpen=st=>st.s==="open"||st.s==="soon";
 const nightOK=p=>!p.night||(nowMin()>=p.night[0]&&nowMin()<p.night[1]);
 
@@ -458,7 +466,7 @@ function base(){
   const q=norm($("q").value);
   return visibleAll().map(p=>({...p,st:status(p)})).filter(p=>{
     if(cat!=="wszystko"&&p.t!==cat)return false;
-    if(q&&!norm(p.n+" "+p.k+" "+p.a+" "+(CAT[p.t]?.l||"")+" "+(p.m||[]).map(x=>x[0]).join(" ")).includes(q))return false;
+    if(q&&!norm(p.n+" "+p.k+" "+p.a+" "+(CAT[p.t]?.l||"")+" "+(p.m||[]).map(x=>x[0]).join(" ")+" "+(dtOn(p)?p.dt.t:"")).includes(q))return false;
     return true;
   });
 }
@@ -473,13 +481,14 @@ function sortList(v){
 function card(p,i,extra=""){
   const st=p.st||status(p),fv=favs.includes(p.n),c=CAT[p.t]||CAT.wszystko,fr=p.t==="zabka";
   const prog=isOpen(st)?`<div class="bar-time"><b style="width:${st.pct}%"></b></div>`:"";
-  const tags=[p.m?`<span class="tag menu">📋 Menu ${p.m.length} pozycji</span>`:"",fr?`<span class="tag" style="background:#d5f5d9;color:#1f7a32">od ${fmt(p.night[0])} do ${fmt(p.night[1])} 😏</span>`:""].join("");
+  const tags=[dtOn(p)?`<span class="tag dt">🔥 Danie tygodnia</span>`:"",p.m?`<span class="tag menu">📋 Menu ${p.m.length} pozycji</span>`:"",fr?`<span class="tag" style="background:#d5f5d9;color:#1f7a32">od ${fmt(p.night[0])} do ${fmt(p.night[1])} 😏</span>`:""].join("");
   return `<div class="card ${st.s==="closed"?"closed":""} ${fr?"frog":""} ${extra}" data-open="${esc(p.n)}" style="animation-delay:${Math.min(i,12)*22}ms">
     <div class="tile" style="background:${c.c}">${c.e}</div>
     <div>
       <div class="name">${esc(p.n)}</div>
       <div class="sub">${esc(p.k)} · ${esc(p.a)}</div>
       ${tags?`<div class="tags">${tags}</div>`:""}
+      ${dtOn(p)?`<div class="dtline">${esc(p.dt.t)}</div>`:""}
       <div class="status"><span class="pill ${st.s}"><i></i>${st.t}</span>${prog}</div>
     </div>
     <button class="star ${fv?"on":""}" data-n="${esc(p.n)}" aria-label="Ulubione">⭐</button>
@@ -567,6 +576,7 @@ function openSheet(n){
       ${p.tel?`<a class="btn" href="${telHref(p)}">${ICON.tel}${p.tel}</a>`:`<span class="btn" style="opacity:.45">${ICON.tel}brak tel.</span>`}
       ${p.glovo?`<a class="btn" href="https://glovoapp.com/pl/pl/wagrowiec/stores/${p.glovo}" target="_blank" rel="noopener">${ICON.bag}Zamów</a>`:`<a class="btn" href="${gmaps(p)}" target="_blank" rel="noopener">${ICON.map}Mapa</a>`}
     </div>
+    ${dtOn(p)?`<div class="box dtbox"><h4>🔥 Danie tygodnia <small>${p.dt.od?dmy(p.dt.od)+"–"+dmy(p.dt.do):""}${p.dt.src?" · "+esc(p.dt.src):""}</small></h4><div class="dttxt">${esc(p.dt.t)}</div>${p.dt.cena?`<div class="mrow"><span>Cena</span><b>${esc(p.dt.cena)}</b></div>`:""}</div>`:""}
     ${menu}${hrs}
     ${p.t==="zabka"?"":`<button class="hide-btn" id="shHide">🚫 Ten lokal jest zamknięty na stałe – ukryj go</button>`}`;
   $("shX").onclick=closeSheet;
