@@ -401,6 +401,11 @@ body{font-size:15px;-webkit-font-smoothing:antialiased}
 .mock.d{background:#121110;border-color:#2b2825}.mock.d .mh{background:#0e0d0c;border-bottom:1px solid #2b2825}.mock.d .mh i{background:#d93a22}.mock.d .mc{background:#1b1a18;border-color:#2b2825}.mock.d .mc i{background:#3a2a22}.mock.d .mc u{background:#4a4540}.mock.d .mn{border-color:#2b2825;background:#141312}
 .mock .ok{display:inline-block;height:6px;width:26px;border-radius:3px;background:#0f8a4f;margin-top:4px}
 .sp-go{width:100%;margin-top:16px;height:50px;border:0;border-radius:12px;background:#d93a22;color:#fff;font:600 16px Inter,sans-serif;cursor:pointer}
+
+/* pasek wyszukiwania chowa się przy przewijaniu w dół */
+.bar{transition:transform .25s ease,box-shadow .25s}
+.bar.hide{transform:translateY(calc(-100% - 12px))}
+.ver{display:block;margin-top:6px;opacity:.7}
 </style>
 </head>
 <body>
@@ -499,6 +504,7 @@ body{font-size:15px;-webkit-font-smoothing:antialiased}
   <div class="foot">
     <span id="dataInfo">Lista sprawdzona w listopadzie 2026</span> · godziny wg Map Google · menu i ceny z Glovo (w lokalu bywa taniej)<br>
     <span id="hiddenInfo"></span>
+    <span class="ver">Wersja apki: 01.12.2026 18:11</span>
   </div>
 
   <nav class="nav">
@@ -1043,7 +1049,11 @@ $("clr").onclick=e=>{e.preventDefault();$("q").value="";$("clr").classList.remov
 let prevSort="open";
 $("sort").onchange=()=>{const s=$("sort").value;if(s==="near"&&!myPos){locate(ok=>{if(!ok)$("sort").value=prevSort;prevSort=$("sort").value;render()});return}
   if(s==="near")locate(()=>render());prevSort=s;render()};
-const bar=$("bar");addEventListener("scroll",()=>bar.classList.toggle("stuck",scrollY>100),{passive:true});
+const bar=$("bar");let lastY=scrollY;
+addEventListener("scroll",()=>{const y=scrollY;bar.classList.toggle("stuck",y>100);
+  if(y>lastY+8&&y>260)bar.classList.add("hide");else if(y<lastY-8||y<200)bar.classList.remove("hide");
+  if(Math.abs(y-lastY)>8)lastY=y},{passive:true});
+$("q").addEventListener("focus",()=>bar.classList.remove("hide"));
 
 /* baner „pobierz apkę” – nie pokazuj w samej apce */
 const inApp=/JedzonkoApp/.test(navigator.userAgent);
