@@ -1236,12 +1236,20 @@
    "n": "KK Kartel Kebab",
    "t": "kebab",
    "k": "kebab, lawasz · Rogoźno (ok. 20 km)",
-   "a": "Rogoźno",
+   "a": "Rogoźno, ul. Kościuszki (obok ronda)",
    "tel": "",
-   "h": null,
+   "h": [
+    "12-20",
+    "12-20",
+    "12-20",
+    "12-20",
+    "12-20",
+    "12-20",
+    "12-20"
+   ],
    "g": [
-    52.7518,
-    16.9926
+    52.75186,
+    16.99261
    ],
    "m": [
     [
