@@ -364,6 +364,43 @@ body{font-size:15px;-webkit-font-smoothing:antialiased}
 .opt{border-radius:12px;font-weight:500}
 .mapctl button,.mapfilter .opt,.maplegend{box-shadow:0 2px 8px rgba(0,0,0,.15)}
 .foot{font-size:12px}
+
+/* ===== dwa wyglądy: jasny / ciemny ===== */
+:root[data-theme="dark"] .appbar{background:#0e0d0c;border-bottom:1px solid #2b2825}
+:root[data-theme="dark"] .ab-logo{background:#d93a22;color:#fff}
+:root[data-theme="dark"] .ab-live{background:#1f1d1b;color:#f3efea}
+:root[data-theme="dark"] .nav{background:#141312}
+:root[data-theme="dark"] .getapp{background:#1f1d1b}
+:root[data-theme="dark"] .getapp .go{color:#16120f}
+:root[data-theme="dark"] .tile{filter:saturate(.85) brightness(.92)}
+:root[data-theme="dark"] .star.on{background:none}
+:root[data-theme="dark"] .hub{box-shadow:0 0 0 6px #1b1a18,0 0 0 8px #2b2825,0 8px 20px rgba(0,0,0,.5)}
+.ab-skin{width:36px;height:36px;border-radius:10px;border:0;background:rgba(255,255,255,.18);color:#fff;display:grid;place-items:center;cursor:pointer;flex:0 0 36px}
+.ab-skin svg{width:19px;height:19px}
+:root[data-theme="dark"] .ab-skin{background:#1f1d1b}
+.skinpick{position:fixed;inset:0;z-index:50;background:rgba(10,8,6,.6);backdrop-filter:blur(4px);display:flex;align-items:flex-end;justify-content:center}
+.skinpick[hidden]{display:none}
+.sp-box{width:100%;max-width:480px;background:#fff;color:#16120f;border-radius:22px 22px 0 0;padding:22px 18px calc(22px + env(safe-area-inset-bottom))}
+.sp-box h2{font-family:'Inter Tight',Inter,sans-serif;font-size:24px;font-weight:800;letter-spacing:-.02em;margin:0 0 4px}
+.sp-box p{margin:0 0 16px;color:#6b6560;font-size:14px}
+.sp-opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sp-opt{border:2px solid #ebe7e3;border-radius:16px;padding:8px;background:none;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.sp-opt.on{border-color:#d93a22}
+.sp-opt b{display:block;font-size:15px;margin:8px 4px 2px}
+.sp-opt small{display:block;font-size:12px;color:#6b6560;margin:0 4px 4px}
+.mock{border-radius:10px;overflow:hidden;height:150px;display:flex;flex-direction:column;border:1px solid #ebe7e3}
+.mock .mh{height:26px;background:#d93a22;display:flex;align-items:center;gap:5px;padding:0 7px}
+.mock .mh i{width:12px;height:12px;border-radius:4px;background:#fff}
+.mock .mh u{height:5px;width:42px;border-radius:3px;background:#fff;opacity:.9}
+.mock .mb{flex:1;padding:7px;display:flex;flex-direction:column;gap:6px}
+.mock .mc{flex:1;border-radius:7px;border:1px solid;display:flex;gap:6px;padding:6px}
+.mock .mc i{width:20px;height:20px;border-radius:5px;flex:0 0 20px}
+.mock .mc u{display:block;height:5px;border-radius:3px;margin-top:3px}
+.mock .mn{height:18px;border-top:1px solid}
+.mock.l{background:#fff}.mock.l .mc{border-color:#ebe7e3}.mock.l .mc i{background:#ffe3d6}.mock.l .mc u{background:#d8d2cc}.mock.l .mn{border-color:#ebe7e3}
+.mock.d{background:#121110;border-color:#2b2825}.mock.d .mh{background:#0e0d0c;border-bottom:1px solid #2b2825}.mock.d .mh i{background:#d93a22}.mock.d .mc{background:#1b1a18;border-color:#2b2825}.mock.d .mc i{background:#3a2a22}.mock.d .mc u{background:#4a4540}.mock.d .mn{border-color:#2b2825;background:#141312}
+.mock .ok{display:inline-block;height:6px;width:26px;border-radius:3px;background:#0f8a4f;margin-top:4px}
+.sp-go{width:100%;margin-top:16px;height:50px;border:0;border-radius:12px;background:#d93a22;color:#fff;font:600 16px Inter,sans-serif;cursor:pointer}
 </style>
 </head>
 <body>
@@ -372,6 +409,7 @@ body{font-size:15px;-webkit-font-smoothing:antialiased}
     <div class="ab-logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v8M4.5 3v5a2.5 2.5 0 0 0 5 0V3M7 11v10M17 21V3c-2.5 1.5-3.5 4.5-3.5 8h3.5"/></svg></div>
     <div class="ab-t"><b id="abTitle">Jedzonko</b><small><span id="clock">--:--</span> · Wągrowiec</small></div>
     <div class="ab-live"><i></i><span id="abOpen">0</span>&nbsp;otwarte</div>
+    <button class="ab-skin" id="abSkin" aria-label="Zmień wygląd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
   </header>
 
 
@@ -475,6 +513,17 @@ body{font-size:15px;-webkit-font-smoothing:antialiased}
 <div class="sheet" id="sheet"><div class="grab"></div><div class="sh-scroll" id="shBody"></div></div>
 <canvas id="confetti"></canvas>
 <div class="toast" id="toast"></div>
+<div class="skinpick" id="skinpick" hidden>
+  <div class="sp-box">
+    <h2>Wybierz wygląd</h2>
+    <p>Zmienisz go później przyciskiem w górnym pasku.</p>
+    <div class="sp-opts">
+      <button class="sp-opt on" data-skin="light"><div class="mock l"><div class="mh"><i></i><u></u></div><div class="mb"><div class="mc"><i></i><div style="flex:1"><u style="width:70%"></u><u style="width:45%"></u><span class="ok"></span></div></div><div class="mc"><i></i><div style="flex:1"><u style="width:60%"></u><u style="width:40%"></u><span class="ok"></span></div></div></div><div class="mn"></div></div><b>Jasny</b><small>Biały, czytelny w dzień</small></button>
+      <button class="sp-opt" data-skin="dark"><div class="mock d"><div class="mh"><i></i><u></u></div><div class="mb"><div class="mc"><i></i><div style="flex:1"><u style="width:70%"></u><u style="width:45%"></u><span class="ok"></span></div></div><div class="mc"><i></i><div style="flex:1"><u style="width:60%"></u><u style="width:40%"></u><span class="ok"></span></div></div></div><div class="mn"></div></div><b>Ciemny</b><small>Czarny, wygodny wieczorem</small></button>
+    </div>
+    <button class="sp-go" id="spGo">Gotowe</button>
+  </div>
+</div>
 
 <script>
 /* ================= DANE =================
@@ -732,7 +781,7 @@ function openSheet(n){
       ${p.glovo?`<div class="note">To wybrane pozycje. Pełne menu: <a href="https://glovoapp.com/pl/pl/wagrowiec/stores/${p.glovo}" target="_blank" rel="noopener" style="color:var(--tomato);font-weight:700">otwórz w Glovo</a></div>`:""}
       ${p.t==="zabka"?`<div class="note">Ta karta pojawia się w apce tylko między 21:00 a 23:00. Dla beki 🐸</div>`:""}
     </div>`
-    :`<div class="box"><h4>📋 Menu</h4><div class="nomenu">Tego lokalu nie ma na Glovo, więc nie mam jego menu. Zerknij na <a href="https://www.google.com/search?q=${encodeURIComponent(p.n.replace(/ \(.*\)/,"")+" Wągrowiec menu")}" target="_blank" rel="noopener" style="color:var(--tomato);font-weight:700">menu w Google</a> albo zadzwoń.</div></div>`;
+    :p.glovo?`<div class="box"><h4>📋 Menu</h4><div class="nomenu">Pełne menu z cenami jest na Glovo: <a href="https://glovoapp.com/pl/pl/wagrowiec/stores/${p.glovo}" target="_blank" rel="noopener" style="color:var(--tomato);font-weight:700">otwórz menu</a>. Codzienny automat spróbuje je tu wczytać.</div></div>`:`<div class="box"><h4>📋 Menu</h4><div class="nomenu">Tego lokalu nie ma na Glovo, więc nie mam jego menu. Zerknij na <a href="https://www.google.com/search?q=${encodeURIComponent(p.n.replace(/ \(.*\)/,"")+" Wągrowiec menu")}" target="_blank" rel="noopener" style="color:var(--tomato);font-weight:700">menu w Google</a> albo zadzwoń.</div></div>`;
   const hrs=p.h?`<div class="box"><h4>🕐 Godziny</h4><div class="hrs">${p.h.map((x,i)=>`<span class="${i===d?"t":""}">${DNI_PELNE[i]}</span><span class="${i===d?"t":""}">${x==="x"?"zamknięte":x.split("-").map(s=>fmt(toMin(s))).join(" – ")}</span>`).join("")}</div></div>`
     :`<div class="box"><h4>🕐 Godziny</h4><div class="nomenu">Brak godzin w Mapach Google. Sprawdź na mapie albo zadzwoń.</div></div>`;
   $("shBody").innerHTML=`
@@ -1002,6 +1051,18 @@ if(!inApp&&/Android/i.test(navigator.userAgent)||(!inApp&&location.hostname.ends
 
 /* PWA – działanie offline na stronie */
 if("serviceWorker" in navigator&&location.protocol==="https:"&&location.hostname.endsWith("github.io")){navigator.serviceWorker.register("sw.js").catch(()=>{})}
+
+/* ===== wygląd: jasny / ciemny ===== */
+function applySkin(k){document.documentElement.setAttribute("data-theme",k);
+  const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=k==="dark"?"#0e0d0c":"#d93a22"}
+let skin=store.get("jw-skin",null);
+if(skin)applySkin(skin);
+function openSkin(){const cur=skin||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+  document.querySelectorAll(".sp-opt").forEach(b=>b.classList.toggle("on",b.dataset.skin===cur));applySkin(cur);$("skinpick").hidden=false}
+document.querySelectorAll(".sp-opt").forEach(b=>b.onclick=()=>{document.querySelectorAll(".sp-opt").forEach(x=>x.classList.toggle("on",x===b));applySkin(b.dataset.skin)});
+$("spGo").onclick=()=>{skin=document.querySelector(".sp-opt.on").dataset.skin;store.set("jw-skin",skin);applySkin(skin);$("skinpick").hidden=true;if($("v-rand").classList.contains("on")&&!spinning)buildWheel()};
+$("abSkin").onclick=openSkin;
+if(!skin)openSkin();
 
 /* start */
 chips();setMode("all");
