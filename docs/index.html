@@ -406,6 +406,30 @@ body{font-size:15px;-webkit-font-smoothing:antialiased}
 .bar{transition:transform .25s ease,box-shadow .25s}
 .bar.hide{transform:translateY(calc(-100% - 12px))}
 .ver{display:block;margin-top:6px;opacity:.7}
+
+/* ===== czytelność ===== */
+.mini{display:none}
+.hello{margin-top:14px}
+.hello .greet{font-size:20px}
+.card{grid-template-columns:52px 1fr 40px;align-items:start;cursor:pointer;padding:12px 6px 12px 12px;gap:12px}
+.card .tags{margin-top:7px;gap:6px;align-items:center}
+.card .pill{margin:0}
+.card .dtline{margin-top:8px}
+.card .star{grid-column:3;grid-row:1;align-self:start;width:40px;height:40px}
+.chev{grid-column:3;grid-row:1;align-self:end;justify-self:center;width:20px;height:20px;color:var(--muted);margin-bottom:2px}
+.card.win{grid-template-columns:52px 1fr 40px}
+.sub{color:var(--muted);font-size:13.5px;line-height:1.35}
+.wlab{font-size:8px;font-weight:700}
+.seg .n{font-size:12px;line-height:19px}
+.chip small{font-size:12.5px;color:inherit;opacity:.65}
+.maplegend{color:var(--ink);font-size:12.5px}
+.sort select{height:42px;font-size:14px}
+.star{width:40px;height:40px}
+.star::before{width:22px;height:22px}
+:root:not([data-theme="dark"]) .pill.open{background:#e4f4ea;color:#0b6e3d}
+:root:not([data-theme="dark"]) .pill.soon{background:#fdf0dc;color:#8a5200}
+:root:not([data-theme="dark"]) .pill.closed{background:#fbe8e5;color:#9a2f22}
+.pill{font-size:12.5px}
 </style>
 </head>
 <body>
@@ -504,7 +528,7 @@ body{font-size:15px;-webkit-font-smoothing:antialiased}
   <div class="foot">
     <span id="dataInfo">Lista sprawdzona w listopadzie 2026</span> · godziny wg Map Google · menu i ceny z Glovo (w lokalu bywa taniej)<br>
     <span id="hiddenInfo"></span>
-    <span class="ver">Wersja apki: 01.12.2026 18:11</span>
+    <span class="ver">Wersja apki: 01.12.2026 18:21</span>
   </div>
 
   <nav class="nav">
@@ -700,21 +724,17 @@ function card(p,i,extra=""){
   const st=p.st||status(p),fv=favs.includes(p.n),c=CAT[p.t]||CAT.wszystko,fr=p.t==="zabka";
   const prog=isOpen(st)?`<div class="bar-time"><b style="width:${st.pct}%"></b></div>`:"";
   const lv=lastVisit(p.n),myr=(me[p.n]||{}).r;
-  const tags=[lv!=null?`<span class="tag me">✅ ${daysAgo(lv)===0?"byłeś dziś":daysAgo(lv)===1?"byłeś wczoraj":"byłeś "+daysAgo(lv)+" dni temu"}</span>`:"",myr?`<span class="tag me">${"★".repeat(myr)} twoja ocena</span>`:"",dtOn(p)?`<span class="tag dt">🔥 ${esc(p.dt.l||"Danie tygodnia")}${p.dt.cena?" · "+esc(p.dt.cena):""}</span>`:"",p.m?`<span class="tag menu">📋 Menu ${p.m.length} pozycji</span>`:"",fr?`<span class="tag" style="background:#d5f5d9;color:#1f7a32">od ${fmt(p.night[0])} do ${fmt(p.night[1])} 😏</span>`:""].join("");
+  const tags=[lv!=null?`<span class="tag me">✅ ${daysAgo(lv)===0?"byłeś dziś":daysAgo(lv)===1?"byłeś wczoraj":"byłeś "+daysAgo(lv)+" dni temu"}</span>`:"",myr?`<span class="tag me">${"★".repeat(myr)} twoja ocena</span>`:"",dtOn(p)?`<span class="tag dt">🔥 ${esc(p.dt.l||"Danie tygodnia")}${p.dt.cena?" · "+esc(p.dt.cena):""}</span>`:"",p.m?`<span class="tag menu">Menu i ceny</span>`:"",fr?`<span class="tag" style="background:#d5f5d9;color:#1f7a32">od ${fmt(p.night[0])} do ${fmt(p.night[1])} 😏</span>`:""].join("");
   return `<div class="card ${st.s==="closed"?"closed":""} ${fr?"frog":""} ${extra}" data-open="${esc(p.n)}" style="animation-delay:${Math.min(i,12)*22}ms">
     <div class="tile" style="background:${c.c}">${c.e}</div>
     <div>
       <div class="name">${esc(p.n)}</div>
       <div class="sub">${distOf(p)!=null?`<span class="dist">📍 ${fmtKm(distOf(p))}</span> · `:""}${esc(p.k)} · ${esc(p.a)}</div>
-      ${tags?`<div class="tags">${tags}</div>`:""}
+      <div class="tags"><span class="pill ${st.s}"><i></i>${st.t}</span>${distOf(p)!=null?"":""}${tags}</div>
       ${dtOn(p)?`<div class="dtline">${esc(p.dt.t)}</div>`:""}
-      <div class="status"><span class="pill ${st.s}"><i></i>${st.t}</span>${prog}</div>
     </div>
     <button class="star ${fv?"on":""}" data-n="${esc(p.n)}" aria-label="Ulubione">⭐</button>
-    <div class="acts">
-      <span class="btn main" data-open="${esc(p.n)}">${ICON.menu}${p.m?"Menu i info":"Szczegóły"}</span>
-      <a class="btn" href="${gnav(p)}" target="_blank" rel="noopener">${ICON.nav}Prowadź</a>
-    </div>
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>
   </div>`;
 }
 function render(){
@@ -953,9 +973,9 @@ function wheelChips(){
 function buildWheel(){
   if(spinning)return;
   let pool=wheelPool();const total=pool.length;
-  if(pool.length>14)pool=pool.sort(()=>Math.random()-.5).slice(0,14);
+  if(pool.length>10)pool=pool.sort(()=>Math.random()-.5).slice(0,10);
   wPool=pool;const n=pool.length,w=$("wheel");
-  $("wNote").textContent=!n?"Nic nie pasuje – zmień filtry poniżej":total>14?`🎲 Na kole 14 losowych z ${total} miejsc`:`${n} ${n===1?"miejsce":n<5?"miejsca":"miejsc"} na kole`;
+  $("wNote").textContent=!n?"Nic nie pasuje – zmień filtry poniżej":total>10?`🎲 Na kole 10 losowych z ${total} miejsc`:`${n} ${n===1?"miejsce":n<5?"miejsca":"miejsc"} na kole`;
   $("hub").disabled=!n;
   const R=100,rad=a=>(a-90)*Math.PI/180;
   let defs="",segs="";
@@ -966,9 +986,9 @@ function buildWheel(){
     const x0=R*Math.cos(rad(a0)),y0=R*Math.sin(rad(a0)),x1=R*Math.cos(rad(a1)),y1=R*Math.sin(rad(a1));
     const d=n===1?`M0 -${R}A${R} ${R} 0 1 1 -0.01 -${R}Z`:`M0 0L${x0.toFixed(2)} ${y0.toFixed(2)}A${R} ${R} 0 ${large} 1 ${x1.toFixed(2)} ${y1.toFixed(2)}Z`;
     const mid=a0+seg/2,nm=p.n.replace(/ \(.*\)/,"").replace(/^(Restauracja|Pizzeria|Hotel i Restauracja|Kawiarnia) /,"").replace(/^Żabka – /,"Żabka ");
-    const short=nm.length>12?nm.slice(0,11)+"…":nm;
+    const short=nm.length>9?nm.slice(0,7)+"…":nm;
     segs+=`<path d="${d}" fill="url(#wg${i})" stroke="rgba(255,255,255,.9)" stroke-width="1.2"/>
-      <g transform="rotate(${mid-90})"><text x="40" y="2.3" class="wlab">${esc(short)}</text><text x="86" y="0" font-size="10" text-anchor="middle" dominant-baseline="central" transform="rotate(90 86 0)">${(CAT[p.t]||CAT.wszystko).e}</text></g>`;
+      <g transform="rotate(${mid-90})"><text x="44" y="2.9" class="wlab">${esc(short)}</text><text x="94" y="0" font-size="10" text-anchor="middle" dominant-baseline="central" transform="rotate(90 86 0)">${(CAT[p.t]||CAT.wszystko).e}</text></g>`;
   });
   const bulbs=Array.from({length:28},(_,i)=>{const a=i*(360/28)*Math.PI/180;return`<circle class="bulb ${i%2?"b":""}" cx="${(110*Math.cos(a)).toFixed(1)}" cy="${(110*Math.sin(a)).toFixed(1)}" r="2.6"/>`}).join("");
   w.innerHTML=`<defs>${defs}
