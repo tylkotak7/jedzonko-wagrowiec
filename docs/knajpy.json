@@ -1,0 +1,1337 @@
+{
+ "zaktualizowano": "2026-12-01",
+ "info": "Lista knajp do apki Jedzonko Wągrowiec. h = godziny [pon..nd], \"x\" = zamknięte, null = brak danych; m = menu [nazwa, cena]; glovo = adres sklepu w Glovo.",
+ "knajpy": [
+  {
+   "n": "RejaNo1",
+   "t": "restauracja",
+   "k": "kuchnia europejska",
+   "a": "ul. Reja 1",
+   "tel": "502 913 568",
+   "h": [
+    "11-22",
+    "11-22",
+    "11-22",
+    "11-22",
+    "11-24",
+    "11-24",
+    "11-22"
+   ],
+   "g": [
+    52.81676,
+    17.20391
+   ],
+   "fav": 1,
+   "glovo": "rejano1-wag",
+   "m": [
+    [
+     "Bulion wołowy",
+     "31,20 zł"
+    ],
+    [
+     "Pierogi ruskie (10 szt.)",
+     "32,50 zł"
+    ],
+    [
+     "Pierogi z pieczonym łososiem (10 szt.)",
+     "41,60 zł"
+    ],
+    [
+     "Tatar wołowy ręcznie siekany",
+     "46,80 zł"
+    ],
+    [
+     "Sałata Cezar",
+     "48,10 zł"
+    ],
+    [
+     "Krewetki z chorizo",
+     "49,40 zł"
+    ],
+    [
+     "Szaszłyk z kurczaka",
+     "62,40 zł"
+    ],
+    [
+     "Udon",
+     "62,40 zł"
+    ],
+    [
+     "Sznycel z indyka",
+     "70,20 zł"
+    ],
+    [
+     "Łosoś na makaronie pappardelle",
+     "81,90 zł"
+    ]
+   ]
+  },
+  {
+   "n": "Hotel i Restauracja Jamajka",
+   "t": "restauracja",
+   "k": "kuchnia polska",
+   "a": "ul. Kcyńska 129",
+   "tel": "67 268 58 60",
+   "h": null,
+   "g": [
+    52.82549,
+    17.23346
+   ],
+   "fav": 1
+  },
+  {
+   "n": "LUKA Bistro & Burger Bar",
+   "t": "burgery",
+   "k": "burgery, bistro",
+   "a": "ul. Kościuszki 49a",
+   "tel": "511 969 675",
+   "h": [
+    "12-21",
+    "12-21",
+    "12-21",
+    "12-21",
+    "12-21",
+    "12-21",
+    "12-21"
+   ],
+   "g": [
+    52.81711,
+    17.20098
+   ],
+   "fav": 1,
+   "glovo": "luka-bistroburger-bar-wag"
+  },
+  {
+   "n": "Chrupiąca Przystań (Kebab u Werki)",
+   "t": "kebab",
+   "k": "kebab, zapiekanki",
+   "a": "ul. Straszewska 40",
+   "tel": "663 352 688",
+   "h": [
+    "x",
+    "12-19",
+    "12-19",
+    "12-19",
+    "12-20",
+    "12-20",
+    "12-19"
+   ],
+   "g": [
+    52.80412,
+    17.22199
+   ],
+   "fav": 1
+  },
+  {
+   "n": "Gang Burger",
+   "t": "burgery",
+   "k": "burgery smash",
+   "a": "ul. Reja 59 (parking Twój Market)",
+   "tel": "",
+   "h": [
+    "12-20",
+    "12-20",
+    "12-20",
+    "12-20",
+    "12-20",
+    "12-20",
+    "12-20"
+   ],
+   "g": [
+    52.81795,
+    17.21115
+   ]
+  },
+  {
+   "n": "McDonald's",
+   "t": "burgery",
+   "k": "fast food, McDrive",
+   "a": "ul. 11 Listopada 18",
+   "tel": "694 496 007",
+   "h": [
+    "6-24",
+    "6-24",
+    "6-24",
+    "6-24",
+    "6-2",
+    "6-2",
+    "6-24"
+   ],
+   "g": [
+    52.80835,
+    17.23166
+   ],
+   "glovo": "mcdonalds-wag",
+   "m": [
+    [
+     "Cheeseburger",
+     "9,50 zł"
+    ],
+    [
+     "McDouble",
+     "14,60 zł"
+    ],
+    [
+     "McChicken®",
+     "21,30 zł"
+    ],
+    [
+     "McCrispy® / Spicy McCrispy®",
+     "25,00 zł"
+    ],
+    [
+     "Big Mac®",
+     "27,50 zł"
+    ],
+    [
+     "9 McNuggets®",
+     "27,90 zł"
+    ],
+    [
+     "20 McNuggets®",
+     "42,50 zł"
+    ],
+    [
+     "Frytki",
+     "11,30 zł"
+    ],
+    [
+     "Coca-Cola®",
+     "10,20 zł"
+    ]
+   ]
+  },
+  {
+   "n": "Happy Chicken",
+   "t": "burgery",
+   "k": "kurczak, chicken burgery",
+   "a": "ul. Kasprowicza",
+   "tel": "",
+   "h": [
+    "x",
+    "12-20:30",
+    "12-20:30",
+    "12-20:30",
+    "12-22",
+    "12-22",
+    "12-21"
+   ],
+   "g": [
+    52.8139,
+    17.20984
+   ],
+   "glovo": "happy-chicken-wag",
+   "m": [
+    [
+     "Chicken Classic Burger",
+     "32,00 zł"
+    ],
+    [
+     "Chicken Cheese Burger",
+     "34,00 zł"
+    ],
+    [
+     "Chicken Hot Chili Cheese Burger",
+     "34,00 zł"
+    ],
+    [
+     "Stripsy",
+     "19,00 zł"
+    ],
+    [
+     "Frytki",
+     "14,00 zł"
+    ],
+    [
+     "Sos (majonez, BBQ, amerykański, joppie)",
+     "3,00 zł"
+    ]
+   ]
+  },
+  {
+   "n": "Świat na Widelcu Food Truck",
+   "t": "burgery",
+   "k": "food truck: burgery, udon, pad thai",
+   "a": "ul. 11 Listopada 22",
+   "tel": "578 034 480",
+   "h": [
+    "12-18",
+    "x",
+    "12-18",
+    "12-18",
+    "12-18",
+    "12-18",
+    "12-16"
+   ],
+   "g": [
+    52.80391,
+    17.22842
+   ]
+  },
+  {
+   "n": "Restauracja Zibi",
+   "t": "obiady",
+   "k": "obiady domowe",
+   "a": "ul. Kościuszki 59",
+   "tel": "516 983 272",
+   "h": [
+    "10-18",
+    "10-18",
+    "10-18",
+    "10-18",
+    "10-18",
+    "10-18",
+    "10-18"
+   ],
+   "g": [
+    52.81998,
+    17.20371
+   ],
+   "fav": 1
+  },
+  {
+   "n": "Restauracja Pietrak",
+   "t": "restauracja",
+   "k": "kuchnia polska, widok na jezioro",
+   "a": "ul. Kościuszki 47",
+   "tel": "698 977 073",
+   "h": [
+    "10-21",
+    "10-21",
+    "10-21",
+    "10-21",
+    "10-21",
+    "10-21",
+    "10-21"
+   ],
+   "g": [
+    52.81529,
+    17.20155
+   ]
+  },
+  {
+   "n": "Rosalia Restaurant",
+   "t": "restauracja",
+   "k": "kuchnia polska",
+   "a": "Rynek 1",
+   "tel": "512 062 387",
+   "h": [
+    "x",
+    "11-22",
+    "11-22",
+    "11-22",
+    "11-23",
+    "11-23",
+    "11-21"
+   ],
+   "g": [
+    52.80582,
+    17.19972
+   ]
+  },
+  {
+   "n": "Cafe Rene",
+   "t": "restauracja",
+   "k": "restauracja i kawiarnia",
+   "a": "Rynek 17",
+   "tel": "534 556 763",
+   "h": null,
+   "g": [
+    52.80644,
+    17.20091
+   ]
+  },
+  {
+   "n": "Willisch Cafe",
+   "t": "kawiarnia",
+   "k": "lody, desery, pizza, obiady",
+   "a": "ul. Kościuszki 56",
+   "tel": "693 522 435",
+   "h": [
+    "12-22",
+    "12-22",
+    "12-22",
+    "12-22",
+    "11-24",
+    "11-24",
+    "11-22"
+   ],
+   "g": [
+    52.81571,
+    17.20314
+   ],
+   "glovo": "willisch-cafe-wag",
+   "m": [
+    [
+     "Zupa pomidorowa",
+     "25,50 zł"
+    ],
+    [
+     "Zupa gulaszowa",
+     "25,50 zł"
+    ],
+    [
+     "Pizza Margherita ok. 32 cm",
+     "31,50 zł"
+    ],
+    [
+     "Kotlet de volaille z masłem",
+     "38,50 zł"
+    ],
+    [
+     "Pizza Bianca e pollo ok. 32 cm",
+     "42,50 zł"
+    ],
+    [
+     "Spaghetti bolognese",
+     "43,50 zł"
+    ],
+    [
+     "Tagliatelle z kurczakiem",
+     "43,50 zł"
+    ],
+    [
+     "Sałatka rzymska z kurczakiem",
+     "48,50 zł"
+    ],
+    [
+     "Kotlet schabowy",
+     "52,50 zł"
+    ]
+   ]
+  },
+  {
+   "n": "Makaronowy Raj",
+   "t": "makaron",
+   "k": "makarony z sosami, na wynos",
+   "a": "ul. Średnia 17A",
+   "tel": "",
+   "h": [
+    "11-19",
+    "11-19",
+    "11-19",
+    "11-19",
+    "11-19",
+    "11-19",
+    "x"
+   ],
+   "g": [
+    52.81023,
+    17.20243
+   ],
+   "glovo": "makaronowy-raj-wag",
+   "m": [
+    [
+     "Bolognese",
+     "13,00 zł"
+    ],
+    [
+     "Pesto Verde VEGE",
+     "13,00 zł"
+    ],
+    [
+     "Bolo Verde",
+     "14,30 zł"
+    ],
+    [
+     "Sos pieczarkowy VEGE",
+     "14,30 zł"
+    ],
+    [
+     "A la carbonara",
+     "16,90 zł"
+    ],
+    [
+     "White Dream VEGE",
+     "16,90 zł"
+    ],
+    [
+     "Grzybowy VEGE",
+     "16,90 zł"
+    ],
+    [
+     "Bolo na ostro z jalapeño / chorizo",
+     "16,90 zł"
+    ],
+    [
+     "Tortellini z wybranym sosem 400 g",
+     "24,70 zł"
+    ],
+    [
+     "Sałatka tortellini / hawajska 100 g",
+     "9,00 zł"
+    ]
+   ]
+  },
+  {
+   "n": "Restauracja Nowalijka",
+   "t": "obiady",
+   "k": "zestawy obiadowe",
+   "a": "ul. Skocka 49",
+   "tel": "665 473 884",
+   "h": [
+    "11-18",
+    "11-18",
+    "11-18",
+    "11-18",
+    "11-18",
+    "11-18",
+    "11-17"
+   ],
+   "g": [
+    52.79638,
+    17.18425
+   ],
+   "glovo": "nowalijka-wag",
+   "m": [
+    [
+     "Rosół",
+     "15,00 zł"
+    ],
+    [
+     "Pomidorowa",
+     "15,00 zł"
+    ],
+    [
+     "Flaki",
+     "21,00 zł"
+    ],
+    [
+     "Kotlecik drobiowy",
+     "20,00 zł"
+    ],
+    [
+     "Kotlet schabowy",
+     "35,00 zł"
+    ],
+    [
+     "Kotlet de volaille",
+     "35,00 zł"
+    ],
+    [
+     "Filet grillowany / panierowany",
+     "35,00 zł"
+    ],
+    [
+     "Wątróbka drobiowa z cebulką",
+     "35,00 zł"
+    ],
+    [
+     "Sałatka Cezar",
+     "35,00 zł"
+    ]
+   ]
+  },
+  {
+   "n": "Bar Justynka",
+   "t": "obiady",
+   "k": "domowe obiady",
+   "a": "al. Jana Pawła II 21",
+   "tel": "67 262 30 38",
+   "h": [
+    "9-17",
+    "9-17",
+    "9-17",
+    "9-17",
+    "9-17",
+    "9-17",
+    "9-17"
+   ],
+   "g": [
+    52.80534,
+    17.19949
+   ]
+  },
+  {
+   "n": "Cukinia Bar",
+   "t": "obiady",
+   "k": "obiady domowe, dania dnia",
+   "a": "ul. Jeżyka 48",
+   "tel": "785 666 217",
+   "h": [
+    "12-18",
+    "12-18",
+    "12-18",
+    "12-18",
+    "12-18",
+    "12-17",
+    "12-17"
+   ],
+   "g": [
+    52.81297,
+    17.20642
+   ]
+  },
+  {
+   "n": "Mini Bar Palce Lizać",
+   "t": "obiady",
+   "k": "obiady, kurczak z rożna",
+   "a": "ul. Janowiecka 94",
+   "tel": "505 046 242",
+   "h": [
+    "10-18",
+    "10-18",
+    "10-18",
+    "10-18",
+    "10-18",
+    "10-16",
+    "x"
+   ],
+   "g": [
+    52.80477,
+    17.22699
+   ],
+   "glovo": "mini-bar-jedzenie-palce-lizac-wag",
+   "m": [
+    [
+     "Frytki",
+     "10,00 zł"
+    ],
+    [
+     "Hamburger",
+     "20,00 zł"
+    ],
+    [
+     "Grochówka wiejska",
+     "20,00 zł"
+    ],
+    [
+     "Flaki domowe",
+     "20,00 zł"
+    ],
+    [
+     "Fasolka po bretońsku",
+     "20,00 zł"
+    ],
+    [
+     "Golonka pieczona / po bawarsku",
+     "30,00 zł"
+    ],
+    [
+     "Zestaw z kurczakiem",
+     "33,00 zł"
+    ],
+    [
+     "Bigos domowy",
+     "35,00 zł"
+    ],
+    [
+     "Kurczak z rożna",
+     "46,00 zł"
+    ]
+   ]
+  },
+  {
+   "n": "Domowy Talerz",
+   "t": "obiady",
+   "k": "obiady na wynos",
+   "a": "ul. Rogozińska 51",
+   "tel": "",
+   "h": null,
+   "g": [
+    52.80585,
+    17.17986
+   ],
+   "glovo": "domowy-talerz-wag",
+   "m": [
+    [
+     "Zupa krem",
+     "12,00 zł"
+    ],
+    [
+     "Kotlet schabowy",
+     "35,00 zł"
+    ],
+    [
+     "Ryba smażona",
+     "35,00 zł"
+    ]
+   ]
+  },
+  {
+   "n": "Kawałek Szczęścia",
+   "t": "pizza",
+   "k": "pizza",
+   "a": "ul. Mikołajczyka 62",
+   "tel": "725 611 312",
+   "h": [
+    "12-22",
+    "12-22",
+    "12-22",
+    "12-22",
+    "12-22",
+    "12-22",
+    "12-22"
+   ],
+   "g": [
+    52.80969,
+    17.22603
+   ]
+  },
+  {
+   "n": "Pizzeria Tanzo",
+   "t": "pizza",
+   "k": "pizza, burgery, kebab",
+   "a": "Rynek 7",
+   "tel": "511 817 707",
+   "h": [
+    "12-22",
+    "12-22",
+    "12-22",
+    "12-22",
+    "12-22",
+    "12-22",
+    "13-22"
+   ],
+   "g": [
+    52.80669,
+    17.19965
+   ]
+  },
+  {
+   "n": "Pizzeria Mexicana",
+   "t": "pizza",
+   "k": "pizza",
+   "a": "ul. Rgielska 2",
+   "tel": "67 262 26 41",
+   "h": [
+    "12-21",
+    "12-21",
+    "12-21",
+    "12-21",
+    "12-22",
+    "12-22",
+    "12-21"
+   ],
+   "g": [
+    52.81488,
+    17.21735
+   ]
+  },
+  {
+   "n": "Pizzeria Margeritta",
+   "t": "pizza",
+   "k": "pizza 45 cm, makarony",
+   "a": "ul. Jeżyka 58",
+   "tel": "603 516 158",
+   "h": [
+    "x",
+    "14-21",
+    "14-21",
+    "14-21",
+    "14-22",
+    "14-22",
+    "14-21"
+   ],
+   "g": [
+    52.81244,
+    17.20397
+   ],
+   "glovo": "pizzeria-margeritta-wagrowiec-wag",
+   "m": [
+    [
+     "Frytki 150 g",
+     "12,50 zł"
+    ],
+    [
+     "Frytki grubasy",
+     "15,00 zł"
+    ],
+    [
+     "Pizza Kebab 23 cm",
+     "28,00 zł"
+    ],
+    [
+     "Spaghetti bolognese",
+     "30,00 zł"
+    ],
+    [
+     "Makaron carbonara",
+     "34,00 zł"
+    ],
+    [
+     "Makaron z krewetkami i czosnkiem",
+     "44,00 zł"
+    ],
+    [
+     "Pizza Margherita 45 cm",
+     "49,50 zł"
+    ],
+    [
+     "Pizza Capricciosa 45 cm",
+     "60,00 zł"
+    ],
+    [
+     "Pizza Ufo 45 cm",
+     "67,00 zł"
+    ]
+   ]
+  },
+  {
+   "n": "Przystanek 44 Junior",
+   "t": "pizza",
+   "k": "pizza, obiady, zapiekanki",
+   "a": "ul. Kcyńska 47",
+   "tel": "577 046 055",
+   "h": [
+    "12-20",
+    "12-20",
+    "12-20",
+    "12-20",
+    "12-21",
+    "12-21",
+    "12-20"
+   ],
+   "g": [
+    52.81377,
+    17.21403
+   ],
+   "glovo": "przystanek-44-junior-wag",
+   "m": [
+    [
+     "Hot-dog",
+     "9,90 zł"
+    ],
+    [
+     "Rosół / Pomidorowa",
+     "13,50 zł"
+    ],
+    [
+     "Hamburger",
+     "19,80 zł"
+    ],
+    [
+     "Spaghetti",
+     "22,00 zł"
+    ],
+    [
+     "Margherita średnia 30 cm",
+     "24,20 zł"
+    ],
+    [
+     "Kotlet schabowy / drobiowy",
+     "28,00 zł"
+    ],
+    [
+     "Zupa + kotlet schabowy",
+     "35,00 zł"
+    ],
+    [
+     "Kebab w bułce z frytkami",
+     "35,20 zł"
+    ]
+   ]
+  },
+  {
+   "n": "Przystanek 44",
+   "t": "pizza",
+   "k": "pizza, kurczak z rożna",
+   "a": "ul. Straszewska 68",
+   "tel": "534 059 533",
+   "h": [
+    "11-18",
+    "11-18",
+    "11-18",
+    "11-18",
+    "11-18",
+    "11-18",
+    "11-18"
+   ],
+   "g": [
+    52.80045,
+    17.2256
+   ],
+   "glovo": "przystanek-44-pizza-i-kurczak-z-rozna-wag",
+   "m": [
+    [
+     "Rosół / Pomidorowa",
+     "13,50 zł"
+    ],
+    [
+     "Hamburger",
+     "19,80 zł"
+    ],
+    [
+     "Połówka kurczaka",
+     "22,00 zł"
+    ],
+    [
+     "Margherita średnia 30 cm",
+     "24,20 zł"
+    ],
+    [
+     "Kapsalon",
+     "26,40 zł"
+    ],
+    [
+     "Kotlet zapiekany z pieczarkami i serem",
+     "28,00 zł"
+    ],
+    [
+     "Kebab w bułce z frytkami",
+     "35,20 zł"
+    ],
+    [
+     "Cały kurczak",
+     "44,00 zł"
+    ]
+   ]
+  },
+  {
+   "n": "Latający Smok",
+   "t": "azja",
+   "k": "kuchnia chińska i wietnamska",
+   "a": "ul. Wachowiaka 1",
+   "tel": "67 262 14 64",
+   "h": [
+    "11-21",
+    "11-21",
+    "11-21",
+    "11-21",
+    "11-21",
+    "11-21",
+    "11-19"
+   ],
+   "g": [
+    52.81031,
+    17.19993
+   ],
+   "glovo": "bar-latajacy-smok-wag",
+   "m": [
+    [
+     "Zupa krabowa",
+     "15,00 zł"
+    ],
+    [
+     "Zupa pho z wołowiną",
+     "27,00 zł"
+    ],
+    [
+     "Kurczak w chrupiącym cieście",
+     "29,50 zł"
+    ],
+    [
+     "Pho smażony z wołowiną",
+     "32,00 zł"
+    ],
+    [
+     "Szaszłyk po tajlandzku",
+     "32,00 zł"
+    ],
+    [
+     "Ryż smażony z krewetkami",
+     "32,00 zł"
+    ],
+    [
+     "Kurczak w pięciu smakach",
+     "35,00 zł"
+    ],
+    [
+     "Pad thai z kurczakiem",
+     "35,00 zł"
+    ],
+    [
+     "Kaczka po tonkińsku",
+     "48,00 zł"
+    ]
+   ]
+  },
+  {
+   "n": "Zahir Kebab",
+   "t": "kebab",
+   "k": "kebab, kuchnia turecka",
+   "a": "ul. Kościuszki 5b",
+   "tel": "459 566 632",
+   "h": [
+    "11-22",
+    "11-22",
+    "11-22",
+    "11-22",
+    "11-22:30",
+    "11-22:30",
+    "12-22"
+   ],
+   "g": [
+    52.80947,
+    17.19864
+   ],
+   "glovo": "zahir-kebab-wag",
+   "m": [
+    [
+     "Kebab Box",
+     "32,00 zł"
+    ],
+    [
+     "Kebab Box Rice",
+     "32,00 zł"
+    ],
+    [
+     "Kebab w bułce",
+     "34,00 zł"
+    ],
+    [
+     "Zahir Rollo Special",
+     "34,00 zł"
+    ],
+    [
+     "Talerz Falafel Rice",
+     "34,00 zł"
+    ],
+    [
+     "Rollo Kebab (średnie)",
+     "36,00 zł"
+    ],
+    [
+     "Rollo Zahir Greko (średnie)",
+     "40,00 zł"
+    ],
+    [
+     "Talerz Kebab Rice",
+     "42,00 zł"
+    ],
+    [
+     "Mega Talerz Rice",
+     "58,00 zł"
+    ]
+   ]
+  },
+  {
+   "n": "Kebab Wrap n Roll",
+   "t": "kebab",
+   "k": "kebab",
+   "a": "ul. Św. Wojciecha 5",
+   "tel": "577 146 913",
+   "h": [
+    "10-24",
+    "10-24",
+    "10-24",
+    "10-24",
+    "10-1:30",
+    "10-1:30",
+    "10-24"
+   ],
+   "g": [
+    52.81594,
+    17.21554
+   ],
+   "glovo": "kebab-wrap-n-roll-wag",
+   "m": [
+    [
+     "Tortilla Kebab",
+     "20,80 zł"
+    ],
+    [
+     "Kebab Box",
+     "20,80 zł"
+    ],
+    [
+     "Pita Kebab",
+     "23,40 zł"
+    ],
+    [
+     "Kebab amerykański z frytkami (pita)",
+     "26,00 zł"
+    ],
+    [
+     "Chrupiące kawałki kurczaka",
+     "26,00 zł"
+    ],
+    [
+     "Kebab w bułce",
+     "35,10 zł"
+    ],
+    [
+     "Danie na talerzu",
+     "39,00 zł"
+    ],
+    [
+     "Wrap N Roll Special (pita)",
+     "41,60 zł"
+    ]
+   ]
+  },
+  {
+   "n": "Doner King's Kebab",
+   "t": "kebab",
+   "k": "kebab, burgery",
+   "a": "ul. Kasprowicza 44",
+   "tel": "730 275 697",
+   "h": [
+    "12-22",
+    "12-22",
+    "12-22",
+    "12-22",
+    "12-22",
+    "12-22",
+    "14-22"
+   ],
+   "g": [
+    52.81361,
+    17.20873
+   ],
+   "glovo": "istanbul-wag",
+   "m": [
+    [
+     "Frytki",
+     "11,50 zł"
+    ],
+    [
+     "Kebab wegetariański",
+     "17,50 zł"
+    ],
+    [
+     "Durum Rollo",
+     "30,00 zł"
+    ],
+    [
+     "Burger",
+     "34,00 zł"
+    ],
+    [
+     "Cheeseburger",
+     "36,00 zł"
+    ],
+    [
+     "Doner kebab w bułce",
+     "37,50 zł"
+    ],
+    [
+     "American Burger",
+     "39,00 zł"
+    ],
+    [
+     "Zestaw na talerzu mały / duży",
+     "41,50 / 44,50 zł"
+    ]
+   ]
+  },
+  {
+   "n": "Kabul Kebab",
+   "t": "kebab",
+   "k": "kebab",
+   "a": "ul. 11 Listopada 1",
+   "tel": "725 647 955",
+   "h": [
+    "11-21",
+    "11-21",
+    "11-21",
+    "11-21",
+    "11-21",
+    "11-21",
+    "x"
+   ],
+   "g": [
+    52.80785,
+    17.22976
+   ]
+  },
+  {
+   "n": "Zarin Kebab",
+   "t": "kebab",
+   "k": "kebab, kapsalon",
+   "a": "ul. Leśna 39",
+   "tel": "734 730 044",
+   "h": [
+    "10-23",
+    "10-23",
+    "10-23",
+    "10-23",
+    "10-0:30",
+    "10-0:30",
+    "10-24"
+   ],
+   "g": [
+    52.81433,
+    17.17766
+   ],
+   "glovo": "zarin-kebab-wag",
+   "m": [
+    [
+     "Rollo Kebab Pita",
+     "33,00 zł"
+    ],
+    [
+     "Kebab Rollo Amerykański",
+     "37,00 zł"
+    ],
+    [
+     "Kebab Box",
+     "42,00 zł"
+    ],
+    [
+     "Kebab w bułce",
+     "44,00 zł"
+    ],
+    [
+     "Special Kebab Box",
+     "46,00 zł"
+    ],
+    [
+     "Kebab w bułce – samo mięso",
+     "49,00 zł"
+    ],
+    [
+     "Kapsalon",
+     "52,00 zł"
+    ],
+    [
+     "Danie wołowina",
+     "54,00 zł"
+    ]
+   ]
+  },
+  {
+   "n": "Kebab Point",
+   "t": "kebab",
+   "k": "kebab, do późna",
+   "a": "ul. Kcyńska 67",
+   "tel": "696 799 822",
+   "h": [
+    "10-1",
+    "10-1",
+    "10-1",
+    "10-1",
+    "10-3",
+    "10-3",
+    "10-1"
+   ],
+   "g": [
+    52.81542,
+    17.21686
+   ],
+   "glovo": "kebab-point-wagrowiec-wag",
+   "m": [
+    [
+     "Kebab Rollo z kurczakiem",
+     "17,00 zł"
+    ],
+    [
+     "Kids Box Lawasz",
+     "27,00 zł"
+    ],
+    [
+     "Rollo Gigantic Lawasz",
+     "32,00 zł"
+    ],
+    [
+     "Persian Kebab Lawasz",
+     "33,00 zł"
+    ],
+    [
+     "Kapsalon Lawasz",
+     "33,00 zł"
+    ],
+    [
+     "Falafel danie",
+     "33,00 zł"
+    ],
+    [
+     "Kebab z kurczakiem lub woł-baraniną",
+     "34,00 zł"
+    ],
+    [
+     "Fajita",
+     "39,00 zł"
+    ],
+    [
+     "Talerz samo mięso",
+     "45,00 zł"
+    ]
+   ]
+  },
+  {
+   "n": "Luka Cafe",
+   "t": "kawiarnia",
+   "k": "kawa, desery, makarony",
+   "a": "ul. Średnia 31",
+   "tel": "577 307 755",
+   "h": [
+    "11-19",
+    "11-19",
+    "11-19",
+    "11-19",
+    "11-19",
+    "x",
+    "x"
+   ],
+   "g": [
+    52.8111,
+    17.20314
+   ]
+  },
+  {
+   "n": "Kilian Cukiernia",
+   "t": "kawiarnia",
+   "k": "cukiernia, kawa",
+   "a": "Rynek 15",
+   "tel": "600 871 327",
+   "h": [
+    "6-18",
+    "6-18",
+    "6-18",
+    "6-18",
+    "6-18",
+    "8-16",
+    "9-16"
+   ],
+   "g": [
+    52.80663,
+    17.201
+   ]
+  },
+  {
+   "n": "Kawiarnia Marcelinka",
+   "t": "kawiarnia",
+   "k": "kawa, ciasta, lody",
+   "a": "ul. Nad Nielbą 82A",
+   "tel": "519 380 437",
+   "h": [
+    "x",
+    "11-19",
+    "11-19",
+    "11-19",
+    "11-20",
+    "11-20",
+    "11-19"
+   ],
+   "g": [
+    52.8093,
+    17.21516
+   ]
+  },
+  {
+   "n": "Żabka – Pizza Książula",
+   "t": "zabka",
+   "k": "tylko dla nocnych marków 🌙",
+   "a": "Rynek 11",
+   "tel": "",
+   "h": [
+    "6-23",
+    "6-23",
+    "6-23",
+    "6-23",
+    "6-23",
+    "6-23",
+    "9-21"
+   ],
+   "g": [
+    52.80697,
+    17.20001
+   ],
+   "night": [
+    1260,
+    1380
+   ],
+   "m": [
+    [
+     "Pizza Książula Fat Peppa (pepperoni)",
+     "24,99 zł"
+    ],
+    [
+     "Pizza Książula Fat Cheese (ser + jalapeño)",
+     "24,99 zł"
+    ]
+   ]
+  }
+ ]
+}

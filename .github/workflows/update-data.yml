@@ -1,0 +1,25 @@
+name: Odśwież menu i ceny
+on:
+  schedule:
+    - cron: "23 4 * * *"   # codziennie ok. 5:23 rano czasu polskiego
+  workflow_dispatch:        # można też odpalić ręcznie w zakładce Actions
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Pobierz świeże dane
+        run: node scripts/update.mjs
+      - name: Zapisz zmiany
+        run: |
+          if git diff --quiet; then echo "Bez zmian"; exit 0; fi
+          git config user.name "jedzonko-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/knajpy.json
+          git commit -m "Dane: aktualizacja menu i cen ($(date +%F))"
+          git push

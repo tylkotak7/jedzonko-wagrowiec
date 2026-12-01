@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#e8452c">
+<title>Jedzonko Wągrowiec</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+:root{
+  --bg:#f7f1e8; --card:#fff; --ink:#1e1712; --muted:#8a7c6d; --line:#ece2d3; --soft:#f1e9dd;
+  --tomato:#e8452c; --orange:#f59a23; --mint:#12a066; --amber:#d98a00; --closed:#b9483b; --frog:#1f9d3a;
+  --shadow:0 8px 24px rgba(70,40,15,.08); --r:22px;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#14100c; --card:#211a14; --ink:#f7efe5; --muted:#a6978a; --line:#30271e; --soft:#2a221a;
+  --shadow:0 8px 24px rgba(0,0,0,.4);
+}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:#1b130d}
+body{font-family:'DM Sans',system-ui,sans-serif;color:var(--ink)}
+body.lock{overflow:hidden}
+button{font:inherit;color:inherit}
+.app{max-width:480px;min-height:100vh;margin:0 auto;background:var(--bg);position:relative;padding-bottom:120px}
+
+/* ===== HERO ===== */
+.hero{background:radial-gradient(120% 90% at 100% 0%,#ffb347 0%,transparent 55%),linear-gradient(150deg,#d93a22 0%,#ec5a26 50%,#f48a22 100%);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 20px 28px;border-radius:0 0 32px 32px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:auto -40px -60px auto;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.08)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.loc{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:500;opacity:.92}
+.clock{font-family:'Bricolage Grotesque';font-weight:600;font-size:14px;background:rgba(0,0,0,.15);padding:5px 10px;border-radius:999px}
+.hero h1{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:32px;line-height:1.02;margin:14px 0 4px;letter-spacing:-.6px}
+.hero .greet{font-size:15px;opacity:.92}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px;position:relative;z-index:1}
+.stat{background:rgba(255,255,255,.16);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:10px 12px}
+.stat b{display:block;font-family:'Bricolage Grotesque';font-size:24px;line-height:1}
+.stat span{font-size:11.5px;opacity:.9}
+.stat.live b::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#7dffc0;margin-right:6px;vertical-align:middle;animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(125,255,192,.7)}70%{box-shadow:0 0 0 8px rgba(125,255,192,0)}100%{box-shadow:0 0 0 0 rgba(125,255,192,0)}}
+.getapp{display:none;align-items:center;gap:12px;margin:14px 16px 0;padding:12px 14px;border-radius:18px;background:linear-gradient(135deg,#1e1712,#3a2a1e);color:#fff;text-decoration:none;box-shadow:var(--shadow)}
+.getapp.on{display:flex}
+.getapp .ic{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--tomato),var(--orange));display:grid;place-items:center;font-size:22px;flex:0 0 42px}
+.getapp b{display:block;font-size:14.5px}.getapp small{opacity:.75;font-size:12px}
+.getapp .go{margin-left:auto;background:#fff;color:#1e1712;font-weight:700;font-size:13px;padding:8px 12px;border-radius:12px}
+
+/* ===== STICKY BAR ===== */
+.bar{position:sticky;top:0;z-index:4;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);padding:14px 16px 10px;border-bottom:1px solid transparent;transition:border-color .2s}
+.bar.stuck{border-bottom-color:var(--line)}
+.search{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0 14px;height:50px;box-shadow:var(--shadow)}
+.search svg{flex:0 0 18px;color:var(--muted)}
+.search input{flex:1;border:0;outline:0;background:none;font:inherit;font-size:16px;color:var(--ink);height:100%;min-width:0}
+.search input::placeholder{color:var(--muted)}
+.clr{display:none;border:0;background:var(--soft);width:26px;height:26px;border-radius:50%;cursor:pointer;color:var(--muted)}
+.clr.on{display:block}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);background:var(--soft);border-radius:14px;padding:4px;margin-top:10px;position:relative}
+.seg button{border:0;background:none;padding:9px 4px;border-radius:11px;font-size:13.5px;font-weight:700;color:var(--muted);cursor:pointer;position:relative;z-index:1;transition:color .2s}
+.seg button.on{color:var(--ink)}
+.seg .thumb{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/3);background:var(--card);border-radius:11px;box-shadow:0 2px 8px rgba(0,0,0,.08);transition:transform .25s cubic-bezier(.3,.7,.3,1)}
+.seg .n{display:inline-block;min-width:20px;padding:0 6px;margin-left:4px;border-radius:999px;background:var(--line);font-size:11px;line-height:18px}
+.seg button.on .n{background:var(--tomato);color:#fff}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:10px -16px 0;padding:0 16px 2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 12px 7px 9px;font-size:13.5px;font-weight:500;cursor:pointer;transition:.15s}
+.chip i{font-style:normal;font-size:17px}
+.chip small{color:var(--muted);font-size:11.5px}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip.on small{color:inherit;opacity:.7}
+.chip.frog{border-color:var(--frog);color:var(--frog);animation:wob 1.6s ease-in-out infinite}
+.chip.frog.on{background:var(--frog);color:#fff}
+@keyframes wob{50%{transform:rotate(-2deg) scale(1.04)}}
+
+/* ===== LIST ===== */
+.head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 18px 2px}
+.head h2{font-family:'Bricolage Grotesque';font-size:19px;margin:0}
+.sort{position:relative;flex:0 0 auto}
+.sort select{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:13px;font-weight:700;padding:8px 30px 8px 12px;border-radius:12px;cursor:pointer}
+.sort::after{content:"▾";position:absolute;right:11px;top:50%;transform:translateY(-50%);pointer-events:none;color:var(--muted);font-size:12px}
+.list{padding:2px 16px}
+.sec{display:flex;align-items:center;gap:8px;margin:18px 4px 6px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.sec::after{content:"";flex:1;height:1px;background:var(--line)}
+.sec .dot{width:8px;height:8px;border-radius:50%}
+.card{background:var(--card);border-radius:var(--r);padding:14px;margin:10px 0;box-shadow:var(--shadow);border:1px solid var(--line);display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:start;animation:in .28s ease both;position:relative;cursor:pointer;transition:transform .12s}
+.card:active{transform:scale(.985)}
+.card.closed{opacity:.72}
+.card.closed .tile{filter:saturate(.4)}
+.card.frog{border:2px dashed var(--frog);background:linear-gradient(135deg,color-mix(in srgb,var(--frog) 10%,var(--card)),var(--card))}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.tile{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font-size:28px}
+.name{font-weight:700;font-size:16px;line-height:1.25}
+.sub{color:var(--muted);font-size:13px;margin-top:2px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.tag{font-size:11px;font-weight:700;padding:3px 8px;border-radius:8px;background:var(--soft);color:var(--muted)}
+.tag.menu{background:#fff1d6;color:#9a6200}
+@media (prefers-color-scheme:dark){.tag.menu{background:#3a2b12;color:#ffc861}}
+.star{border:0;background:none;cursor:pointer;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:20px;filter:grayscale(1);opacity:.3;transition:.15s}
+.star.on{filter:none;opacity:1;background:#fff4cc}
+.star:active{transform:scale(1.25)}
+.status{display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px}
+.pill i{width:7px;height:7px;border-radius:50%;background:currentColor}
+.pill.open{background:rgba(18,160,102,.12);color:var(--mint)}
+.pill.soon{background:rgba(217,138,0,.14);color:var(--amber)}
+.pill.closed{background:rgba(185,72,59,.11);color:var(--closed)}
+.pill.unk{background:var(--soft);color:var(--muted)}
+.bar-time{height:4px;border-radius:4px;background:var(--soft);flex:1;min-width:60px;max-width:110px;overflow:hidden}
+.bar-time b{display:block;height:100%;border-radius:4px;background:var(--mint)}
+.pill.soon + .bar-time b{background:var(--amber)}
+.acts{grid-column:2/4;display:flex;gap:8px;margin-top:2px}
+.btn{flex:1;display:inline-flex;justify-content:center;align-items:center;gap:6px;font-size:13px;font-weight:700;padding:10px;border-radius:13px;text-decoration:none;color:var(--ink);background:var(--soft);border:0;cursor:pointer;white-space:nowrap}
+.btn.main{background:var(--ink);color:var(--bg)}
+.btn.hot{background:linear-gradient(135deg,var(--tomato),var(--orange));color:#fff}
+.btn svg{width:15px;height:15px;flex:0 0 15px}
+.empty{text-align:center;color:var(--muted);padding:48px 24px}
+.empty b{display:block;font-size:46px;margin-bottom:8px}
+.view{display:none}.view.on{display:block}
+
+/* ===== SHEET (szczegóły + menu) ===== */
+.scrim{position:fixed;inset:0;background:rgba(20,10,5,.45);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .25s;z-index:20}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:50%;bottom:0;width:100%;max-width:480px;max-height:90vh;transform:translate(-50%,105%);background:var(--bg);border-radius:28px 28px 0 0;z-index:21;transition:transform .32s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;box-shadow:0 -10px 40px rgba(0,0,0,.25)}
+.sheet.on{transform:translate(-50%,0)}
+.grab{width:44px;height:5px;border-radius:5px;background:var(--line);margin:10px auto 0;flex:0 0 auto}
+.sh-scroll{overflow-y:auto;padding:6px 18px calc(24px + env(safe-area-inset-bottom));overscroll-behavior:contain}
+.sh-head{display:flex;gap:14px;align-items:center;padding:10px 0 4px}
+.sh-head .tile{width:66px;height:66px;font-size:34px;border-radius:20px;flex:0 0 66px}
+.sh-head h3{font-family:'Bricolage Grotesque';font-size:22px;line-height:1.1;margin:0}
+.sh-x{margin-left:auto;align-self:flex-start;border:0;background:var(--soft);width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:16px;flex:0 0 34px}
+.sh-acts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 4px}
+.sh-acts .btn{flex-direction:column;gap:4px;padding:12px 6px;font-size:12px;border-radius:16px}
+.sh-acts .btn svg{width:20px;height:20px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px 16px;margin-top:12px}
+.box h4{margin:0 0 8px;font-family:'Bricolage Grotesque';font-size:16px;display:flex;justify-content:space-between;align-items:center}
+.box h4 small{font-family:'DM Sans';font-weight:500;font-size:11.5px;color:var(--muted)}
+.mrow{display:flex;align-items:baseline;gap:8px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+.mrow:last-child{border-bottom:0}
+.mrow span{flex:1}
+.mrow b{white-space:nowrap;font-weight:700;color:var(--tomato)}
+.nomenu{color:var(--muted);font-size:14px;line-height:1.5}
+.hrs{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:14px}
+.hrs .t{font-weight:700;color:var(--tomato)}
+.hide-btn{display:block;margin:16px auto 0;border:0;background:none;color:var(--muted);font-size:13px;text-decoration:underline;cursor:pointer}
+.note{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.45}
+
+/* ===== MAPA ===== */
+.legend{display:flex;gap:10px;font-size:12px;color:var(--muted);flex-wrap:wrap;justify-content:flex-end}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:middle}
+.mapbox{position:relative;margin:10px 16px 0;height:64vh;min-height:400px;border-radius:26px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);background:#eef0e2;touch-action:none}
+@media (prefers-color-scheme:dark){.mapbox{background:#1f2219}}
+#lmap,#map{position:absolute;inset:0;width:100%;height:100%}
+#map{display:none;cursor:grab}
+.mapbox.svg #map{display:block}.mapbox.svg #lmap{display:none}
+#map.drag{cursor:grabbing}
+.pin{cursor:pointer}
+.pin.sel circle.halo{stroke:var(--ink);stroke-width:2.2}
+.plabel{font:700 7px 'DM Sans',sans-serif;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:2.4px;stroke-linejoin:round;pointer-events:none}
+@media (prefers-color-scheme:dark){.plabel{stroke:#1f2219}}
+.mapctl{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px;z-index:500}
+.mapctl button{width:42px;height:42px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-size:20px;font-weight:700;cursor:pointer;box-shadow:var(--shadow)}
+.mapfilter{position:absolute;left:12px;top:12px;z-index:500}
+.mapfilter .opt{padding:9px 12px;box-shadow:var(--shadow)}
+.maphint{color:var(--muted);font-size:12px;text-align:center;padding:8px 24px 0}
+/* Leaflet – niezbędne style (wbudowane) */
+.leaflet-pane,.leaflet-tile,.leaflet-marker-icon,.leaflet-tile-container,.leaflet-pane>svg,.leaflet-layer,.leaflet-zoom-box{position:absolute;left:0;top:0}
+.leaflet-container{overflow:hidden;font-family:inherit;background:#e8e6df;outline:0;-webkit-tap-highlight-color:transparent}
+.leaflet-tile,.leaflet-marker-icon{user-select:none;-webkit-user-drag:none}
+.leaflet-tile{visibility:hidden;width:256px;height:256px;max-width:none!important}
+.leaflet-tile-loaded{visibility:inherit}
+.leaflet-container img.leaflet-tile{mix-blend-mode:plus-lighter;max-width:none!important;max-height:none!important}
+.leaflet-zoom-animated{transform-origin:0 0}
+.leaflet-zoom-anim .leaflet-zoom-animated{transition:transform .25s cubic-bezier(0,0,.25,1)}
+.leaflet-zoom-anim .leaflet-tile,.leaflet-pan-anim .leaflet-tile{transition:none}
+.leaflet-pane{z-index:400}.leaflet-tile-pane{z-index:200}.leaflet-overlay-pane{z-index:400}.leaflet-marker-pane{z-index:600}
+.leaflet-control{position:relative;z-index:800;pointer-events:auto;float:left;clear:both}
+.leaflet-top,.leaflet-bottom{position:absolute;z-index:1000;pointer-events:none}
+.leaflet-top{top:0}.leaflet-right{right:0}.leaflet-bottom{bottom:0}.leaflet-left{left:0}
+.leaflet-right .leaflet-control{float:right}
+.leaflet-control-attribution{background:rgba(255,255,255,.8);font-size:10px;padding:1px 6px;color:#333;border-radius:8px 0 0 0}
+.leaflet-control-attribution a{color:#333}
+.leaflet-grab{cursor:grab}.leaflet-dragging .leaflet-grab{cursor:grabbing}
+.lpin{width:38px;height:38px;border-radius:50%;background:#fff;border:3px solid var(--c);display:grid;place-items:center;font-size:19px;box-shadow:0 4px 10px rgba(0,0,0,.25);transition:transform .15s}
+.lpin.closed{filter:grayscale(.6);opacity:.85}
+.lpin .fv{position:absolute;right:-6px;top:-8px;font-size:13px}
+.lpin.frog{border-style:dashed;animation:wob 1.4s infinite}
+.lname{position:absolute;top:40px;left:50%;transform:translateX(-50%);white-space:nowrap;font:700 11px 'DM Sans',sans-serif;color:#1e1712;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff;pointer-events:none}
+.lmap-hide-names .lname{display:none}
+
+/* ===== KOŁO ===== */
+.wheel-stage{position:relative;margin:18px auto 0;width:min(90vw,380px);aspect-ratio:1}
+.wheel-glow{position:absolute;inset:-6%;border-radius:50%;background:radial-gradient(circle,rgba(245,154,35,.35),transparent 65%);filter:blur(6px);transition:opacity .4s}
+#wheel{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.wlab{font:700 6.4px 'DM Sans',sans-serif;fill:#2a1a10;letter-spacing:.1px}
+.bulb{fill:#ffe9a8;animation:blink 1s steps(1) infinite}
+.bulb.b{animation-delay:.5s}
+.spinning .bulb{animation-duration:.18s}
+@keyframes blink{50%{fill:#fff8e0;filter:drop-shadow(0 0 2px #fff6c0)}}
+.pointer{position:absolute;left:50%;top:-14px;width:44px;height:56px;margin-left:-22px;z-index:3;transform-origin:50% 18%;transition:transform .08s}
+.pointer.tick{transform:rotate(-14deg)}
+.hub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:28%;aspect-ratio:1;border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#ff8a5c,#e8452c 55%,#b8301b);color:#fff;font:800 clamp(14px,4.6vw,20px) 'Bricolage Grotesque',sans-serif;cursor:pointer;box-shadow:0 0 0 6px #fff,0 0 0 9px #f1c27d,0 10px 24px rgba(150,40,10,.45),inset 0 -6px 12px rgba(0,0,0,.2);z-index:2;transition:transform .12s;letter-spacing:.5px}
+.hub small{display:block;font:500 10px 'DM Sans';opacity:.85;letter-spacing:0}
+.hub:active{transform:translate(-50%,-50%) scale(.93)}
+.hub:disabled{cursor:default}
+.wnote{text-align:center;color:var(--muted);font-size:13px;margin-top:16px;min-height:18px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 16px 0}
+.opt{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;font-size:13.5px;font-weight:500;cursor:pointer;user-select:none}
+.sw{flex:0 0 40px;height:24px;border-radius:999px;background:var(--line);position:relative;transition:.2s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:.2s}
+.opt.on .sw{background:var(--mint)}.opt.on .sw::after{left:19px}
+.wchips{margin:12px 0 0;padding:0 16px}
+.card.win{border:2px solid var(--orange);animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(.8);opacity:0}}
+.winlabel{font-family:'Bricolage Grotesque';font-weight:800;font-size:17px;color:var(--tomato);margin:16px 6px -2px;text-align:center}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:30}
+
+/* ===== NAV ===== */
+.nav{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);width:calc(100% - 32px);max-width:448px;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:24px;box-shadow:0 12px 30px rgba(0,0,0,.18);display:flex;padding:6px;z-index:10}
+.nav button{flex:1;border:0;background:none;border-radius:18px;padding:9px 0 7px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11.5px;font-weight:700;color:var(--muted);cursor:pointer;transition:.2s}
+.nav button span{font-size:21px;filter:grayscale(1);opacity:.55;transition:.2s}
+.nav button.on{background:var(--soft);color:var(--tomato)}
+.nav button.on span{filter:none;opacity:1;transform:translateY(-1px)}
+.foot{color:var(--muted);font-size:11px;text-align:center;padding:22px 24px 0;line-height:1.6}
+.foot button{border:0;background:none;color:var(--tomato);font-size:11px;font-weight:700;cursor:pointer;text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="hero">
+    <div class="top">
+      <div class="loc">📍 Wągrowiec</div>
+      <div class="clock" id="clock">--:--</div>
+    </div>
+    <h1>Jedzonko<br>Wągrowiec</h1>
+    <div class="greet" id="greet">Smacznego!</div>
+    <div class="stats">
+      <div class="stat live"><b id="stOpen">0</b><span>otwarte teraz</span></div>
+      <div class="stat"><b id="stSoon">0</b><span>zamyka się wkrótce</span></div>
+      <div class="stat"><b id="stFav">0</b><span>ulubionych</span></div>
+    </div>
+  </header>
+
+  <a class="getapp" id="getapp" href="https://github.com/tylkotak7/jedzonko-wagrowiec/releases/latest/download/JedzonkoWagrowiec.apk" target="_blank" rel="noopener">
+    <div class="ic">📲</div>
+    <div><b>Pobierz apkę na Androida</b><small>Plik APK, za darmo</small></div>
+    <span class="go">Pobierz</span>
+  </a>
+
+  <!-- ===== ODKRYWAJ ===== -->
+  <section class="view on" id="v-list">
+    <div class="bar" id="bar">
+      <label class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" id="q" placeholder="Szukaj: kebab, pierogi, carbonara…" autocomplete="off">
+        <button class="clr" id="clr" aria-label="Wyczyść">✕</button>
+      </label>
+      <div class="seg" id="seg">
+        <div class="thumb" id="thumb"></div>
+        <button data-m="open">Otwarte<span class="n" id="nOpen">0</span></button>
+        <button data-m="all" class="on">Wszystkie<span class="n" id="nAll">0</span></button>
+        <button data-m="fav">Ulubione<span class="n" id="nFav">0</span></button>
+      </div>
+      <div class="chips" id="chips"></div>
+    </div>
+    <div class="head">
+      <h2 id="title">Wszystkie miejsca</h2>
+      <label class="sort"><select id="sort">
+        <option value="open">Otwarte najpierw</option>
+        <option value="late">Najdłużej otwarte</option>
+        <option value="az">Alfabetycznie</option>
+      </select></label>
+    </div>
+    <div class="list" id="list"></div>
+  </section>
+
+  <!-- ===== MAPA ===== -->
+  <section class="view" id="v-map">
+    <div class="head" style="padding-top:18px">
+      <h2>Mapa knajp</h2>
+      <div class="legend"><span><i style="background:var(--mint)"></i>otwarte</span><span><i style="background:var(--amber)"></i>wkrótce</span><span><i style="background:#9b8f84"></i>zamknięte</span></div>
+    </div>
+    <div class="mapbox" id="mapbox">
+      <div id="lmap"></div>
+      <svg id="map" viewBox="0 0 423 380" preserveAspectRatio="xMidYMid meet"></svg>
+      <div class="mapctl">
+        <button id="zIn" aria-label="Przybliż">+</button>
+        <button id="zOut" aria-label="Oddal">−</button>
+        <button id="zReset" aria-label="Centrum">⌖</button>
+      </div>
+      <div class="mapfilter"><div class="opt" id="mOpen">Tylko otwarte<div class="sw"></div></div></div>
+    </div>
+    <div class="maphint" id="maphint">Kliknij pinezkę, żeby zobaczyć menu i godziny.</div>
+  </section>
+
+  <!-- ===== KOŁO FORTUNY ===== -->
+  <section class="view" id="v-rand">
+    <div class="wheel-stage" id="stage">
+      <div class="wheel-glow"></div>
+      <svg class="pointer" id="pointer" viewBox="0 0 44 56">
+        <defs><linearGradient id="pg" x1="0" x2="1"><stop offset="0" stop-color="#fff4c2"/><stop offset=".5" stop-color="#f6c344"/><stop offset="1" stop-color="#c98a12"/></linearGradient></defs>
+        <path d="M22 54 L6 18 A17 17 0 1 1 38 18 Z" fill="url(#pg)" stroke="#8a5a08" stroke-width="2"/>
+        <circle cx="22" cy="17" r="6" fill="#e8452c" stroke="#fff" stroke-width="2"/>
+      </svg>
+      <svg id="wheel" viewBox="-120 -120 240 240"></svg>
+      <button class="hub" id="hub">KRĘĆ<small>kliknij!</small></button>
+    </div>
+    <div class="wnote" id="wNote"></div>
+    <div class="opts">
+      <div class="opt on" id="rOpen">Tylko otwarte<div class="sw"></div></div>
+      <div class="opt" id="rFav">Tylko ulubione<div class="sw"></div></div>
+    </div>
+    <div class="chips wchips" id="wChips"></div>
+    <div class="list" id="wResult"></div>
+  </section>
+
+  <div class="foot">
+    <span id="dataInfo">Lista sprawdzona w listopadzie 2026</span> · godziny wg Map Google · menu i ceny z Glovo (w lokalu bywa taniej)<br>
+    <span id="hiddenInfo"></span>
+  </div>
+
+  <nav class="nav">
+    <button class="on" data-v="list"><span>🍽️</span>Odkrywaj</button>
+    <button data-v="map"><span>🗺️</span>Mapa</button>
+    <button data-v="rand"><span>🎡</span>Koło</button>
+    <button data-v="fav"><span>⭐</span>Ulubione</button>
+  </nav>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet"><div class="grab"></div><div class="sh-scroll" id="shBody"></div></div>
+<canvas id="confetti"></canvas>
+
+<script>
+/* ================= DANE =================
+   h: godziny [pon,wt,śr,czw,pt,sob,nd]; "x" = zamknięte, null = brak danych
+   g: [szer, dł] geograficzna
+   m: menu [nazwa, cena]; glovo: adres sklepu w Glovo */
+const D=(a,b,c,d,e,f,g)=>[a,b,c,d,e,f,g];
+const ALL=h=>D(h,h,h,h,h,h,h);
+let KNAJPY=[
+  {n:"RejaNo1",t:"restauracja",k:"kuchnia europejska",a:"ul. Reja 1",tel:"502 913 568",h:D("11-22","11-22","11-22","11-22","11-24","11-24","11-22"),g:[52.81676,17.20391],fav:1,glovo:"rejano1-wag",
+   m:[["Bulion wołowy","31,20 zł"],["Pierogi ruskie (10 szt.)","32,50 zł"],["Pierogi z pieczonym łososiem (10 szt.)","41,60 zł"],["Tatar wołowy ręcznie siekany","46,80 zł"],["Sałata Cezar","48,10 zł"],["Krewetki z chorizo","49,40 zł"],["Szaszłyk z kurczaka","62,40 zł"],["Udon","62,40 zł"],["Sznycel z indyka","70,20 zł"],["Łosoś na makaronie pappardelle","81,90 zł"]]},
+  {n:"Hotel i Restauracja Jamajka",t:"restauracja",k:"kuchnia polska",a:"ul. Kcyńska 129",tel:"67 268 58 60",h:null,g:[52.82549,17.23346],fav:1},
+  {n:"LUKA Bistro & Burger Bar",t:"burgery",k:"burgery, bistro",a:"ul. Kościuszki 49a",tel:"511 969 675",h:ALL("12-21"),g:[52.81711,17.20098],fav:1,glovo:"luka-bistroburger-bar-wag"},
+  {n:"Chrupiąca Przystań (Kebab u Werki)",t:"kebab",k:"kebab, zapiekanki",a:"ul. Straszewska 40",tel:"663 352 688",h:D("x","12-19","12-19","12-19","12-20","12-20","12-19"),g:[52.80412,17.22199],fav:1},
+  {n:"Gang Burger",t:"burgery",k:"burgery smash",a:"ul. Reja 59 (parking Twój Market)",tel:"",h:ALL("12-20"),g:[52.81795,17.21115]},
+  {n:"McDonald's",t:"burgery",k:"fast food, McDrive",a:"ul. 11 Listopada 18",tel:"694 496 007",h:D("6-24","6-24","6-24","6-24","6-2","6-2","6-24"),g:[52.80835,17.23166],glovo:"mcdonalds-wag",
+   m:[["Cheeseburger","9,50 zł"],["McDouble","14,60 zł"],["McChicken®","21,30 zł"],["McCrispy® / Spicy McCrispy®","25,00 zł"],["Big Mac®","27,50 zł"],["9 McNuggets®","27,90 zł"],["20 McNuggets®","42,50 zł"],["Frytki","11,30 zł"],["Coca-Cola®","10,20 zł"]]},
+  {n:"Happy Chicken",t:"burgery",k:"kurczak, chicken burgery",a:"ul. Kasprowicza",tel:"",h:D("x","12-20:30","12-20:30","12-20:30","12-22","12-22","12-21"),g:[52.81390,17.20984],glovo:"happy-chicken-wag",
+   m:[["Chicken Classic Burger","32,00 zł"],["Chicken Cheese Burger","34,00 zł"],["Chicken Hot Chili Cheese Burger","34,00 zł"],["Stripsy","19,00 zł"],["Frytki","14,00 zł"],["Sos (majonez, BBQ, amerykański, joppie)","3,00 zł"]]},
+  {n:"Świat na Widelcu Food Truck",t:"burgery",k:"food truck: burgery, udon, pad thai",a:"ul. 11 Listopada 22",tel:"578 034 480",h:D("12-18","x","12-18","12-18","12-18","12-18","12-16"),g:[52.80391,17.22842]},
+  {n:"Restauracja Zibi",t:"obiady",k:"obiady domowe",a:"ul. Kościuszki 59",tel:"516 983 272",h:ALL("10-18"),g:[52.81998,17.20371],fav:1},
+  {n:"Restauracja Pietrak",t:"restauracja",k:"kuchnia polska, widok na jezioro",a:"ul. Kościuszki 47",tel:"698 977 073",h:ALL("10-21"),g:[52.81529,17.20155]},
+  {n:"Rosalia Restaurant",t:"restauracja",k:"kuchnia polska",a:"Rynek 1",tel:"512 062 387",h:D("x","11-22","11-22","11-22","11-23","11-23","11-21"),g:[52.80582,17.19972]},
+  {n:"Cafe Rene",t:"restauracja",k:"restauracja i kawiarnia",a:"Rynek 17",tel:"534 556 763",h:null,g:[52.80644,17.20091]},
+  {n:"Willisch Cafe",t:"kawiarnia",k:"lody, desery, pizza, obiady",a:"ul. Kościuszki 56",tel:"693 522 435",h:D("12-22","12-22","12-22","12-22","11-24","11-24","11-22"),g:[52.81571,17.20314],glovo:"willisch-cafe-wag",
+   m:[["Zupa pomidorowa","25,50 zł"],["Zupa gulaszowa","25,50 zł"],["Pizza Margherita ok. 32 cm","31,50 zł"],["Kotlet de volaille z masłem","38,50 zł"],["Pizza Bianca e pollo ok. 32 cm","42,50 zł"],["Spaghetti bolognese","43,50 zł"],["Tagliatelle z kurczakiem","43,50 zł"],["Sałatka rzymska z kurczakiem","48,50 zł"],["Kotlet schabowy","52,50 zł"]]},
+  {n:"Makaronowy Raj",t:"makaron",k:"makarony z sosami, na wynos",a:"ul. Średnia 17A",tel:"",h:D("11-19","11-19","11-19","11-19","11-19","11-19","x"),g:[52.81023,17.20243],glovo:"makaronowy-raj-wag",
+   m:[["Bolognese","13,00 zł"],["Pesto Verde VEGE","13,00 zł"],["Bolo Verde","14,30 zł"],["Sos pieczarkowy VEGE","14,30 zł"],["A la carbonara","16,90 zł"],["White Dream VEGE","16,90 zł"],["Grzybowy VEGE","16,90 zł"],["Bolo na ostro z jalapeño / chorizo","16,90 zł"],["Tortellini z wybranym sosem 400 g","24,70 zł"],["Sałatka tortellini / hawajska 100 g","9,00 zł"]]},
+  {n:"Restauracja Nowalijka",t:"obiady",k:"zestawy obiadowe",a:"ul. Skocka 49",tel:"665 473 884",h:D("11-18","11-18","11-18","11-18","11-18","11-18","11-17"),g:[52.79638,17.18425],glovo:"nowalijka-wag",
+   m:[["Rosół","15,00 zł"],["Pomidorowa","15,00 zł"],["Flaki","21,00 zł"],["Kotlecik drobiowy","20,00 zł"],["Kotlet schabowy","35,00 zł"],["Kotlet de volaille","35,00 zł"],["Filet grillowany / panierowany","35,00 zł"],["Wątróbka drobiowa z cebulką","35,00 zł"],["Sałatka Cezar","35,00 zł"]]},
+  {n:"Bar Justynka",t:"obiady",k:"domowe obiady",a:"al. Jana Pawła II 21",tel:"67 262 30 38",h:ALL("9-17"),g:[52.80534,17.19949]},
+  {n:"Cukinia Bar",t:"obiady",k:"obiady domowe, dania dnia",a:"ul. Jeżyka 48",tel:"785 666 217",h:D("12-18","12-18","12-18","12-18","12-18","12-17","12-17"),g:[52.81297,17.20642]},
+  {n:"Mini Bar Palce Lizać",t:"obiady",k:"obiady, kurczak z rożna",a:"ul. Janowiecka 94",tel:"505 046 242",h:D("10-18","10-18","10-18","10-18","10-18","10-16","x"),g:[52.80477,17.22699],glovo:"mini-bar-jedzenie-palce-lizac-wag",
+   m:[["Frytki","10,00 zł"],["Hamburger","20,00 zł"],["Grochówka wiejska","20,00 zł"],["Flaki domowe","20,00 zł"],["Fasolka po bretońsku","20,00 zł"],["Golonka pieczona / po bawarsku","30,00 zł"],["Zestaw z kurczakiem","33,00 zł"],["Bigos domowy","35,00 zł"],["Kurczak z rożna","46,00 zł"]]},
+  {n:"Domowy Talerz",t:"obiady",k:"obiady na wynos",a:"ul. Rogozińska 51",tel:"",h:null,g:[52.80585,17.17986],glovo:"domowy-talerz-wag",
+   m:[["Zupa krem","12,00 zł"],["Kotlet schabowy","35,00 zł"],["Ryba smażona","35,00 zł"]]},
+  {n:"Kawałek Szczęścia",t:"pizza",k:"pizza",a:"ul. Mikołajczyka 62",tel:"725 611 312",h:ALL("12-22"),g:[52.80969,17.22603]},
+  {n:"Pizzeria Tanzo",t:"pizza",k:"pizza, burgery, kebab",a:"Rynek 7",tel:"511 817 707",h:D("12-22","12-22","12-22","12-22","12-22","12-22","13-22"),g:[52.80669,17.19965]},
+  {n:"Pizzeria Mexicana",t:"pizza",k:"pizza",a:"ul. Rgielska 2",tel:"67 262 26 41",h:D("12-21","12-21","12-21","12-21","12-22","12-22","12-21"),g:[52.81488,17.21735]},
+  {n:"Pizzeria Margeritta",t:"pizza",k:"pizza 45 cm, makarony",a:"ul. Jeżyka 58",tel:"603 516 158",h:D("x","14-21","14-21","14-21","14-22","14-22","14-21"),g:[52.81244,17.20397],glovo:"pizzeria-margeritta-wagrowiec-wag",
+   m:[["Frytki 150 g","12,50 zł"],["Frytki grubasy","15,00 zł"],["Pizza Kebab 23 cm","28,00 zł"],["Spaghetti bolognese","30,00 zł"],["Makaron carbonara","34,00 zł"],["Makaron z krewetkami i czosnkiem","44,00 zł"],["Pizza Margherita 45 cm","49,50 zł"],["Pizza Capricciosa 45 cm","60,00 zł"],["Pizza Ufo 45 cm","67,00 zł"]]},
+  {n:"Przystanek 44 Junior",t:"pizza",k:"pizza, obiady, zapiekanki",a:"ul. Kcyńska 47",tel:"577 046 055",h:D("12-20","12-20","12-20","12-20","12-21","12-21","12-20"),g:[52.81377,17.21403],glovo:"przystanek-44-junior-wag",
+   m:[["Hot-dog","9,90 zł"],["Rosół / Pomidorowa","13,50 zł"],["Hamburger","19,80 zł"],["Spaghetti","22,00 zł"],["Margherita średnia 30 cm","24,20 zł"],["Kotlet schabowy / drobiowy","28,00 zł"],["Zupa + kotlet schabowy","35,00 zł"],["Kebab w bułce z frytkami","35,20 zł"]]},
+  {n:"Przystanek 44",t:"pizza",k:"pizza, kurczak z rożna",a:"ul. Straszewska 68",tel:"534 059 533",h:ALL("11-18"),g:[52.80045,17.22560],glovo:"przystanek-44-pizza-i-kurczak-z-rozna-wag",
+   m:[["Rosół / Pomidorowa","13,50 zł"],["Hamburger","19,80 zł"],["Połówka kurczaka","22,00 zł"],["Margherita średnia 30 cm","24,20 zł"],["Kapsalon","26,40 zł"],["Kotlet zapiekany z pieczarkami i serem","28,00 zł"],["Kebab w bułce z frytkami","35,20 zł"],["Cały kurczak","44,00 zł"]]},
+  {n:"Latający Smok",t:"azja",k:"kuchnia chińska i wietnamska",a:"ul. Wachowiaka 1",tel:"67 262 14 64",h:D("11-21","11-21","11-21","11-21","11-21","11-21","11-19"),g:[52.81031,17.19993],glovo:"bar-latajacy-smok-wag",
+   m:[["Zupa krabowa","15,00 zł"],["Zupa pho z wołowiną","27,00 zł"],["Kurczak w chrupiącym cieście","29,50 zł"],["Pho smażony z wołowiną","32,00 zł"],["Szaszłyk po tajlandzku","32,00 zł"],["Ryż smażony z krewetkami","32,00 zł"],["Kurczak w pięciu smakach","35,00 zł"],["Pad thai z kurczakiem","35,00 zł"],["Kaczka po tonkińsku","48,00 zł"]]},
+  {n:"Zahir Kebab",t:"kebab",k:"kebab, kuchnia turecka",a:"ul. Kościuszki 5b",tel:"459 566 632",h:D("11-22","11-22","11-22","11-22","11-22:30","11-22:30","12-22"),g:[52.80947,17.19864],glovo:"zahir-kebab-wag",
+   m:[["Kebab Box","32,00 zł"],["Kebab Box Rice","32,00 zł"],["Kebab w bułce","34,00 zł"],["Zahir Rollo Special","34,00 zł"],["Talerz Falafel Rice","34,00 zł"],["Rollo Kebab (średnie)","36,00 zł"],["Rollo Zahir Greko (średnie)","40,00 zł"],["Talerz Kebab Rice","42,00 zł"],["Mega Talerz Rice","58,00 zł"]]},
+  {n:"Kebab Wrap n Roll",t:"kebab",k:"kebab",a:"ul. Św. Wojciecha 5",tel:"577 146 913",h:D("10-24","10-24","10-24","10-24","10-1:30","10-1:30","10-24"),g:[52.81594,17.21554],glovo:"kebab-wrap-n-roll-wag",
+   m:[["Tortilla Kebab","20,80 zł"],["Kebab Box","20,80 zł"],["Pita Kebab","23,40 zł"],["Kebab amerykański z frytkami (pita)","26,00 zł"],["Chrupiące kawałki kurczaka","26,00 zł"],["Kebab w bułce","35,10 zł"],["Danie na talerzu","39,00 zł"],["Wrap N Roll Special (pita)","41,60 zł"]]},
+  {n:"Doner King's Kebab",t:"kebab",k:"kebab, burgery",a:"ul. Kasprowicza 44",tel:"730 275 697",h:D("12-22","12-22","12-22","12-22","12-22","12-22","14-22"),g:[52.81361,17.20873],glovo:"istanbul-wag",
+   m:[["Frytki","11,50 zł"],["Kebab wegetariański","17,50 zł"],["Durum Rollo","30,00 zł"],["Burger","34,00 zł"],["Cheeseburger","36,00 zł"],["Doner kebab w bułce","37,50 zł"],["American Burger","39,00 zł"],["Zestaw na talerzu mały / duży","41,50 / 44,50 zł"]]},
+  {n:"Kabul Kebab",t:"kebab",k:"kebab",a:"ul. 11 Listopada 1",tel:"725 647 955",h:D("11-21","11-21","11-21","11-21","11-21","11-21","x"),g:[52.80785,17.22976]},
+  {n:"Zarin Kebab",t:"kebab",k:"kebab, kapsalon",a:"ul. Leśna 39",tel:"734 730 044",h:D("10-23","10-23","10-23","10-23","10-0:30","10-0:30","10-24"),g:[52.81433,17.17766],glovo:"zarin-kebab-wag",
+   m:[["Rollo Kebab Pita","33,00 zł"],["Kebab Rollo Amerykański","37,00 zł"],["Kebab Box","42,00 zł"],["Kebab w bułce","44,00 zł"],["Special Kebab Box","46,00 zł"],["Kebab w bułce – samo mięso","49,00 zł"],["Kapsalon","52,00 zł"],["Danie wołowina","54,00 zł"]]},
+  {n:"Kebab Point",t:"kebab",k:"kebab, do późna",a:"ul. Kcyńska 67",tel:"696 799 822",h:D("10-1","10-1","10-1","10-1","10-3","10-3","10-1"),g:[52.81542,17.21686],glovo:"kebab-point-wagrowiec-wag",
+   m:[["Kebab Rollo z kurczakiem","17,00 zł"],["Kids Box Lawasz","27,00 zł"],["Rollo Gigantic Lawasz","32,00 zł"],["Persian Kebab Lawasz","33,00 zł"],["Kapsalon Lawasz","33,00 zł"],["Falafel danie","33,00 zł"],["Kebab z kurczakiem lub woł-baraniną","34,00 zł"],["Fajita","39,00 zł"],["Talerz samo mięso","45,00 zł"]]},
+  {n:"Luka Cafe",t:"kawiarnia",k:"kawa, desery, makarony",a:"ul. Średnia 31",tel:"577 307 755",h:D("11-19","11-19","11-19","11-19","11-19","x","x"),g:[52.81110,17.20314]},
+  {n:"Kilian Cukiernia",t:"kawiarnia",k:"cukiernia, kawa",a:"Rynek 15",tel:"600 871 327",h:D("6-18","6-18","6-18","6-18","6-18","8-16","9-16"),g:[52.80663,17.20100]},
+  {n:"Kawiarnia Marcelinka",t:"kawiarnia",k:"kawa, ciasta, lody",a:"ul. Nad Nielbą 82A",tel:"519 380 437",h:D("x","11-19","11-19","11-19","11-20","11-20","11-19"),g:[52.80930,17.21516]},
+  /* 🐸 easter egg – widoczna tylko 21:00–22:59 */
+  {n:"Żabka – Pizza Książula",t:"zabka",k:"tylko dla nocnych marków 🌙",a:"Rynek 11",tel:"",h:D("6-23","6-23","6-23","6-23","6-23","6-23","9-21"),g:[52.80697,17.20001],night:[21*60,23*60],
+   m:[["Pizza Książula Fat Peppa (pepperoni)","24,99 zł"],["Pizza Książula Fat Cheese (ser + jalapeño)","24,99 zł"]]}
+];
+
+let dataDate="";
+const CAT={
+  wszystko:{e:"🍽️",l:"Wszystko",c:"#ffe3d6"},kebab:{e:"🥙",l:"Kebab",c:"#ffedd2"},pizza:{e:"🍕",l:"Pizza",c:"#ffe0d9"},
+  burgery:{e:"🍔",l:"Burgery",c:"#ffe8c6"},obiady:{e:"🍲",l:"Obiady",c:"#fff0c9"},makaron:{e:"🍝",l:"Makarony",c:"#fff3c4"},
+  restauracja:{e:"🍷",l:"Restauracje",c:"#f3e2ff"},azja:{e:"🥢",l:"Azja i sushi",c:"#ffe1e6"},
+  kawiarnia:{e:"☕",l:"Kawiarnie",c:"#efe4d8"},ryby:{e:"🐟",l:"Ryby",c:"#d9f0ff"},zabka:{e:"🐸",l:"Żabka",c:"#d5f5d9"}
+};
+const DNI=["pon","wt","śr","czw","pt","sob","nd"];
+const DNI_PELNE=["Poniedziałek","Wtorek","Środa","Czwartek","Piątek","Sobota","Niedziela"];
+
+/* ================= GODZINY ================= */
+const toMin=s=>{const[h,m="0"]=s.split(":");return(+h)*60+(+m)};
+const fmt=m=>{m=((m%1440)+1440)%1440;return String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0")};
+const span=d=>{if(!d||d==="x")return null;const[o,c]=d.split("-");let a=toMin(o),b=toMin(c);if(b<=a)b+=1440;return[a,b]};
+const left=m=>m<60?`${m} min`:`${Math.floor(m/60)} h ${m%60?m%60+" min":""}`.trim();
+const nowMin=(d=new Date())=>d.getHours()*60+d.getMinutes();
+function status(p,now=new Date()){
+  if(!p.h)return{s:"unk",t:"Brak godzin – sprawdź na mapie",rank:2};
+  const d=(now.getDay()+6)%7,m=nowMin(now);
+  let win=null;
+  const y=span(p.h[(d+6)%7]);if(y&&m+1440<y[1])win=[y[0]-1440,y[1]-1440];
+  const t=span(p.h[d]);if(!win&&t&&m>=t[0]&&m<t[1])win=t;
+  if(win){
+    const rest=win[1]-m,pct=Math.max(4,Math.min(100,rest/(win[1]-win[0])*100));
+    if(rest<=60)return{s:"soon",t:`Zamyka za ${left(rest)}`,rank:1,close:win[1],pct};
+    return{s:"open",t:`Otwarte do ${fmt(win[1])}`,rank:0,close:win[1],pct};
+  }
+  if(t&&m<t[0])return{s:"closed",t:`Otwiera dziś o ${fmt(t[0])}`,rank:3,next:t[0]-m};
+  for(let i=1;i<=7;i++){const n=span(p.h[(d+i)%7]);if(n)return{s:"closed",t:`Otwiera ${i===1?"jutro":DNI[(d+i)%7]} o ${fmt(n[0])}`,rank:3,next:i*1440+n[0]-m}}
+  return{s:"closed",t:"Zamknięte",rank:3,next:1e9};
+}
+const isOpen=st=>st.s==="open"||st.s==="soon";
+const nightOK=p=>!p.night||(nowMin()>=p.night[0]&&nowMin()<p.night[1]);
+
+/* ================= STAN ================= */
+const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(k)||"null");return v??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let favs=store.get("jw-favs",null);if(!Array.isArray(favs))favs=KNAJPY.filter(p=>p.fav).map(p=>p.n);
+let hidden=store.get("jw-hidden",[]);if(!Array.isArray(hidden))hidden=[];
+const saveFavs=()=>store.set("jw-favs",favs);
+let mode="all",cat="wszystko";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm=s=>(s||"").toLowerCase().replace(/ł/g,"l").normalize("NFD").replace(/[̀-ͯ]/g,"");
+const gmaps=p=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(p.n.replace(/ \(.*\)/,"")+", "+p.a.replace(/ \(.*\)/,"")+", Wągrowiec");
+const gnav=p=>p.g?`https://www.google.com/maps/dir/?api=1&destination=${p.g[0]},${p.g[1]}`:gmaps(p);
+const telHref=p=>"tel:+48"+p.tel.replace(/\s/g,"");
+const byName=n=>KNAJPY.find(k=>k.n===n);
+const visibleAll=()=>KNAJPY.filter(p=>!hidden.includes(p.n)&&nightOK(p));
+const ICON={
+  map:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
+  nav:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-8-8 18-2-8z"/></svg>',
+  tel:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>',
+  menu:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>',
+  bag:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>'
+};
+
+/* ================= LISTA ================= */
+function base(){
+  const q=norm($("q").value);
+  return visibleAll().map(p=>({...p,st:status(p)})).filter(p=>{
+    if(cat!=="wszystko"&&p.t!==cat)return false;
+    if(q&&!norm(p.n+" "+p.k+" "+p.a+" "+(CAT[p.t]?.l||"")+" "+(p.m||[]).map(x=>x[0]).join(" ")).includes(q))return false;
+    return true;
+  });
+}
+function sortList(v){
+  const s=$("sort").value,f=p=>favs.includes(p.n)?0:1,z=p=>p.t==="zabka"?0:1;
+  return v.sort((a,b)=>{
+    if(s==="az")return a.n.localeCompare(b.n,"pl");
+    if(s==="late"){const ca=isOpen(a.st)?a.st.close:-1,cb=isOpen(b.st)?b.st.close:-1;return cb-ca||a.st.rank-b.st.rank||a.n.localeCompare(b.n,"pl")}
+    return a.st.rank-b.st.rank||z(a)-z(b)||f(a)-f(b)||(a.st.next||0)-(b.st.next||0)||a.n.localeCompare(b.n,"pl");
+  });
+}
+function card(p,i,extra=""){
+  const st=p.st||status(p),fv=favs.includes(p.n),c=CAT[p.t]||CAT.wszystko,fr=p.t==="zabka";
+  const prog=isOpen(st)?`<div class="bar-time"><b style="width:${st.pct}%"></b></div>`:"";
+  const tags=[p.m?`<span class="tag menu">📋 Menu ${p.m.length} pozycji</span>`:"",fr?`<span class="tag" style="background:#d5f5d9;color:#1f7a32">od ${fmt(p.night[0])} do ${fmt(p.night[1])} 😏</span>`:""].join("");
+  return `<div class="card ${st.s==="closed"?"closed":""} ${fr?"frog":""} ${extra}" data-open="${esc(p.n)}" style="animation-delay:${Math.min(i,12)*22}ms">
+    <div class="tile" style="background:${c.c}">${c.e}</div>
+    <div>
+      <div class="name">${esc(p.n)}</div>
+      <div class="sub">${esc(p.k)} · ${esc(p.a)}</div>
+      ${tags?`<div class="tags">${tags}</div>`:""}
+      <div class="status"><span class="pill ${st.s}"><i></i>${st.t}</span>${prog}</div>
+    </div>
+    <button class="star ${fv?"on":""}" data-n="${esc(p.n)}" aria-label="Ulubione">⭐</button>
+    <div class="acts">
+      <span class="btn main" data-open="${esc(p.n)}">${ICON.menu}${p.m?"Menu i info":"Szczegóły"}</span>
+      <a class="btn" href="${gnav(p)}" target="_blank" rel="noopener">${ICON.nav}Prowadź</a>
+    </div>
+  </div>`;
+}
+function render(){
+  const all=base();
+  const counts={open:all.filter(p=>isOpen(p.st)).length,all:all.length,fav:all.filter(p=>favs.includes(p.n)).length};
+  $("nOpen").textContent=counts.open;$("nAll").textContent=counts.all;$("nFav").textContent=counts.fav;
+  let v=all;
+  if(mode==="open")v=all.filter(p=>isOpen(p.st));
+  if(mode==="fav")v=all.filter(p=>favs.includes(p.n));
+  v=sortList(v);
+  $("title").textContent={open:"Otwarte teraz",all:"Wszystkie miejsca",fav:"Twoje ulubione"}[mode]+(cat!=="wszystko"?` · ${CAT[cat].l}`:"");
+  let html="";
+  if(!v.length){
+    html=`<div class="empty"><b>${mode==="open"?"😴":mode==="fav"?"⭐":"🥲"}</b>${
+      mode==="open"?"Teraz nic tu nie jest otwarte.<br>Zajrzyj do zakładki „Wszystkie”.":
+      mode==="fav"?"Nie masz tu jeszcze ulubionych.<br>Kliknij gwiazdkę przy knajpie.":"Nic nie pasuje do wyszukiwania."}</div>`;
+  }else if($("sort").value==="az"){
+    html=v.map(card).join("");
+  }else{
+    const groups=[["Otwarte","var(--mint)",p=>p.st.s==="open"],["Zamyka się wkrótce","var(--amber)",p=>p.st.s==="soon"],["Godziny nieznane","var(--muted)",p=>p.st.s==="unk"],["Zamknięte","var(--closed)",p=>p.st.s==="closed"]];
+    if($("sort").value==="late")groups.splice(0,2,["Otwarte – najdłużej na górze","var(--mint)",p=>isOpen(p.st)]);
+    let i=0;
+    for(const[l,col,fn]of groups){const g=v.filter(fn);if(!g.length)continue;
+      html+=`<div class="sec"><span class="dot" style="background:${col}"></span>${l} · ${g.length}</div>`+g.map(p=>card(p,i++)).join("")}
+  }
+  $("list").innerHTML=html;
+  hud();
+  if(dataDate)$("dataInfo").textContent="Dane z "+dataDate.split("-").reverse().join(".");
+  $("hiddenInfo").innerHTML=hidden.length?`Ukryte jako zamknięte: ${hidden.length} · <button id="unhide">pokaż je z powrotem</button>`:"";
+  if(hidden.length)$("unhide").onclick=()=>{hidden=[];store.set("jw-hidden",hidden);chips();render()};
+}
+function chips(){
+  const q=norm($("q").value);
+  const vis=visibleAll();
+  const cnt=k=>vis.filter(p=>(k==="wszystko"||p.t===k)&&(!q||norm(p.n+" "+p.k+" "+p.a).includes(q))).length;
+  if(cat!=="wszystko"&&!cnt(cat))cat="wszystko";
+  $("chips").innerHTML=Object.entries(CAT).filter(([k])=>k==="wszystko"||vis.some(p=>p.t===k)).map(([k,v])=>`<button class="chip ${k===cat?"on":""} ${k==="zabka"?"frog":""}" data-k="${k}"><i>${v.e}</i>${v.l}<small>${cnt(k)}</small></button>`).join("");
+  $("chips").querySelectorAll(".chip").forEach(b=>b.onclick=()=>{cat=b.dataset.k;chips();render()});
+}
+function setMode(m){
+  mode=m;const idx={open:0,all:1,fav:2}[m];
+  $("thumb").style.transform=`translateX(${idx*100}%)`;
+  $("seg").querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.m===m));
+  render();
+}
+$("seg").querySelectorAll("button").forEach(b=>b.onclick=()=>{setMode(b.dataset.m);navOn(b.dataset.m==="fav"?"fav":"list")});
+function hud(){
+  const now=new Date(),st=visibleAll().map(p=>status(p,now));
+  $("stOpen").textContent=st.filter(isOpen).length;
+  $("stSoon").textContent=st.filter(s=>s.s==="soon").length;
+  $("stFav").textContent=favs.length;
+  $("clock").textContent=DNI[(now.getDay()+6)%7]+" · "+fmt(nowMin(now));
+  const h=now.getHours();
+  $("greet").textContent=h<5?"Nocny głód? Kebab Point czeka 🌙":h<11?"Dzień dobry! Pora na śniadanie 🥐":h<16?"Czas na obiad 🍲":h<21?"Co na kolację? 🍕":h<23?"🐸 Żabka z Książulą właśnie się pojawiła…":"Późny głód? 🌙";
+}
+
+/* ================= SZCZEGÓŁY + MENU ================= */
+function openSheet(n){
+  const p=byName(n);if(!p)return;
+  const st=status(p),c=CAT[p.t]||CAT.wszystko,fv=favs.includes(p.n),d=(new Date().getDay()+6)%7;
+  const menu=p.m?`<div class="box"><h4>📋 Menu <small>${p.t==="zabka"?"cena z premiery, październik 2026":"ceny z Glovo"+(p.mu?" z "+p.mu.split("-").reverse().join("."):"")+" · w lokalu zwykle taniej"}</small></h4>
+      ${p.m.map(([a,b])=>`<div class="mrow"><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join("")}
+      ${p.glovo?`<div class="note">To wybrane pozycje. Pełne menu: <a href="https://glovoapp.com/pl/pl/wagrowiec/stores/${p.glovo}" target="_blank" rel="noopener" style="color:var(--tomato);font-weight:700">otwórz w Glovo</a></div>`:""}
+      ${p.t==="zabka"?`<div class="note">Ta karta pojawia się w apce tylko między 21:00 a 23:00. Dla beki 🐸</div>`:""}
+    </div>`
+    :`<div class="box"><h4>📋 Menu</h4><div class="nomenu">Tego lokalu nie ma na Glovo, więc nie mam jego menu. Zerknij na <a href="https://www.google.com/search?q=${encodeURIComponent(p.n.replace(/ \(.*\)/,"")+" Wągrowiec menu")}" target="_blank" rel="noopener" style="color:var(--tomato);font-weight:700">menu w Google</a> albo zadzwoń.</div></div>`;
+  const hrs=p.h?`<div class="box"><h4>🕐 Godziny</h4><div class="hrs">${p.h.map((x,i)=>`<span class="${i===d?"t":""}">${DNI_PELNE[i]}</span><span class="${i===d?"t":""}">${x==="x"?"zamknięte":x.split("-").map(s=>fmt(toMin(s))).join(" – ")}</span>`).join("")}</div></div>`
+    :`<div class="box"><h4>🕐 Godziny</h4><div class="nomenu">Brak godzin w Mapach Google. Sprawdź na mapie albo zadzwoń.</div></div>`;
+  $("shBody").innerHTML=`
+    <div class="sh-head">
+      <div class="tile" style="background:${c.c}">${c.e}</div>
+      <div><h3>${esc(p.n)}</h3><div class="sub">${esc(p.k)}</div><div class="sub">📍 ${esc(p.a)}</div></div>
+      <button class="sh-x" id="shX" aria-label="Zamknij">✕</button>
+    </div>
+    <div class="status"><span class="pill ${st.s}"><i></i>${st.t}</span><button class="star ${fv?"on":""}" data-n="${esc(p.n)}" style="margin-left:auto">⭐</button></div>
+    <div class="sh-acts">
+      <a class="btn hot" href="${gnav(p)}" target="_blank" rel="noopener">${ICON.nav}Prowadź</a>
+      ${p.tel?`<a class="btn" href="${telHref(p)}">${ICON.tel}${p.tel}</a>`:`<span class="btn" style="opacity:.45">${ICON.tel}brak tel.</span>`}
+      ${p.glovo?`<a class="btn" href="https://glovoapp.com/pl/pl/wagrowiec/stores/${p.glovo}" target="_blank" rel="noopener">${ICON.bag}Zamów</a>`:`<a class="btn" href="${gmaps(p)}" target="_blank" rel="noopener">${ICON.map}Mapa</a>`}
+    </div>
+    ${menu}${hrs}
+    ${p.t==="zabka"?"":`<button class="hide-btn" id="shHide">🚫 Ten lokal jest zamknięty na stałe – ukryj go</button>`}`;
+  $("shX").onclick=closeSheet;
+  if($("shHide"))$("shHide").onclick=()=>{hidden=[...new Set([...hidden,p.n])];store.set("jw-hidden",hidden);closeSheet();chips();render();refreshViews()};
+  $("sheet").classList.add("on");$("scrim").classList.add("on");document.body.classList.add("lock");
+  $("shBody").scrollTop=0;
+}
+function closeSheet(){$("sheet").classList.remove("on");$("scrim").classList.remove("on");document.body.classList.remove("lock")}
+$("scrim").onclick=closeSheet;
+/* przycisk „wstecz” w apce na Androida */
+window.appBack=()=>{if($("sheet").classList.contains("on")){closeSheet();return true}
+  if(!$("v-list").classList.contains("on")||mode==="fav"){document.querySelector('.nav button[data-v="list"]').click();return true}return false};
+addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet()});
+/* przeciągnij arkusz w dół, żeby zamknąć */
+(()=>{let y0=null,dy=0;const sh=$("sheet");
+  sh.addEventListener("touchstart",e=>{if($("shBody").scrollTop>0)return;y0=e.touches[0].clientY;dy=0},{passive:true});
+  sh.addEventListener("touchmove",e=>{if(y0==null)return;dy=Math.max(0,e.touches[0].clientY-y0);sh.style.transition="none";sh.style.transform=`translate(-50%,${dy}px)`},{passive:true});
+  sh.addEventListener("touchend",()=>{if(y0==null)return;sh.style.transition="";sh.style.transform="";if(dy>110)closeSheet();y0=null});
+})();
+
+/* kliknięcia: gwiazdka / otwarcie karty */
+document.addEventListener("click",e=>{
+  const s=e.target.closest(".star");
+  if(s){e.stopPropagation();const n=s.dataset.n;favs=favs.includes(n)?favs.filter(x=>x!==n):[...favs,n];saveFavs();
+    document.querySelectorAll(".star").forEach(b=>{if(b.dataset.n===n)b.classList.toggle("on",favs.includes(n))});
+    render();refreshViews();return}
+  if(e.target.closest("a"))return;
+  const o=e.target.closest("[data-open]");if(o)openSheet(o.dataset.open);
+});
+
+/* ================= MAPA ================= */
+let lmap=null,lmarkers=null,mapMode=null,tilesOK=false;
+const pinColor=s=>s==="open"?"#12a066":s==="soon"?"#d98a00":s==="unk"?"#b7a998":"#9b8f84";
+function mapItems(){const only=$("mOpen").classList.contains("on");return visibleAll().filter(p=>p.g).map(p=>({...p,st:status(p)})).filter(p=>!only||isOpen(p.st)).sort((a,b)=>(isOpen(a.st)?1:0)-(isOpen(b.st)?1:0))}
+function initMap(){
+  if(mapMode)return drawMap();
+  if(!window.L){useSvg();return}
+  mapMode="leaflet";
+  lmap=L.map("lmap",{zoomControl:false,attributionControl:true}).setView([52.8105,17.2045],14);
+  const tl=L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",{subdomains:"abcd",maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> © <a href="https://carto.com/">CARTO</a>'}).addTo(lmap);
+  tl.on("tileload",()=>{tilesOK=true});
+  lmarkers=L.layerGroup().addTo(lmap);
+  lmap.on("zoomend",()=>$("lmap").classList.toggle("lmap-hide-names",lmap.getZoom()<16));
+  $("lmap").classList.add("lmap-hide-names");
+  drawMap();
+  setTimeout(()=>{if(!tilesOK)useSvg()},4000);
+}
+function useSvg(){
+  if(lmap){lmap.remove();lmap=null}
+  mapMode="svg";$("mapbox").classList.add("svg");
+  $("maphint").textContent="Uproszczony plan (w tym podglądzie nie da się wczytać prawdziwej mapy – w apce i na stronie będzie z ulicami). Kliknij pinezkę.";
+  drawMap();
+}
+function drawMap(){
+  if(mapMode==="leaflet"){
+    lmarkers.clearLayers();
+    mapItems().forEach(p=>{
+      const c=CAT[p.t]||CAT.wszystko,fv=favs.includes(p.n);
+      const icon=L.divIcon({className:"",iconSize:[38,38],iconAnchor:[19,19],
+        html:`<div class="lpin ${p.st.s==="closed"?"closed":""} ${p.t==="zabka"?"frog":""}" style="--c:${pinColor(p.st.s)}">${c.e}${fv?'<span class="fv">⭐</span>':""}</div><div class="lname">${esc(p.n.replace(/ \(.*\)/,""))}</div>`});
+      L.marker(p.g,{icon,zIndexOffset:isOpen(p.st)?500:0}).on("click",()=>openSheet(p.n)).addTo(lmarkers);
+    });
+  }else if(mapMode==="svg")drawSvg();
+}
+$("zIn").onclick=()=>mapMode==="leaflet"?lmap.zoomIn():zoomAt(1.5);
+$("zOut").onclick=()=>mapMode==="leaflet"?lmap.zoomOut():zoomAt(1/1.5);
+$("zReset").onclick=()=>mapMode==="leaflet"?lmap.setView([52.8105,17.2045],14):(vb=[...START],setVB());
+
+/* ---- zapasowa mapa SVG ---- */
+const LON0=17.170,LAT0=52.830,K=10000;
+const proj=([lat,lon])=>[(lon-LON0)*0.6046*K,(LAT0-lat)*K];
+const FULL=[0,0,423,380],START=[112,75,200,240];let vb=[...START];
+const svgEl=$("map");
+function setVB(){svgEl.setAttribute("viewBox",vb.join(" "));const z=FULL[2]/vb[2];
+  svgEl.querySelectorAll(".pin").forEach(g=>{const[x,y]=g.dataset.xy.split(",").map(Number);g.setAttribute("transform",`translate(${x} ${y}) scale(${1/Math.sqrt(z)})`)});
+  svgEl.querySelectorAll(".pin .plabel").forEach(t=>t.style.display=z>=2.6?"":"none")}
+function drawSvg(){
+  const P=(lat,lon)=>proj([lat,lon]).map(v=>v.toFixed(1)).join(",");
+  const bg=`<defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="currentColor" stroke-opacity=".06" stroke-width=".6"/></pattern></defs>
+  <rect x="-400" y="-400" width="1300" height="1200" fill="url(#grid)" style="color:var(--ink)"/>
+  <path d="M${P(52.8185,17.1935)} C${P(52.8200,17.1990)} ${P(52.8210,17.2010)} ${P(52.8260,17.2025)} S${P(52.8380,17.2030)} ${P(52.8500,17.2000)} L${P(52.8500,17.1880)} C${P(52.8380,17.1900)} ${P(52.8280,17.1890)} ${P(52.8185,17.1935)}Z" fill="#9fd3ec" opacity=".55"/>
+  <circle cx="${proj([52.8066,17.2002])[0]}" cy="${proj([52.8066,17.2002])[1]}" r="9" fill="var(--orange)" opacity=".16"/>
+  <text x="${proj([52.8066,17.2002])[0]}" y="${proj([52.8066,17.2002])[1]+15}" text-anchor="middle" class="plabel" style="font-size:6.5px;fill:var(--muted)">Rynek</text>`;
+  svgEl.innerHTML=bg+mapItems().map(p=>{
+    const[x,y]=proj(p.g),c=CAT[p.t]||CAT.wszystko,fv=favs.includes(p.n);
+    return `<g class="pin" data-n="${esc(p.n)}" data-xy="${x.toFixed(1)},${y.toFixed(1)}"><circle class="halo" r="8.5" fill="#fff" stroke="${pinColor(p.st.s)}" stroke-width="2.6"/><text text-anchor="middle" dy="3.4" font-size="9">${c.e}</text>${fv?`<text x="6" y="-5" font-size="6">⭐</text>`:""}<text class="plabel" text-anchor="middle" y="17">${esc(p.n.replace(/ \(.*\)/,"").slice(0,22))}</text></g>`}).join("");
+  setVB();
+}
+let pts=new Map(),moved=false,start=null;
+const toSvg=(cx,cy)=>{const r=svgEl.getBoundingClientRect(),s=Math.max(vb[2]/r.width,vb[3]/r.height),ox=(r.width-vb[2]/s)/2,oy=(r.height-vb[3]/s)/2;return[vb[0]+(cx-r.left-ox)*s,vb[1]+(cy-r.top-oy)*s]};
+function zoomAt(f,cx,cy){const nw=Math.min(FULL[2],Math.max(FULL[2]/7,vb[2]/f)),k=nw/vb[2];const[x,y]=cx==null?[vb[0]+vb[2]/2,vb[1]+vb[3]/2]:toSvg(cx,cy);vb=[x-(x-vb[0])*k,y-(y-vb[1])*k,nw,vb[3]*k];clamp();setVB()}
+function clamp(){vb[0]=Math.min(FULL[2]-vb[2]*.3,Math.max(-vb[2]*.7,vb[0]));vb[1]=Math.min(FULL[3]-vb[3]*.3,Math.max(-vb[3]*.7,vb[1]))}
+svgEl.addEventListener("pointerdown",e=>{svgEl.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);moved=false;start={vb:[...vb],pts:new Map(pts)};svgEl.classList.add("drag")});
+svgEl.addEventListener("pointermove",e=>{
+  if(!pts.has(e.pointerId))return;pts.set(e.pointerId,[e.clientX,e.clientY]);
+  const r=svgEl.getBoundingClientRect(),s=Math.max(start.vb[2]/r.width,start.vb[3]/r.height);
+  if(pts.size===1&&start.pts.size===1){const[a]=start.pts.values(),[b]=pts.values(),dx=b[0]-a[0],dy=b[1]-a[1];if(Math.hypot(dx,dy)>4)moved=true;vb=[start.vb[0]-dx*s,start.vb[1]-dy*s,start.vb[2],start.vb[3]];clamp();setVB()}
+  else if(pts.size===2){moved=true;const[p1,p2]=[...pts.values()],[q1,q2]=[...start.pts.values()];if(!q2){start={vb:[...vb],pts:new Map(pts)};return}
+    const f=Math.hypot(p1[0]-p2[0],p1[1]-p2[1])/Math.hypot(q1[0]-q2[0],q1[1]-q2[1]);vb=[...start.vb];zoomAt(f,(p1[0]+p2[0])/2,(p1[1]+p2[1])/2)}
+});
+const up=e=>{const single=pts.size===1;pts.delete(e.pointerId);start={vb:[...vb],pts:new Map(pts)};if(!pts.size)svgEl.classList.remove("drag");
+  if(e.type==="pointerup"&&single&&!moved){try{svgEl.releasePointerCapture(e.pointerId)}catch(_){}
+    const pin=document.elementFromPoint(e.clientX,e.clientY)?.closest(".pin");if(pin)openSheet(pin.dataset.n)}};
+svgEl.addEventListener("pointerup",up);svgEl.addEventListener("pointercancel",up);
+svgEl.addEventListener("wheel",e=>{e.preventDefault();zoomAt(e.deltaY<0?1.25:.8,e.clientX,e.clientY)},{passive:false});
+function opt(el,fn){el.onclick=()=>{el.classList.toggle("on");fn&&fn()}}
+opt($("mOpen"),drawMap);
+
+/* ================= KOŁO FORTUNY ================= */
+const WCOL=[["#ff7a59","#ffb199"],["#ffc93c","#ffe39a"],["#4cc38a","#a6ecc8"],["#4aa8ff","#a9d5ff"],["#ff6fae","#ffb6d6"],["#ff9f43","#ffd0a1"],["#9b7bff","#cdbdff"],["#2ec4b6","#9be8df"],["#ff5d5d","#ffb0b0"],["#7bc043","#c2e6a3"],["#f9a03f","#fcd29f"],["#5c7cfa","#b3c2ff"],["#e64980","#f7a8c8"],["#20c997","#9aeccf"]];
+let wCat="wszystko",wPool=[],wAngle=0,spinning=false,lastSeg=-1;
+function wheelPool(){
+  const ro=$("rOpen").classList.contains("on"),rf=$("rFav").classList.contains("on");
+  return visibleAll().map(p=>({...p,st:status(p)})).filter(p=>(!ro||isOpen(p.st))&&(!rf||favs.includes(p.n))&&(wCat==="wszystko"||p.t===wCat));
+}
+function wheelChips(){
+  const vis=visibleAll();
+  $("wChips").innerHTML=Object.entries(CAT).filter(([k])=>k==="wszystko"||vis.some(p=>p.t===k)).map(([k,v])=>`<button class="chip ${k===wCat?"on":""} ${k==="zabka"?"frog":""}" data-k="${k}"><i>${v.e}</i>${v.l}</button>`).join("");
+  $("wChips").querySelectorAll(".chip").forEach(b=>b.onclick=()=>{if(spinning)return;wCat=b.dataset.k;wheelChips();buildWheel()});
+}
+function buildWheel(){
+  if(spinning)return;
+  let pool=wheelPool();const total=pool.length;
+  if(pool.length>14)pool=pool.sort(()=>Math.random()-.5).slice(0,14);
+  wPool=pool;const n=pool.length,w=$("wheel");
+  $("wNote").textContent=!n?"Nic nie pasuje – zmień filtry poniżej":total>14?`🎲 Na kole 14 losowych z ${total} miejsc`:`${n} ${n===1?"miejsce":n<5?"miejsca":"miejsc"} na kole`;
+  $("hub").disabled=!n;
+  const R=100,rad=a=>(a-90)*Math.PI/180;
+  let defs="",segs="";
+  pool.forEach((p,i)=>{
+    const [c1,c2]=WCOL[i%WCOL.length];
+    defs+=`<radialGradient id="wg${i}" cx="0" cy="0" r="100" gradientUnits="userSpaceOnUse"><stop offset=".25" stop-color="${c2}"/><stop offset="1" stop-color="${c1}"/></radialGradient>`;
+    const seg=360/n,a0=i*seg,a1=(i+1)*seg,large=seg>180?1:0;
+    const x0=R*Math.cos(rad(a0)),y0=R*Math.sin(rad(a0)),x1=R*Math.cos(rad(a1)),y1=R*Math.sin(rad(a1));
+    const d=n===1?`M0 -${R}A${R} ${R} 0 1 1 -0.01 -${R}Z`:`M0 0L${x0.toFixed(2)} ${y0.toFixed(2)}A${R} ${R} 0 ${large} 1 ${x1.toFixed(2)} ${y1.toFixed(2)}Z`;
+    const mid=a0+seg/2,nm=p.n.replace(/ \(.*\)/,"").replace(/^(Restauracja|Pizzeria|Hotel i Restauracja|Kawiarnia) /,"").replace(/^Żabka – /,"Żabka ");
+    const short=nm.length>12?nm.slice(0,11)+"…":nm;
+    segs+=`<path d="${d}" fill="url(#wg${i})" stroke="rgba(255,255,255,.9)" stroke-width="1.2"/>
+      <g transform="rotate(${mid-90})"><text x="40" y="2.3" class="wlab">${esc(short)}</text><text x="86" y="0" font-size="10" text-anchor="middle" dominant-baseline="central" transform="rotate(90 86 0)">${(CAT[p.t]||CAT.wszystko).e}</text></g>`;
+  });
+  const bulbs=Array.from({length:28},(_,i)=>{const a=i*(360/28)*Math.PI/180;return`<circle class="bulb ${i%2?"b":""}" cx="${(110*Math.cos(a)).toFixed(1)}" cy="${(110*Math.sin(a)).toFixed(1)}" r="2.6"/>`}).join("");
+  w.innerHTML=`<defs>${defs}
+      <linearGradient id="rim" x1="0" y1="-1" x2="0" y2="1"><stop offset="0" stop-color="#ff8a5c"/><stop offset=".5" stop-color="#d9381f"/><stop offset="1" stop-color="#8f2412"/></linearGradient>
+      <radialGradient id="shine" cx="-.3" cy="-.4" r="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+    <circle r="118" fill="url(#rim)"/>
+    <circle r="118" fill="none" stroke="#f1c27d" stroke-width="2"/>
+    ${bulbs}
+    <circle r="102.5" fill="#fff"/>
+    ${n?`<g id="rot" transform="rotate(${wAngle})">${segs}</g>`:`<circle r="100" fill="var(--soft)"/><text text-anchor="middle" dy="34" font-size="30">😴</text>`}
+    <circle r="100" fill="url(#shine)" pointer-events="none"/>
+    <circle r="100" fill="none" stroke="rgba(0,0,0,.08)" stroke-width="2"/>`;
+}
+/* dźwięk „tyk” (WebAudio) */
+let actx=null;
+function tick(){
+  try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();
+    o.type="square";o.frequency.value=900+Math.random()*120;g.gain.setValueAtTime(.05,actx.currentTime);g.gain.exponentialRampToValueAtTime(.0001,actx.currentTime+.04);
+    o.connect(g).connect(actx.destination);o.start();o.stop(actx.currentTime+.05)}catch(e){}
+  const pt=$("pointer");pt.classList.add("tick");clearTimeout(tick.t);tick.t=setTimeout(()=>pt.classList.remove("tick"),70);
+  try{navigator.vibrate&&navigator.vibrate(4)}catch(e){}
+}
+const segAt=(ang,n)=>{const a=((360-(ang%360))%360+360)%360;return Math.floor(a/(360/n))%n};
+$("hub").onclick=()=>{
+  if(spinning||!wPool.length)return;
+  spinning=true;$("hub").disabled=true;$("wResult").innerHTML="";$("stage").classList.add("spinning");
+  const n=wPool.length,seg=360/n,win=Math.floor(Math.random()*n);
+  const jitter=(Math.random()-.5)*seg*.7,target=360-(win*seg+seg/2)+jitter;
+  const startA=wAngle,cur=((startA%360)+360)%360;
+  const endA=startA+360*7+((target-cur+720)%360);
+  const dur=5600,t0=performance.now();lastSeg=segAt(startA,n);
+  const ease=t=>1-Math.pow(1-t,4);
+  const rot=$("rot");
+  (function frame(now){
+    const t=Math.min(1,(now-t0)/dur);wAngle=startA+(endA-startA)*ease(t);
+    rot.setAttribute("transform",`rotate(${wAngle})`);
+    const s=segAt(wAngle,n);if(s!==lastSeg){lastSeg=s;tick()}
+    if(t<1){requestAnimationFrame(frame);return}
+    spinning=false;$("hub").disabled=false;$("stage").classList.remove("spinning");
+    const p=wPool[win];
+    $("wResult").innerHTML=`<div class="winlabel">🎉 Dziś jesz w: ${esc(p.n.replace(/ \(.*\)/,""))}!</div>`+card({...p,st:status(p)},0,"win");
+    confetti();
+    try{navigator.vibrate&&navigator.vibrate([30,40,60])}catch(e){}
+    setTimeout(()=>$("wResult").scrollIntoView({behavior:"smooth",block:"nearest"}),250);
+  })(t0);
+};
+opt($("rOpen"),buildWheel);opt($("rFav"),buildWheel);
+
+/* konfetti */
+function confetti(){
+  const cv=$("confetti"),cx=cv.getContext("2d");cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;cx.scale(devicePixelRatio,devicePixelRatio);
+  const cols=["#e8452c","#f59a23","#12a066","#4aa8ff","#ff6fae","#ffc93c","#9b7bff"];
+  const ps=Array.from({length:140},()=>({x:innerWidth/2,y:innerHeight*.38,vx:(Math.random()-.5)*14,vy:-Math.random()*13-4,r:Math.random()*6+4,c:cols[Math.random()*cols.length|0],a:Math.random()*6,va:(Math.random()-.5)*.4}));
+  let f=0;(function loop(){cx.clearRect(0,0,innerWidth,innerHeight);
+    ps.forEach(p=>{p.vy+=.35;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=p.va;cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle=p.c;cx.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);cx.restore()});
+    if(++f<150)requestAnimationFrame(loop);else cx.clearRect(0,0,innerWidth,innerHeight)})();
+}
+
+/* ================= NAWIGACJA ================= */
+function navOn(v){document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("on",x.dataset.v===v))}
+function refreshViews(){if($("v-map").classList.contains("on"))drawMap();if($("v-rand").classList.contains("on")&&!spinning){wheelChips();buildWheel()}}
+document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>{
+  const v=b.dataset.v;navOn(v);
+  document.querySelectorAll(".view").forEach(x=>x.classList.remove("on"));
+  $(v==="rand"?"v-rand":v==="map"?"v-map":"v-list").classList.add("on");
+  if(v==="fav")setMode("fav");
+  if(v==="list"&&mode==="fav")setMode("all");
+  if(v==="map"){initMap();setTimeout(()=>lmap&&lmap.invalidateSize(),60)}
+  if(v==="rand"){wheelChips();buildWheel()}
+  window.scrollTo({top:0,behavior:"smooth"});
+});
+$("q").oninput=()=>{$("clr").classList.toggle("on",!!$("q").value);chips();render()};
+$("clr").onclick=e=>{e.preventDefault();$("q").value="";$("clr").classList.remove("on");chips();render()};
+$("sort").onchange=render;
+const bar=$("bar");addEventListener("scroll",()=>bar.classList.toggle("stuck",scrollY>100),{passive:true});
+
+/* baner „pobierz apkę” – nie pokazuj w samej apce */
+const inApp=/JedzonkoApp/.test(navigator.userAgent);
+if(!inApp&&/Android/i.test(navigator.userAgent)||(!inApp&&location.hostname.endsWith("github.io")))$("getapp").classList.add("on");
+
+/* PWA – działanie offline na stronie */
+if("serviceWorker" in navigator&&location.protocol==="https:"&&location.hostname.endsWith("github.io")){navigator.serviceWorker.register("sw.js").catch(()=>{})}
+
+/* start */
+chips();setMode("all");
+
+/* ===== świeże dane z GitHuba (menu, godziny, nowe knajpy) =====
+   Lista w knajpy.json jest aktualizowana na GitHubie; apka bierze ją przy starcie,
+   a jak nie ma internetu – używa ostatniej zapisanej albo tej wbudowanej. */
+const DATA_URL=location.hostname.endsWith("github.io")?"knajpy.json":"https://tylkotak7.github.io/jedzonko-wagrowiec/knajpy.json";
+function useData(d){
+  if(!d||!Array.isArray(d.knajpy)||d.knajpy.length<5||!d.knajpy.every(p=>p&&p.n&&p.t&&p.a))return false;
+  KNAJPY=d.knajpy;dataDate=d.zaktualizowano||"";
+  chips();render();if(!spinning&&$("v-rand").classList.contains("on")){wheelChips();buildWheel()}if($("v-map").classList.contains("on"))drawMap();
+  return true;
+}
+useData(store.get("jw-data",null));
+fetch(DATA_URL+"?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(useData(d))store.set("jw-data",d)}).catch(()=>{});
+let lastNight=null;
+setInterval(()=>{const n=KNAJPY.filter(nightOK).length;if(n!==lastNight){lastNight=n;chips();if(!spinning)wheelChips()}render();if($("v-map").classList.contains("on"))drawMap()},60000);
+</script>
+</body>
+</html>

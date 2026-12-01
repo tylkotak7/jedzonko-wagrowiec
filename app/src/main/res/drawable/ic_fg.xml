@@ -1,0 +1,13 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <!-- talerz -->
+    <path android:fillColor="#FFFFFF" android:pathData="M54,30 A24,24 0 1,1 53.99,30 Z"/>
+    <path android:fillColor="#FFE6C7" android:pathData="M54,38 A16,16 0 1,1 53.99,38 Z"/>
+    <!-- pinezka -->
+    <path android:fillColor="#E8452C" android:pathData="M54,42 C48.5,42 45,46 45,50.5 C45,57 54,65 54,65 C54,65 63,57 63,50.5 C63,46 59.5,42 54,42 Z"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M54,47 A3.5,3.5 0 1,1 53.99,47 Z"/>
+    <!-- widelec -->
+    <path android:fillColor="#FFFFFF" android:pathData="M24,34 L25.5,34 L25.5,44 L27,44 L27,34 L28.5,34 L28.5,44 L30,44 L30,34 L31.5,34 L31.5,46 C31.5,48 30,49.5 29,50 L29,76 L26.5,76 L26.5,50 C25.5,49.5 24,48 24,46 Z"/>
+    <!-- nóż -->
+    <path android:fillColor="#FFFFFF" android:pathData="M84,34 C79,37 78,46 81,52 L81,76 L84,76 Z"/>
+</vector>
