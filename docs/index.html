@@ -430,6 +430,27 @@ body{font-size:15px;-webkit-font-smoothing:antialiased}
 :root:not([data-theme="dark"]) .pill.soon{background:#fdf0dc;color:#8a5200}
 :root:not([data-theme="dark"]) .pill.closed{background:#fbe8e5;color:#9a2f22}
 .pill{font-size:12.5px}
+
+/* ===== święta ===== */
+.nav button[hidden]{display:none}
+.nav button span{width:48px}
+.xhero{margin:14px 16px 0;padding:18px;border-radius:18px;background:#14532d;color:#fff;position:relative;overflow:hidden}
+.xhero::after{content:"";position:absolute;right:-20px;bottom:-30px;width:130px;height:130px;background:radial-gradient(circle,#fff3 2px,transparent 3px) 0 0/16px 16px;opacity:.6}
+.xhero h2{font-family:'Inter Tight',Inter,sans-serif;font-size:26px;font-weight:800;letter-spacing:-.02em;margin:0 0 6px}
+.xhero p{margin:0;font-size:14.5px;line-height:1.45;opacity:.92;max-width:34ch}
+.xcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
+.xhead small{font-size:12.5px;font-weight:700;color:#15803d}
+.xhead h3{font-family:'Inter Tight',Inter,sans-serif;font-size:22px;font-weight:800;letter-spacing:-.02em;margin:2px 0 8px}
+.xinfo{display:grid;gap:6px;margin-top:12px;font-size:14px}
+.xinfo div{display:grid;grid-template-columns:78px 1fr;gap:8px}
+.xinfo b{color:var(--muted);font-weight:600}
+.xinfo span{overflow-wrap:anywhere}
+.xacts{display:flex;gap:8px;margin-top:12px}
+.xmenu{margin-top:12px;border-top:1px solid var(--line);padding-top:4px}
+.xmenu .mrow span em{display:block;font-style:normal;font-size:12.5px;color:var(--muted);margin-top:1px}
+.tcard.xm{background:#14532d}
+.tcard.xm .pr{color:#14532d}
+:root[data-theme="dark"] .xhead small{color:#4ade80}
 </style>
 </head>
 <body>
@@ -503,6 +524,15 @@ body{font-size:15px;-webkit-font-smoothing:antialiased}
     <div class="maphint" id="maphint">Kliknij pinezkę, żeby zobaczyć menu i godziny.</div>
   </section>
 
+  <!-- ===== ŚWIĘTA ===== -->
+  <section class="view" id="v-xmas">
+    <div class="xhero">
+      <h2>Catering na święta</h2>
+      <p>Gotowe dania wigilijne i świąteczne z wągrowieckich restauracji. Zamów telefonicznie albo mailem.</p>
+    </div>
+    <div class="list" id="xmasList"></div>
+  </section>
+
   <!-- ===== KOŁO FORTUNY ===== -->
   <section class="view" id="v-rand">
     <div class="wheel-stage" id="stage">
@@ -528,12 +558,13 @@ body{font-size:15px;-webkit-font-smoothing:antialiased}
   <div class="foot">
     <span id="dataInfo">Lista sprawdzona w listopadzie 2026</span> · godziny wg Map Google · menu i ceny z Glovo (w lokalu bywa taniej)<br>
     <span id="hiddenInfo"></span>
-    <span class="ver">Wersja apki: 01.12.2026 18:21</span>
+    <span class="ver">Wersja apki: 01.12.2026 18:24</span>
   </div>
 
   <nav class="nav">
     <button class="on" data-v="list"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></span>Odkrywaj</button>
     <button data-v="map"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg></span>Mapa</button>
+    <button data-v="xmas" id="navXmas"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l4 5h-2.5l3.5 5h-2.5l4 5H5.5l4-5H7l3.5-5H8z"/><path d="M12 18v3"/></svg></span>Święta</button>
     <button data-v="rand"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/></svg></span>Koło</button>
     <button data-v="fav"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg></span>Ulubione</button>
   </nav>
@@ -565,7 +596,7 @@ const ALL=h=>D(h,h,h,h,h,h,h);
 let KNAJPY=[
   {n:"RejaNo1",t:"restauracja",k:"kuchnia europejska",a:"ul. Reja 1",tel:"502 913 568",h:D("11-22","11-22","11-22","11-22","11-24","11-24","11-22"),g:[52.81676,17.20391],fav:1,glovo:"rejano1-wag",
    dt:{l:"Zestaw dnia",t:"Krem z pieczarek + kotlety mielone, ziemniaki i buraczki",cena:"30 zł",od:"2026-12-01",do:"2026-12-01",src:"Facebook RejaNo1"},
-   m:[["Bulion wołowy","31,20 zł"],["Pierogi ruskie (10 szt.)","32,50 zł"],["Pierogi z pieczonym łososiem (10 szt.)","41,60 zł"],["Tatar wołowy ręcznie siekany","46,80 zł"],["Sałata Cezar","48,10 zł"],["Krewetki z chorizo","49,40 zł"],["Szaszłyk z kurczaka","62,40 zł"],["Udon","62,40 zł"],["Sznycel z indyka","70,20 zł"],["Łosoś na makaronie pappardelle","81,90 zł"]]},
+   m:[["Barszcz czerwony z krokietem (kapusta kiszona, grzyby leśne)", "27 zł"], ["Krem z białych warzyw z krewetkami", "26 zł"], ["Tatar wołowy ręcznie siekany", "38 zł"], ["Placki ziemniaczane z sosem borowikowym", "27 zł"], ["Placki ziemniaczane ze śmietaną / z cukrem", "24 / 21 zł"], ["Krewetki w sosie winno-maślanym", "36 zł"], ["Sałatka z chrupiącym serem camembert", "38 zł"], ["Sałatka z grillowanym oscypkiem", "39 zł"], ["Sałatka Cezar", "38 zł"], ["Sałatka z krewetkami", "39 zł"], ["Grillowany kurczak", "49 zł"], ["Chrupiąca roladka drobiowa", "49 zł"], ["Pulled pork", "57 zł"], ["Rolada śląska z kluskami i modrą kapustą", "60 zł"], ["Polędwica w sosie z grzybów leśnych", "62 zł"], ["Łosoś z sosem cytrynowym", "64 zł"], ["Pierogi ruskie (10 szt.)", "25 zł"], ["Pierogi z mięsem (10 szt.)", "26 zł"], ["Pierogi z kurczakiem i mozzarellą (10 szt.)", "26 zł"], ["Pierogi z białym serem (10 szt.)", "23 zł"], ["Pierogi z pieczonym łososiem (10 szt.)", "32 zł"], ["Dla dzieci: panierowane kawałki kurczaka", "25 zł"], ["Dla dzieci: spaghetti bolognese", "27 zł"], ["Dla dzieci: pierogi z bananem i Nutellą (5 szt.)", "17 zł"], ["Ciasto dnia / deser dnia", "15 zł"], ["Czekoladowe fondante z lodami", "30 zł"]],ms:"karta menu w lokalu, listopad 2026"},
   {n:"Hotel i Restauracja Jamajka",t:"restauracja",k:"kuchnia polska",a:"ul. Kcyńska 129",tel:"67 268 58 60",h:null,g:[52.82549,17.23346],fav:1},
   {n:"LUKA Bistro & Burger Bar",t:"burgery",k:"burgery, bistro",a:"ul. Kościuszki 49a",tel:"511 969 675",h:ALL("12-21"),g:[52.81711,17.20098],fav:1,glovo:"luka-bistroburger-bar-wag",
    dt:{t:"Gnocchi z kurczakiem, sos toskański, szpinak, rukola, suszone pomidory, parmezan",od:"2026-11-30",do:"2026-12-06",src:"Facebook LUKA"}},
@@ -626,6 +657,7 @@ let KNAJPY=[
 ];
 
 let dataDate="";
+let SWIETA=[{"n": "Rosalia Restaurant", "typ": "Catering bożonarodzeniowy", "do": "2026-12-18", "odbior": "23 grudnia, 17:00–21:00", "uwagi": "W Wigilię (24.12) restauracja nieczynna. Zamówienia telefonicznie albo mailem.", "tel": "512 062 387", "mail": "biuro@rosalia.com.pl", "pokaz_do": "2026-12-23", "m": [["Wigilijny barszcz na wędzonych warzywach", "900 ml", "49 zł"], ["Bulion rybny", "900 ml", "61 zł"], ["Domowy rosół z lanymi kluseczkami", "900 ml", "57 zł"], ["Domowy żurek na naturalnym zakwasie", "900 ml", "59 zł"], ["Wigilijny kompot z suszu", "900 ml", "30 zł"], ["Pasztecik z pieczarkami", "ok. 120 g", "14 zł"], ["Pierogi z farszem rybnym", "10 szt.", "51 zł"], ["Świąteczne pierogi z kapustą i grzybami leśnymi", "10 szt.", "43 zł"], ["Świąteczna kapusta z grzybami leśnymi", "900 ml", "49 zł"], ["Krokiety z kapustą i grzybami", "ok. 200 g, 1 szt.", "14 zł"], ["Krokiety z serem i pieczarkami", "ok. 200 g, 1 szt.", "14 zł"], ["Ryby ze stawu w octowej zalewie", "900 ml", "49 zł"], ["Bigos z dziczyzną", "900 ml", "79 zł"], ["Sałatka jarzynowa", "500 g", "37 zł"], ["Galart drobiowy", "1 szt.", "9 zł"], ["Śledź w oleju z cebulką", "500 g", "49 zł"], ["Dorsz w cieście po grecku", "300 g", "29 zł"], ["Półmisek galantyn mięsnych drobiowe / wieprzowe", "12 szt.", "109 zł"], ["Rolada wieprzowa + sos", "1 szt.", "19 zł"], ["Konfitowane udko z kaczki", "1 szt.", "30 zł"], ["Kapusta modra na czerwonym winie z suszoną śliwką", "540 ml", "40 zł"], ["Sos pieczeniowy", "350 ml", "30 zł"], ["Sos śmietanowy ze smardzami", "350 ml", "49 zł"], ["Domowe szagówki", "500 g", "32 zł"]]}];
 const CAT={
   wszystko:{e:"🍽️",l:"Wszystko",c:"#ffe3d6"},kebab:{e:"🥙",l:"Kebab",c:"#ffedd2"},pizza:{e:"🍕",l:"Pizza",c:"#ffe0d9"},
   burgery:{e:"🍔",l:"Burgery",c:"#ffe8c6"},obiady:{e:"🍲",l:"Obiady",c:"#fff0c9"},makaron:{e:"🍝",l:"Makarony",c:"#fff3c4"},
@@ -724,7 +756,7 @@ function card(p,i,extra=""){
   const st=p.st||status(p),fv=favs.includes(p.n),c=CAT[p.t]||CAT.wszystko,fr=p.t==="zabka";
   const prog=isOpen(st)?`<div class="bar-time"><b style="width:${st.pct}%"></b></div>`:"";
   const lv=lastVisit(p.n),myr=(me[p.n]||{}).r;
-  const tags=[lv!=null?`<span class="tag me">✅ ${daysAgo(lv)===0?"byłeś dziś":daysAgo(lv)===1?"byłeś wczoraj":"byłeś "+daysAgo(lv)+" dni temu"}</span>`:"",myr?`<span class="tag me">${"★".repeat(myr)} twoja ocena</span>`:"",dtOn(p)?`<span class="tag dt">🔥 ${esc(p.dt.l||"Danie tygodnia")}${p.dt.cena?" · "+esc(p.dt.cena):""}</span>`:"",p.m?`<span class="tag menu">Menu i ceny</span>`:"",fr?`<span class="tag" style="background:#d5f5d9;color:#1f7a32">od ${fmt(p.night[0])} do ${fmt(p.night[1])} 😏</span>`:""].join("");
+  const tags=[lv!=null?`<span class="tag me">✅ ${daysAgo(lv)===0?"byłeś dziś":daysAgo(lv)===1?"byłeś wczoraj":"byłeś "+daysAgo(lv)+" dni temu"}</span>`:"",myr?`<span class="tag me">${"★".repeat(myr)} twoja ocena</span>`:"",dtOn(p)?`<span class="tag dt">🔥 ${esc(p.dt.l||"Danie tygodnia")}${p.dt.cena?" · "+esc(p.dt.cena):""}</span>`:"",p.m?`<span class="tag menu">${p.ms?"Pełne menu":"Menu i ceny"}</span>`:"",fr?`<span class="tag" style="background:#d5f5d9;color:#1f7a32">od ${fmt(p.night[0])} do ${fmt(p.night[1])} 😏</span>`:""].join("");
   return `<div class="card ${st.s==="closed"?"closed":""} ${fr?"frog":""} ${extra}" data-open="${esc(p.n)}" style="animation-delay:${Math.min(i,12)*22}ms">
     <div class="tile" style="background:${c.c}">${c.e}</div>
     <div>
@@ -764,7 +796,9 @@ function render(){
   }
   $("list").innerHTML=html;
   const tod=visibleAll().filter(p=>dtOn(p)||(p.t==="zabka"&&nightOK(p)));
-  $("today").innerHTML=(mode!=="fav"&&!$("q").value&&cat==="wszystko"&&tod.length)?`<h3>🔥 Dziś polecane</h3><div class="trow">${tod.map(p=>{
+  const xm=SWIETA.filter(o=>o.do&&daysTo(o.do)>=0&&(!o.pokaz_do||ymd()<=o.pokaz_do));
+  const xcards=xm.map(o=>`<div class="tcard xm" data-xmas="1"><small>🎄 Catering świąteczny · zamów do ${dmy(o.do)}</small><b>${esc(o.n.replace(/ \(.*\)/,""))}</b><p>Barszcz, pierogi, bigos z dziczyzną, ryby i więcej. Odbiór ${esc(o.odbior||"")}.</p><span class="pr">Zobacz cennik</span></div>`).join("");
+  $("today").innerHTML=(mode!=="fav"&&!$("q").value&&cat==="wszystko"&&(tod.length||xcards))?`<h3>🔥 Dziś polecane</h3><div class="trow">${xcards}${tod.map(p=>{
     const fr=p.t==="zabka",st=status(p);
     return `<div class="tcard ${fr?"frog":""}" data-open="${esc(p.n)}"><small>${fr?"🐸 tylko teraz":esc(p.dt.l||"Danie tygodnia")} · ${st.t}</small><b>${esc(p.n.replace(/ \(.*\)/,""))}</b><p>${esc(fr?"Pizza Książula – Fat Peppa albo Fat Cheese":p.dt.t)}</p>${(fr?"24,99 zł":p.dt.cena)?`<span class="pr">${esc(fr?"24,99 zł":p.dt.cena)}</span>`:""}</div>`}).join("")}</div>`:"";
   hud();
@@ -802,9 +836,9 @@ function hud(){
 function openSheet(n){
   const p=byName(n);if(!p)return;
   const st=status(p),c=CAT[p.t]||CAT.wszystko,fv=favs.includes(p.n),d=(new Date().getDay()+6)%7;
-  const menu=p.m?`<div class="box"><h4>📋 Menu <small>${p.t==="zabka"?"cena z premiery, październik 2026":"ceny z Glovo"+(p.mu?" z "+p.mu.split("-").reverse().join("."):"")+" · w lokalu zwykle taniej"}</small></h4>
+  const menu=p.m?`<div class="box"><h4>📋 Menu <small>${p.t==="zabka"?"cena z premiery, październik 2026":(p.ms?esc(p.ms):"ceny z Glovo"+(p.mu?" z "+p.mu.split("-").reverse().join("."):"")+" · w lokalu zwykle taniej")}</small></h4>
       ${p.m.map(([a,b])=>`<div class="mrow"><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join("")}
-      ${p.glovo?`<div class="note">To wybrane pozycje. Pełne menu: <a href="https://glovoapp.com/pl/pl/wagrowiec/stores/${p.glovo}" target="_blank" rel="noopener" style="color:var(--tomato);font-weight:700">otwórz w Glovo</a></div>`:""}
+      ${p.glovo&&!p.ms?`<div class="note">To wybrane pozycje. Pełne menu: <a href="https://glovoapp.com/pl/pl/wagrowiec/stores/${p.glovo}" target="_blank" rel="noopener" style="color:var(--tomato);font-weight:700">otwórz w Glovo</a></div>`:""}
       ${p.t==="zabka"?`<div class="note">Ta karta pojawia się w apce tylko między 21:00 a 23:00. Dla beki 🐸</div>`:""}
     </div>`
     :p.glovo?`<div class="box"><h4>📋 Menu</h4><div class="nomenu">Pełne menu z cenami jest na Glovo: <a href="https://glovoapp.com/pl/pl/wagrowiec/stores/${p.glovo}" target="_blank" rel="noopener" style="color:var(--tomato);font-weight:700">otwórz menu</a>. Codzienny automat spróbuje je tu wczytać.</div></div>`:`<div class="box"><h4>📋 Menu</h4><div class="nomenu">Tego lokalu nie ma na Glovo, więc nie mam jego menu. Zerknij na <a href="https://www.google.com/search?q=${encodeURIComponent(p.n.replace(/ \(.*\)/,"")+" Wągrowiec menu")}" target="_blank" rel="noopener" style="color:var(--tomato);font-weight:700">menu w Google</a> albo zadzwoń.</div></div>`;
@@ -857,6 +891,7 @@ addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet()});
 
 /* kliknięcia: gwiazdka / otwarcie karty */
 document.addEventListener("click",e=>{
+  if(e.target.closest("[data-xmas]")){document.querySelector('.nav button[data-v="xmas"]').click();return}
   const s=e.target.closest(".star");
   if(s){e.stopPropagation();const n=s.dataset.n;favs=favs.includes(n)?favs.filter(x=>x!==n):[...favs,n];saveFavs();
     document.querySelectorAll(".star").forEach(b=>{if(b.dataset.n===n)b.classList.toggle("on",favs.includes(n))});
@@ -1055,9 +1090,10 @@ function navOn(v){document.querySelectorAll(".nav button").forEach(x=>x.classLis
 function refreshViews(){if($("v-map").classList.contains("on"))drawMap();if($("v-rand").classList.contains("on")&&!spinning){wheelChips();buildWheel()}}
 document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>{
   const v=b.dataset.v;navOn(v);
-  $("abTitle").textContent={list:"Jedzonko",map:"Mapa knajp",rand:"Koło fortuny",fav:"Ulubione"}[v];
+  $("abTitle").textContent={list:"Jedzonko",map:"Mapa knajp",rand:"Koło fortuny",fav:"Ulubione",xmas:"Święta"}[v];
   document.querySelectorAll(".view").forEach(x=>x.classList.remove("on"));
-  $(v==="rand"?"v-rand":v==="map"?"v-map":"v-list").classList.add("on");
+  $(v==="rand"?"v-rand":v==="map"?"v-map":v==="xmas"?"v-xmas":"v-list").classList.add("on");
+  if(v==="xmas")renderXmas();
   if(v==="fav")setMode("fav");
   if(v==="list"&&mode==="fav")setMode("all");
   if(v==="map"){initMap();setTimeout(()=>lmap&&lmap.invalidateSize(),60)}
@@ -1082,6 +1118,35 @@ if(!inApp&&/Android/i.test(navigator.userAgent)||(!inApp&&location.hostname.ends
 /* PWA – działanie offline na stronie */
 if("serviceWorker" in navigator&&location.protocol==="https:"&&location.hostname.endsWith("github.io")){navigator.serviceWorker.register("sw.js").catch(()=>{})}
 
+/* ===== ŚWIĘTA: catering ===== */
+const xmasOn=()=>SWIETA.some(o=>!o.pokaz_do||ymd()<=o.pokaz_do);
+function xmasSetup(){const b=$("navXmas");if(b)b.hidden=!xmasOn()}
+function daysTo(d){return Math.round((new Date(d)-new Date(ymd()))/864e5)}
+function renderXmas(){
+  const list=SWIETA.filter(o=>!o.pokaz_do||ymd()<=o.pokaz_do);
+  $("xmasList").innerHTML=list.map(o=>{
+    const left=o.do?daysTo(o.do):null;
+    const dl=left==null?"":left<0?`<span class="pill closed"><i></i>Zamówienia zamknięte</span>`:left===0?`<span class="pill soon"><i></i>Ostatni dzień zamówień!</span>`:`<span class="pill ${left<=3?"soon":"open"}"><i></i>Zamówienia do ${dmy(o.do)} · zostało ${left} ${left===1?"dzień":"dni"}</span>`;
+    const p=byName(o.n);
+    return `<div class="xcard">
+      <div class="xhead"><div><small>${esc(o.typ||"Catering świąteczny")}</small><h3>${esc(o.n)}</h3></div></div>
+      <div class="tags">${dl}</div>
+      <div class="xinfo">
+        ${o.odbior?`<div><b>Odbiór</b><span>${esc(o.odbior)}</span></div>`:""}
+        ${o.tel?`<div><b>Telefon</b><span>${esc(o.tel)}</span></div>`:""}
+        ${o.mail?`<div><b>E-mail</b><span>${esc(o.mail)}</span></div>`:""}
+      </div>
+      ${o.uwagi?`<div class="note" style="margin:8px 0 4px">${esc(o.uwagi)}</div>`:""}
+      <div class="xacts">
+        ${o.tel?`<a class="btn hot" href="tel:+48${o.tel.replace(/\s/g,"")}">${ICON.tel}Zadzwoń i zamów</a>`:""}
+        ${o.mail?`<a class="btn" href="mailto:${esc(o.mail)}?subject=${encodeURIComponent("Zamówienie – catering świąteczny")}">✉️ Napisz</a>`:""}
+      </div>
+      <div class="xmenu">${(o.m||[]).map(([a,q,c])=>`<div class="mrow"><span>${esc(a)}${q?`<em>${esc(q)}</em>`:""}</span><b>${esc(c)}</b></div>`).join("")}</div>
+      ${p?`<button class="btn" data-open="${esc(p.n)}" style="width:100%;margin-top:10px">Zobacz restaurację</button>`:""}
+    </div>`}).join("")+`<div class="note" style="text-align:center;margin:16px 8px">Znasz inny catering świąteczny w Wągrowcu? Wyślij screena, a go dodam.</div>`;
+}
+xmasSetup();
+
 /* ===== wygląd: jasny / ciemny ===== */
 function applySkin(k){document.documentElement.setAttribute("data-theme",k);
   const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=k==="dark"?"#0e0d0c":"#d93a22"}
@@ -1103,7 +1168,7 @@ chips();setMode("all");
 const DATA_URL=location.hostname.endsWith("github.io")?"knajpy.json":"https://tylkotak7.github.io/jedzonko-wagrowiec/knajpy.json";
 function useData(d){
   if(!d||!Array.isArray(d.knajpy)||d.knajpy.length<5||!d.knajpy.every(p=>p&&p.n&&p.t&&p.a))return false;
-  KNAJPY=d.knajpy;dataDate=d.zaktualizowano||"";
+  KNAJPY=d.knajpy;dataDate=d.zaktualizowano||"";if(Array.isArray(d.swieta))SWIETA=d.swieta;xmasSetup();
   chips();render();if(!spinning&&$("v-rand").classList.contains("on")){wheelChips();buildWheel()}if($("v-map").classList.contains("on"))drawMap();
   return true;
 }

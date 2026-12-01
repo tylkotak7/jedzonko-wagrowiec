@@ -63,7 +63,7 @@ function extractHours(blocks) {
 let changed = 0;
 const log = [];
 for (const p of data.knajpy) {
-  if (!p.glovo) continue;
+  if (!p.glovo || p.ms) continue;   // ms = menu wpisane ręcznie z karty lokalu – nie ruszamy
   const url = `https://glovoapp.com/pl/pl/wagrowiec/stores/${p.glovo}`;
   try {
     const r = await fetch(url, { headers: { "user-agent": "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/124 Mobile Safari/537.36", "accept-language": "pl-PL,pl;q=0.9" } });

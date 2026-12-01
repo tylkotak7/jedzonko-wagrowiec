@@ -1,6 +1,6 @@
 {
  "zaktualizowano": "2026-12-01",
- "info": "Lista knajp do apki Jedzonko Wągrowiec. h = godziny [pon..nd], \"x\" = zamknięte, null = brak danych; m = menu [nazwa, cena]; glovo = adres sklepu w Glovo. dt = danie tygodnia/dnia {l?: nazwa np. \"Zestaw dnia\", t: opis, od, do: daty RRRR-MM-DD, cena?: tekst, src?: skąd}. dt.dni = stała promocja w wybrane dni tygodnia (0 = pon … 6 = nd).",
+ "info": "Lista knajp do apki Jedzonko Wągrowiec. h = godziny [pon..nd], \"x\" = zamknięte, null = brak danych; m = menu [nazwa, cena]; glovo = adres sklepu w Glovo. dt = danie tygodnia/dnia {l?: nazwa np. \"Zestaw dnia\", t: opis, od, do: daty RRRR-MM-DD, cena?: tekst, src?: skąd}. dt.dni = stała promocja w wybrane dni tygodnia (0 = pon … 6 = nd). ms = źródło menu wpisanego ręcznie (automat Glovo go nie nadpisuje). swieta = catering świąteczny: n, typ, do (termin zamówień), odbior, uwagi, tel, mail, pokaz_do, m [nazwa, ilość, cena].",
  "knajpy": [
   {
    "n": "RejaNo1",
@@ -25,44 +25,108 @@
    "glovo": "rejano1-wag",
    "m": [
     [
-     "Bulion wołowy",
-     "31,20 zł"
+     "Barszcz czerwony z krokietem (kapusta kiszona, grzyby leśne)",
+     "27 zł"
     ],
     [
-     "Pierogi ruskie (10 szt.)",
-     "32,50 zł"
-    ],
-    [
-     "Pierogi z pieczonym łososiem (10 szt.)",
-     "41,60 zł"
+     "Krem z białych warzyw z krewetkami",
+     "26 zł"
     ],
     [
      "Tatar wołowy ręcznie siekany",
-     "46,80 zł"
+     "38 zł"
     ],
     [
-     "Sałata Cezar",
-     "48,10 zł"
+     "Placki ziemniaczane z sosem borowikowym",
+     "27 zł"
     ],
     [
-     "Krewetki z chorizo",
-     "49,40 zł"
+     "Placki ziemniaczane ze śmietaną / z cukrem",
+     "24 / 21 zł"
     ],
     [
-     "Szaszłyk z kurczaka",
-     "62,40 zł"
+     "Krewetki w sosie winno-maślanym",
+     "36 zł"
     ],
     [
-     "Udon",
-     "62,40 zł"
+     "Sałatka z chrupiącym serem camembert",
+     "38 zł"
     ],
     [
-     "Sznycel z indyka",
-     "70,20 zł"
+     "Sałatka z grillowanym oscypkiem",
+     "39 zł"
     ],
     [
-     "Łosoś na makaronie pappardelle",
-     "81,90 zł"
+     "Sałatka Cezar",
+     "38 zł"
+    ],
+    [
+     "Sałatka z krewetkami",
+     "39 zł"
+    ],
+    [
+     "Grillowany kurczak",
+     "49 zł"
+    ],
+    [
+     "Chrupiąca roladka drobiowa",
+     "49 zł"
+    ],
+    [
+     "Pulled pork",
+     "57 zł"
+    ],
+    [
+     "Rolada śląska z kluskami i modrą kapustą",
+     "60 zł"
+    ],
+    [
+     "Polędwica w sosie z grzybów leśnych",
+     "62 zł"
+    ],
+    [
+     "Łosoś z sosem cytrynowym",
+     "64 zł"
+    ],
+    [
+     "Pierogi ruskie (10 szt.)",
+     "25 zł"
+    ],
+    [
+     "Pierogi z mięsem (10 szt.)",
+     "26 zł"
+    ],
+    [
+     "Pierogi z kurczakiem i mozzarellą (10 szt.)",
+     "26 zł"
+    ],
+    [
+     "Pierogi z białym serem (10 szt.)",
+     "23 zł"
+    ],
+    [
+     "Pierogi z pieczonym łososiem (10 szt.)",
+     "32 zł"
+    ],
+    [
+     "Dla dzieci: panierowane kawałki kurczaka",
+     "25 zł"
+    ],
+    [
+     "Dla dzieci: spaghetti bolognese",
+     "27 zł"
+    ],
+    [
+     "Dla dzieci: pierogi z bananem i Nutellą (5 szt.)",
+     "17 zł"
+    ],
+    [
+     "Ciasto dnia / deser dnia",
+     "15 zł"
+    ],
+    [
+     "Czekoladowe fondante z lodami",
+     "30 zł"
     ]
    ],
    "dt": {
@@ -72,7 +136,8 @@
     "od": "2026-12-01",
     "do": "2026-12-01",
     "src": "Facebook RejaNo1"
-   }
+   },
+   "ms": "karta menu w lokalu, listopad 2026"
   },
   {
    "n": "Hotel i Restauracja Jamajka",
@@ -1392,6 +1457,140 @@
     [
      "Pizza Książula Fat Cheese (ser + jalapeño)",
      "24,99 zł"
+    ]
+   ]
+  }
+ ],
+ "swieta": [
+  {
+   "n": "Rosalia Restaurant",
+   "typ": "Catering bożonarodzeniowy",
+   "do": "2026-12-18",
+   "odbior": "23 grudnia, 17:00–21:00",
+   "uwagi": "W Wigilię (24.12) restauracja nieczynna. Zamówienia telefonicznie albo mailem.",
+   "tel": "512 062 387",
+   "mail": "biuro@rosalia.com.pl",
+   "pokaz_do": "2026-12-23",
+   "m": [
+    [
+     "Wigilijny barszcz na wędzonych warzywach",
+     "900 ml",
+     "49 zł"
+    ],
+    [
+     "Bulion rybny",
+     "900 ml",
+     "61 zł"
+    ],
+    [
+     "Domowy rosół z lanymi kluseczkami",
+     "900 ml",
+     "57 zł"
+    ],
+    [
+     "Domowy żurek na naturalnym zakwasie",
+     "900 ml",
+     "59 zł"
+    ],
+    [
+     "Wigilijny kompot z suszu",
+     "900 ml",
+     "30 zł"
+    ],
+    [
+     "Pasztecik z pieczarkami",
+     "ok. 120 g",
+     "14 zł"
+    ],
+    [
+     "Pierogi z farszem rybnym",
+     "10 szt.",
+     "51 zł"
+    ],
+    [
+     "Świąteczne pierogi z kapustą i grzybami leśnymi",
+     "10 szt.",
+     "43 zł"
+    ],
+    [
+     "Świąteczna kapusta z grzybami leśnymi",
+     "900 ml",
+     "49 zł"
+    ],
+    [
+     "Krokiety z kapustą i grzybami",
+     "ok. 200 g, 1 szt.",
+     "14 zł"
+    ],
+    [
+     "Krokiety z serem i pieczarkami",
+     "ok. 200 g, 1 szt.",
+     "14 zł"
+    ],
+    [
+     "Ryby ze stawu w octowej zalewie",
+     "900 ml",
+     "49 zł"
+    ],
+    [
+     "Bigos z dziczyzną",
+     "900 ml",
+     "79 zł"
+    ],
+    [
+     "Sałatka jarzynowa",
+     "500 g",
+     "37 zł"
+    ],
+    [
+     "Galart drobiowy",
+     "1 szt.",
+     "9 zł"
+    ],
+    [
+     "Śledź w oleju z cebulką",
+     "500 g",
+     "49 zł"
+    ],
+    [
+     "Dorsz w cieście po grecku",
+     "300 g",
+     "29 zł"
+    ],
+    [
+     "Półmisek galantyn mięsnych drobiowe / wieprzowe",
+     "12 szt.",
+     "109 zł"
+    ],
+    [
+     "Rolada wieprzowa + sos",
+     "1 szt.",
+     "19 zł"
+    ],
+    [
+     "Konfitowane udko z kaczki",
+     "1 szt.",
+     "30 zł"
+    ],
+    [
+     "Kapusta modra na czerwonym winie z suszoną śliwką",
+     "540 ml",
+     "40 zł"
+    ],
+    [
+     "Sos pieczeniowy",
+     "350 ml",
+     "30 zł"
+    ],
+    [
+     "Sos śmietanowy ze smardzami",
+     "350 ml",
+     "49 zł"
+    ],
+    [
+     "Domowe szagówki",
+     "500 g",
+     "32 zł"
     ]
    ]
   }
