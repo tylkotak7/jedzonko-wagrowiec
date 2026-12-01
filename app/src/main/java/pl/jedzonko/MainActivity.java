@@ -9,12 +9,15 @@ import android.Manifest;
 import android.content.pm.PackageManager;
 import android.webkit.GeolocationPermissions;
 import android.webkit.WebChromeClient;
+import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
 public class MainActivity extends Activity {
+    private static final String SITE = "https://tylkotak7.github.io/jedzonko-wagrowiec/";
+    private static final String LOCAL = "file:///android_asset/index.html";
     private WebView web;
     private GeolocationPermissions.Callback geoCb;
     private String geoOrigin;
@@ -32,14 +35,22 @@ public class MainActivity extends Activity {
         s.setMediaPlaybackRequiresUserGesture(false);
         s.setGeolocationEnabled(true);
         s.setUserAgentString(s.getUserAgentString() + " JedzonkoApp");
+        s.setCacheMode(WebSettings.LOAD_DEFAULT);
         web.setWebViewClient(new WebViewClient() {
             @Override
             public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
                 Uri u = r.getUrl();
                 if ("file".equals(u.getScheme())) return false;
-                // Linki do map, Glovo, telefonu – otwieraj w odpowiednich apkach
+                if ("tylkotak7.github.io".equals(u.getHost()) && u.getPath() != null
+                        && u.getPath().startsWith("/jedzonko-wagrowiec")) return false;
+                // Linki do map, Glovo, WhatsAppa, telefonu – otwieraj w odpowiednich apkach
                 try { startActivity(new Intent(Intent.ACTION_VIEW, u)); } catch (Exception ignored) {}
                 return true;
+            }
+            @Override
+            public void onReceivedError(WebView v, WebResourceRequest r, WebResourceError e) {
+                // Brak internetu albo strona nie działa – pokaż wersję wbudowaną w apkę
+                if (r.isForMainFrame() && !LOCAL.equals(v.getUrl())) v.loadUrl(LOCAL);
             }
         });
         web.setWebChromeClient(new WebChromeClient() {
@@ -54,7 +65,7 @@ public class MainActivity extends Activity {
             }
         });
         setContentView(web);
-        web.loadUrl("file:///android_asset/index.html");
+        web.loadUrl(SITE);
     }
 
     @Override
