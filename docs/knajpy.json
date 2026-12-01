@@ -1312,6 +1312,61 @@
    ]
   },
   {
+   "n": "Zarin Kebab",
+   "t": "kebab",
+   "k": "kebab, kapsalon",
+   "a": "ul. Leśna 39",
+   "tel": "734 730 044",
+   "h": [
+    "10-23",
+    "10-23",
+    "10-23",
+    "10-23",
+    "10-0:30",
+    "10-0:30",
+    "10-24"
+   ],
+   "g": [
+    52.81433,
+    17.17766
+   ],
+   "glovo": "zarin-kebab-wag",
+   "m": [
+    [
+     "Rollo Kebab Pita",
+     "33,00 zł"
+    ],
+    [
+     "Kebab Rollo Amerykański",
+     "37,00 zł"
+    ],
+    [
+     "Kebab Box",
+     "42,00 zł"
+    ],
+    [
+     "Kebab w bułce",
+     "44,00 zł"
+    ],
+    [
+     "Special Kebab Box",
+     "46,00 zł"
+    ],
+    [
+     "Kebab w bułce – samo mięso",
+     "49,00 zł"
+    ],
+    [
+     "Kapsalon",
+     "52,00 zł"
+    ],
+    [
+     "Danie wołowina",
+     "54,00 zł"
+    ]
+   ]
+  },
+  {
    "n": "Kebab Point",
    "t": "kebab",
    "k": "kebab, do późna",
