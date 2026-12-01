@@ -345,6 +345,7 @@ const D=(a,b,c,d,e,f,g)=>[a,b,c,d,e,f,g];
 const ALL=h=>D(h,h,h,h,h,h,h);
 let KNAJPY=[
   {n:"RejaNo1",t:"restauracja",k:"kuchnia europejska",a:"ul. Reja 1",tel:"502 913 568",h:D("11-22","11-22","11-22","11-22","11-24","11-24","11-22"),g:[52.81676,17.20391],fav:1,glovo:"rejano1-wag",
+   dt:{l:"Zestaw dnia",t:"Krem z pieczarek + kotlety mielone, ziemniaki i buraczki",cena:"30 zł",od:"2026-12-01",do:"2026-12-01",src:"Facebook RejaNo1"},
    m:[["Bulion wołowy","31,20 zł"],["Pierogi ruskie (10 szt.)","32,50 zł"],["Pierogi z pieczonym łososiem (10 szt.)","41,60 zł"],["Tatar wołowy ręcznie siekany","46,80 zł"],["Sałata Cezar","48,10 zł"],["Krewetki z chorizo","49,40 zł"],["Szaszłyk z kurczaka","62,40 zł"],["Udon","62,40 zł"],["Sznycel z indyka","70,20 zł"],["Łosoś na makaronie pappardelle","81,90 zł"]]},
   {n:"Hotel i Restauracja Jamajka",t:"restauracja",k:"kuchnia polska",a:"ul. Kcyńska 129",tel:"67 268 58 60",h:null,g:[52.82549,17.23346],fav:1},
   {n:"LUKA Bistro & Burger Bar",t:"burgery",k:"burgery, bistro",a:"ul. Kościuszki 49a",tel:"511 969 675",h:ALL("12-21"),g:[52.81711,17.20098],fav:1,glovo:"luka-bistroburger-bar-wag",
@@ -481,7 +482,7 @@ function sortList(v){
 function card(p,i,extra=""){
   const st=p.st||status(p),fv=favs.includes(p.n),c=CAT[p.t]||CAT.wszystko,fr=p.t==="zabka";
   const prog=isOpen(st)?`<div class="bar-time"><b style="width:${st.pct}%"></b></div>`:"";
-  const tags=[dtOn(p)?`<span class="tag dt">🔥 Danie tygodnia</span>`:"",p.m?`<span class="tag menu">📋 Menu ${p.m.length} pozycji</span>`:"",fr?`<span class="tag" style="background:#d5f5d9;color:#1f7a32">od ${fmt(p.night[0])} do ${fmt(p.night[1])} 😏</span>`:""].join("");
+  const tags=[dtOn(p)?`<span class="tag dt">🔥 ${esc(p.dt.l||"Danie tygodnia")}${p.dt.cena?" · "+esc(p.dt.cena):""}</span>`:"",p.m?`<span class="tag menu">📋 Menu ${p.m.length} pozycji</span>`:"",fr?`<span class="tag" style="background:#d5f5d9;color:#1f7a32">od ${fmt(p.night[0])} do ${fmt(p.night[1])} 😏</span>`:""].join("");
   return `<div class="card ${st.s==="closed"?"closed":""} ${fr?"frog":""} ${extra}" data-open="${esc(p.n)}" style="animation-delay:${Math.min(i,12)*22}ms">
     <div class="tile" style="background:${c.c}">${c.e}</div>
     <div>
@@ -576,7 +577,7 @@ function openSheet(n){
       ${p.tel?`<a class="btn" href="${telHref(p)}">${ICON.tel}${p.tel}</a>`:`<span class="btn" style="opacity:.45">${ICON.tel}brak tel.</span>`}
       ${p.glovo?`<a class="btn" href="https://glovoapp.com/pl/pl/wagrowiec/stores/${p.glovo}" target="_blank" rel="noopener">${ICON.bag}Zamów</a>`:`<a class="btn" href="${gmaps(p)}" target="_blank" rel="noopener">${ICON.map}Mapa</a>`}
     </div>
-    ${dtOn(p)?`<div class="box dtbox"><h4>🔥 Danie tygodnia <small>${p.dt.od?dmy(p.dt.od)+"–"+dmy(p.dt.do):""}${p.dt.src?" · "+esc(p.dt.src):""}</small></h4><div class="dttxt">${esc(p.dt.t)}</div>${p.dt.cena?`<div class="mrow"><span>Cena</span><b>${esc(p.dt.cena)}</b></div>`:""}</div>`:""}
+    ${dtOn(p)?`<div class="box dtbox"><h4>🔥 ${esc(p.dt.l||"Danie tygodnia")} <small>${p.dt.od?(p.dt.od===p.dt.do?"dziś, "+dmy(p.dt.od):dmy(p.dt.od)+"–"+dmy(p.dt.do)):""}${p.dt.src?" · "+esc(p.dt.src):""}</small></h4><div class="dttxt">${esc(p.dt.t)}</div>${p.dt.cena?`<div class="mrow"><span>Cena</span><b>${esc(p.dt.cena)}</b></div>`:""}</div>`:""}
     ${menu}${hrs}
     ${p.t==="zabka"?"":`<button class="hide-btn" id="shHide">🚫 Ten lokal jest zamknięty na stałe – ukryj go</button>`}`;
   $("shX").onclick=closeSheet;

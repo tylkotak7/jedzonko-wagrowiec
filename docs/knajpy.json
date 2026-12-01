@@ -1,6 +1,6 @@
 {
  "zaktualizowano": "2026-12-01",
- "info": "Lista knajp do apki Jedzonko Wągrowiec. h = godziny [pon..nd], \"x\" = zamknięte, null = brak danych; m = menu [nazwa, cena]; glovo = adres sklepu w Glovo. dt = danie tygodnia/dnia {t: opis, od, do: daty RRRR-MM-DD, cena?: tekst, src?: skąd}.",
+ "info": "Lista knajp do apki Jedzonko Wągrowiec. h = godziny [pon..nd], \"x\" = zamknięte, null = brak danych; m = menu [nazwa, cena]; glovo = adres sklepu w Glovo. dt = danie tygodnia/dnia {l?: nazwa np. \"Zestaw dnia\", t: opis, od, do: daty RRRR-MM-DD, cena?: tekst, src?: skąd}.",
  "knajpy": [
   {
    "n": "RejaNo1",
@@ -64,7 +64,15 @@
      "Łosoś na makaronie pappardelle",
      "81,90 zł"
     ]
-   ]
+   ],
+   "dt": {
+    "l": "Zestaw dnia",
+    "t": "Krem z pieczarek + kotlety mielone, ziemniaki i buraczki",
+    "cena": "30 zł",
+    "od": "2026-12-01",
+    "do": "2026-12-01",
+    "src": "Facebook RejaNo1"
+   }
   },
   {
    "n": "Hotel i Restauracja Jamajka",
