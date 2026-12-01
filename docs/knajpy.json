@@ -1233,6 +1233,57 @@
    ]
   },
   {
+   "n": "KK Kartel Kebab",
+   "t": "kebab",
+   "k": "kebab, lawasz · Rogoźno (ok. 20 km)",
+   "a": "Rogoźno",
+   "tel": "",
+   "h": null,
+   "g": [
+    52.7518,
+    16.9926
+   ],
+   "m": [
+    [
+     "Lawasz bąbelkowy mały (ok. 120 g mięsa)",
+     "25 zł"
+    ],
+    [
+     "Lawasz bąbelkowy XXL (ok. 200 g mięsa)",
+     "29 zł"
+    ],
+    [
+     "Zestaw talerz (ok. 200 g mięsa, frytki, surówki)",
+     "30 zł"
+    ],
+    [
+     "Kebab Gemüse – bułka berlińska, grillowane warzywa, ser bałkański",
+     "34 zł"
+    ],
+    [
+     "Kebab bułka XXL (ok. 300 g mięsa)",
+     "35 zł"
+    ],
+    [
+     "Zestaw mały – lawasz mały + frytki + napój",
+     "35 zł"
+    ],
+    [
+     "Zestaw powiększony – lawasz XXL + frytki + napój",
+     "39 zł"
+    ],
+    [
+     "Kebabik malucha – frytki, napój, zabawka",
+     "28 zł"
+    ],
+    [
+     "Frytki",
+     "12 zł"
+    ]
+   ],
+   "ms": "menu z Facebooka, listopad 2026"
+  },
+  {
    "n": "Kabul Kebab",
    "t": "kebab",
    "k": "kebab",
