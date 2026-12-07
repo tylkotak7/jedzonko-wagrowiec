@@ -1655,6 +1655,366 @@
      "500 g",
      "32 zł"
     ]
+   ],
+   "opis": "Barszcz, pierogi, bigos z dziczyzną, ryby i więcej. Odbiór 23 grudnia, 17:00–21:00."
+  },
+  {
+   "n": "RejaNo1",
+   "typ": "Catering bożonarodzeniowy",
+   "do": "2026-12-18",
+   "odbior": "24 grudnia (Wigilia), 8:00–12:00",
+   "uwagi": "Zamówienia w restauracji przy ul. Reja 1 albo mailem. Przy dużej liczbie zamówień mogą zamknąć zapisy wcześniej.",
+   "tel": "502 913 568",
+   "mail": "rejanumer1@gmail.com",
+   "pokaz_do": "2026-12-24",
+   "opis": "Barszcz z uszkami, karp, łosoś, pierogi, golonka i ciasta. Odbiór w Wigilię rano.",
+   "m": [
+    [
+     "Zupy i dodatki"
+    ],
+    [
+     "Barszcz czerwony",
+     "300 ml",
+     "11 zł"
+    ],
+    [
+     "Zupa grzybowa",
+     "300 ml",
+     "16 zł"
+    ],
+    [
+     "Uszka z grzybami leśnymi",
+     "1 szt.",
+     "1,20 zł"
+    ],
+    [
+     "Paluch z ciasta francuskiego",
+     "1 szt.",
+     "3 zł"
+    ],
+    [
+     "Pierogi, krokiety, sałatki"
+    ],
+    [
+     "Pierogi z kapustą i grzybami",
+     "10 szt.",
+     "27 zł"
+    ],
+    [
+     "Pierogi ruskie",
+     "10 szt.",
+     "25 zł"
+    ],
+    [
+     "Krokiety z kapustą i grzybami",
+     "ok. 150 g, 1 szt.",
+     "9 zł"
+    ],
+    [
+     "Krokiety z pieczarkami i żółtym serem",
+     "ok. 150 g, 1 szt.",
+     "10 zł"
+    ],
+    [
+     "Kapusta z grzybami",
+     "100 g",
+     "7 zł"
+    ],
+    [
+     "Sałatka jarzynowa",
+     "100 g",
+     "7 zł"
+    ],
+    [
+     "Ryby"
+    ],
+    [
+     "Karp smażony, półdzwonki",
+     "ok. 160 g, 1 szt.",
+     "27 zł"
+    ],
+    [
+     "Łosoś pieczony z sosem cytrynowo-miętowym",
+     "ok. 160 g, 1 szt.",
+     "32 zł"
+    ],
+    [
+     "Pstrąg z pieca z masłem i cytryną",
+     "1 szt.",
+     "30 zł"
+    ],
+    [
+     "Śledź w oleju z cebulką",
+     "100 g ryby, opak.",
+     "11 zł"
+    ],
+    [
+     "Śledź solony w śmietanie",
+     "100 g ryby, opak.",
+     "11 zł"
+    ],
+    [
+     "Śledź pod pierzynką z buraków",
+     "opak.",
+     "15 zł"
+    ],
+    [
+     "Ryba po japońsku (dorsz)",
+     "100 g",
+     "11 zł"
+    ],
+    [
+     "Ryba po grecku (dorsz)",
+     "100 g",
+     "11 zł"
+    ],
+    [
+     "Mięsa"
+    ],
+    [
+     "De volaille",
+     "1 szt.",
+     "17 zł"
+    ],
+    [
+     "Kotlet schabowy z kością w panko",
+     "1 szt.",
+     "19 zł"
+    ],
+    [
+     "Roladka śląska (wieprzowa) + sos",
+     "1 szt.",
+     "18 zł"
+    ],
+    [
+     "Filet z kurczaka z fetą i szpinakiem (sous-vide)",
+     "1 szt.",
+     "18 zł"
+    ],
+    [
+     "Roladka z kurczaka z suszonymi pomidorami i mozzarellą",
+     "1 szt.",
+     "19 zł"
+    ],
+    [
+     "Udko z kurczaka nadziewane pieczarkami i serem",
+     "1 szt.",
+     "18 zł"
+    ],
+    [
+     "Golonka pieczona",
+     "1 szt.",
+     "23 zł"
+    ],
+    [
+     "Zraz wołowy + sos",
+     "1 szt.",
+     "25 zł"
+    ],
+    [
+     "Mięsa w galarecie (3 rodzaje)",
+     "15 kawałków",
+     "75 zł"
+    ],
+    [
+     "Galart drobiowy",
+     "1 szt.",
+     "8 zł"
+    ],
+    [
+     "Ciasta"
+    ],
+    [
+     "Sernik z brzoskwiniami",
+     "blacha 25×40 cm",
+     "130 zł"
+    ],
+    [
+     "Sernik pistacjowy",
+     "tortownica 26 cm",
+     "170 zł"
+    ],
+    [
+     "Sernik z marcepanem",
+     "tortownica 26 cm",
+     "90 zł"
+    ],
+    [
+     "Tarta z białą czekoladą i granatem",
+     "26 cm",
+     "80 zł"
+    ],
+    [
+     "Szarlotka z karmelizowanymi jabłkami",
+     "tortownica 26 cm",
+     "85 zł"
+    ],
+    [
+     "Ciasto marchewkowe",
+     "blacha 25×40 cm",
+     "90 zł"
+    ],
+    [
+     "Porzeczkowa delicja",
+     "blacha 25×40 cm",
+     "135 zł"
+    ],
+    [
+     "Tarta cytrynowa z bezą",
+     "26 cm",
+     "70 zł"
+    ],
+    [
+     "Tarta jabłkowa",
+     "26 cm",
+     "70 zł"
+    ]
+   ]
+  },
+  {
+   "n": "Domowy Talerz",
+   "typ": "Oferta świąteczna – catering",
+   "do": null,
+   "odbior": "",
+   "uwagi": "Pierogi są też w wersji bezglutenowej. Terminu zamówień i odbioru nie podali – zapytaj przy zamówieniu.",
+   "tel": "",
+   "mail": "",
+   "pokaz_do": "2026-12-24",
+   "opis": "Barszcz, zupa rybna, pierogi (też bezglutenowe), ryby na kilogramy i domowe ciasta.",
+   "m": [
+    [
+     "Zupy"
+    ],
+    [
+     "Barszcz czerwony",
+     "1 l",
+     "28 zł"
+    ],
+    [
+     "Zupa grzybowa",
+     "1 l",
+     "30 zł"
+    ],
+    [
+     "Zupa rybna",
+     "1 l",
+     "29 zł"
+    ],
+    [
+     "Pierogi i krokiety"
+    ],
+    [
+     "Pierogi z kapustą i grzybami",
+     "10 szt.",
+     "27 zł"
+    ],
+    [
+     "Pierogi z serem",
+     "10 szt.",
+     "26 zł"
+    ],
+    [
+     "Pierogi z serem i jagodami",
+     "10 szt.",
+     "26 zł"
+    ],
+    [
+     "Pierogi z mięsem",
+     "10 szt.",
+     "27 zł"
+    ],
+    [
+     "Pierogi ruskie",
+     "10 szt.",
+     "25 zł"
+    ],
+    [
+     "Krokiety z kapustą i grzybami",
+     "1 szt.",
+     "10 zł"
+    ],
+    [
+     "Śledzie i sałatki"
+    ],
+    [
+     "Śledź w śmietanie",
+     "1 kg",
+     "50 zł"
+    ],
+    [
+     "Śledź w oleju",
+     "1 kg",
+     "50 zł"
+    ],
+    [
+     "Sałatka jarzynowa",
+     "100 g",
+     "8 zł"
+    ],
+    [
+     "Dania główne"
+    ],
+    [
+     "De volaille z masłem i pietruszką",
+     "1 szt.",
+     "18 zł"
+    ],
+    [
+     "Zraz wieprzowy",
+     "1 szt.",
+     "17 zł"
+    ],
+    [
+     "Karkówka",
+     "1 szt.",
+     "18 zł"
+    ],
+    [
+     "Dania rybne"
+    ],
+    [
+     "Ryba po grecku",
+     "1 kg",
+     "45 zł"
+    ],
+    [
+     "Ryba po japońsku",
+     "1 kg",
+     "45 zł"
+    ],
+    [
+     "Ryba w occie",
+     "1 kg",
+     "45 zł"
+    ],
+    [
+     "Ciasta"
+    ],
+    [
+     "Sernik",
+     "całe",
+     "160 zł"
+    ],
+    [
+     "Skubaniec",
+     "całe",
+     "110 zł"
+    ],
+    [
+     "Malinowa chmurka",
+     "całe",
+     "130 zł"
+    ],
+    [
+     "Ala Dacquoise",
+     "całe",
+     "150 zł"
+    ],
+    [
+     "Makowiec",
+     "całe",
+     "160 zł"
+    ]
    ]
   }
  ]
