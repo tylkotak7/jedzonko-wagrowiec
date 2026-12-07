@@ -571,7 +571,7 @@ body{font-size:15px;-webkit-font-smoothing:antialiased}
   <div class="foot">
     <span id="dataInfo">Lista sprawdzona w listopadzie 2026</span> · godziny wg Map Google · menu i ceny z Glovo (w lokalu bywa taniej)<br>
     <span id="hiddenInfo"></span>
-    <span class="ver">Wersja apki: 07.12.2026 12:07</span>
+    <span class="ver">Wersja apki: 07.12.2026 12:09</span>
   </div>
 
   <nav class="nav">
@@ -614,7 +614,7 @@ let KNAJPY=[
   {n:"LUKA Bistro & Burger Bar",t:"burgery",k:"burgery, bistro",a:"ul. Kościuszki 49a",tel:"511 969 675",h:ALL("12-21"),g:[52.81711,17.20098],fav:1,glovo:"luka-bistroburger-bar-wag",
    dt:{t:"Gnocchi z kurczakiem, sos toskański, szpinak, rukola, suszone pomidory, parmezan",od:"2026-11-30",do:"2026-12-06",src:"Facebook LUKA"}},
   {n:"Chrupiąca Przystań (Kebab u Werki)",t:"kebab",k:"kebab, zapiekanki",a:"ul. Straszewska 40",tel:"663 352 688",h:D("x","12-19","12-19","12-19","12-20","12-20","12-19"),g:[52.80412,17.22199],fav:1},
-  {n:"Gang Burger",t:"burgery",k:"burgery smash",a:"ul. Reja 59 (parking Twój Market)",tel:"",h:ALL("12-20"),g:[52.81795,17.21115]},
+  {n:"Gang Burger",t:"burgery",k:"burgery smash",a:"ul. Reja 59 (parking Twój Market)",tel:"",h:ALL("12-20"),g:[52.81795,17.21115],zamk:"Zamknięte do odwołania"},
   {n:"McDonald's",t:"burgery",k:"fast food, McDrive",a:"ul. 11 Listopada 18",tel:"694 496 007",h:D("6-24","6-24","6-24","6-24","6-2","6-2","6-24"),g:[52.80835,17.23166],glovo:"mcdonalds-wag",
    m:[["Cheeseburger","9,50 zł"],["McDouble","14,60 zł"],["McChicken®","21,30 zł"],["McCrispy® / Spicy McCrispy®","25,00 zł"],["Big Mac®","27,50 zł"],["9 McNuggets®","27,90 zł"],["20 McNuggets®","42,50 zł"],["Frytki","11,30 zł"],["Coca-Cola®","10,20 zł"]]},
   {n:"Happy Chicken",t:"burgery",k:"kurczak, chicken burgery",a:"ul. Kasprowicza",tel:"",h:D("x","12-20:30","12-20:30","12-20:30","12-22","12-22","12-21"),g:[52.81390,17.20984],glovo:"happy-chicken-wag",
@@ -687,6 +687,7 @@ const span=d=>{if(!d||d==="x")return null;const[o,c]=d.split("-");let a=toMin(o)
 const left=m=>m<60?`${m} min`:`${Math.floor(m/60)} h ${m%60?m%60+" min":""}`.trim();
 const nowMin=(d=new Date())=>d.getHours()*60+d.getMinutes();
 function status(p,now=new Date()){
+  if(p.zamk)return{s:"closed",t:p.zamk,rank:3,next:1e9};
   if(!p.h)return{s:"unk",t:"Brak godzin – sprawdź na mapie",rank:2};
   const d=(now.getDay()+6)%7,m=nowMin(now);
   let win=null;

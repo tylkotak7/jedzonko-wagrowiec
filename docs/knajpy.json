@@ -1,6 +1,6 @@
 {
  "zaktualizowano": "2026-12-01",
- "info": "Lista knajp do apki Jedzonko Wągrowiec. h = godziny [pon..nd], \"x\" = zamknięte, null = brak danych; m = menu [nazwa, cena]; glovo = adres sklepu w Glovo. dt = danie tygodnia/dnia {l?: nazwa np. \"Zestaw dnia\", t: opis, od, do: daty RRRR-MM-DD, cena?: tekst, src?: skąd}. dt.dni = stała promocja w wybrane dni tygodnia (0 = pon … 6 = nd). ms = źródło menu wpisanego ręcznie (automat Glovo go nie nadpisuje). swieta = catering świąteczny: n, typ, do (termin zamówień), odbior, uwagi, tel, mail, pokaz_do, m [nazwa, ilość, cena].",
+ "info": "Lista knajp do apki Jedzonko Wągrowiec. h = godziny [pon..nd], \"x\" = zamknięte, null = brak danych; m = menu [nazwa, cena]; glovo = adres sklepu w Glovo. dt = danie tygodnia/dnia {l?: nazwa np. \"Zestaw dnia\", t: opis, od, do: daty RRRR-MM-DD, cena?: tekst, src?: skąd}. dt.dni = stała promocja w wybrane dni tygodnia (0 = pon … 6 = nd). ms = źródło menu wpisanego ręcznie (automat Glovo go nie nadpisuje). swieta = catering świąteczny: n, typ, do (termin zamówień), odbior, uwagi, tel, mail, pokaz_do, m [nazwa, ilość, cena]. zamk = tekst przy lokalu tymczasowo zamkniętym (np. \"Zamknięte do odwołania\").",
  "knajpy": [
   {
    "n": "RejaNo1",
@@ -235,7 +235,8 @@
    "g": [
     52.81795,
     17.21115
-   ]
+   ],
+   "zamk": "Zamknięte do odwołania"
   },
   {
    "n": "McDonald's",
