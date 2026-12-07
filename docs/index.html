@@ -453,6 +453,17 @@ body{font-size:15px;-webkit-font-smoothing:antialiased}
 :root[data-theme="dark"] .xhead small{color:#4ade80}
 .xsec{font-weight:800;font-size:14px;margin:14px 0 2px;color:#15803d}
 :root[data-theme="dark"] .xsec{color:#4ade80}
+
+.xcard{padding:0;overflow:hidden}
+.xcard summary{list-style:none;display:flex;align-items:center;gap:10px;padding:14px 14px 14px 16px;cursor:pointer}
+.xcard summary::-webkit-details-marker{display:none}
+.xcard .xhead{flex:1;min-width:0}
+.xcard .xhead h3{margin:2px 0 6px;font-size:20px}
+.xcard .tags{margin:0}
+.xchev{width:24px;height:24px;flex:0 0 24px;color:var(--muted);transition:transform .2s}
+.xcard[open] .xchev{transform:rotate(180deg)}
+.xcard[open] summary{border-bottom:1px solid var(--line)}
+.xbody{padding:4px 16px 16px}
 </style>
 </head>
 <body>
@@ -560,7 +571,7 @@ body{font-size:15px;-webkit-font-smoothing:antialiased}
   <div class="foot">
     <span id="dataInfo">Lista sprawdzona w listopadzie 2026</span> · godziny wg Map Google · menu i ceny z Glovo (w lokalu bywa taniej)<br>
     <span id="hiddenInfo"></span>
-    <span class="ver">Wersja apki: 07.12.2026 12:02</span>
+    <span class="ver">Wersja apki: 07.12.2026 12:04</span>
   </div>
 
   <nav class="nav">
@@ -799,7 +810,7 @@ function render(){
   $("list").innerHTML=html;
   const tod=visibleAll().filter(p=>dtOn(p)||(p.t==="zabka"&&nightOK(p)));
   const xm=SWIETA.filter(o=>(!o.do||daysTo(o.do)>=0)&&(!o.pokaz_do||ymd()<=o.pokaz_do));
-  const xcards=xm.map(o=>`<div class="tcard xm" data-xmas="1"><small>🎄 ${esc(o.typ||"Catering świąteczny")}${o.do?` · zamów do ${dmy(o.do)}`:""}</small><b>${esc(o.n.replace(/ \(.*\)/,""))}</b><p>${esc(o.opis||"")}</p><span class="pr">Zobacz cennik</span></div>`).join("");
+  const xcards="";
   $("today").innerHTML=(mode!=="fav"&&!$("q").value&&cat==="wszystko"&&(tod.length||xcards))?`<h3>🔥 Dziś polecane</h3><div class="trow">${xcards}${tod.map(p=>{
     const fr=p.t==="zabka",st=status(p);
     return `<div class="tcard ${fr?"frog":""}" data-open="${esc(p.n)}"><small>${fr?"🐸 tylko teraz":esc(p.dt.l||"Danie tygodnia")} · ${st.t}</small><b>${esc(p.n.replace(/ \(.*\)/,""))}</b><p>${esc(fr?"Pizza Książula – Fat Peppa albo Fat Cheese":p.dt.t)}</p>${(fr?"24,99 zł":p.dt.cena)?`<span class="pr">${esc(fr?"24,99 zł":p.dt.cena)}</span>`:""}</div>`}).join("")}</div>`:"";
@@ -1130,9 +1141,12 @@ function renderXmas(){
     const left=o.do?daysTo(o.do):null;
     const dl=left==null?"":left<0?`<span class="pill closed"><i></i>Zamówienia zamknięte</span>`:left===0?`<span class="pill soon"><i></i>Ostatni dzień zamówień!</span>`:`<span class="pill ${left<=3?"soon":"open"}"><i></i>Zamówienia do ${dmy(o.do)} · zostało ${left} ${left===1?"dzień":"dni"}</span>`;
     const p=byName(o.n);
-    return `<div class="xcard">
-      <div class="xhead"><div><small>${esc(o.typ||"Catering świąteczny")}</small><h3>${esc(o.n)}</h3></div></div>
-      <div class="tags">${dl}</div>
+    const cnt=(o.m||[]).filter(r=>r.length>1).length;
+    return `<details class="xcard">
+      <summary><div class="xhead"><small>${esc(o.typ||"Catering świąteczny")}</small><h3>${esc(o.n)}</h3>
+        <div class="tags">${dl}<span class="tag menu">${cnt} pozycji</span></div></div>
+        <svg class="xchev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <div class="xbody">
       <div class="xinfo">
         ${o.odbior?`<div><b>Odbiór</b><span>${esc(o.odbior)}</span></div>`:""}
         ${o.tel?`<div><b>Telefon</b><span>${esc(o.tel)}</span></div>`:""}
@@ -1145,7 +1159,8 @@ function renderXmas(){
       </div>
       <div class="xmenu">${(o.m||[]).map(r=>r.length===1?`<div class="xsec">${esc(r[0])}</div>`:`<div class="mrow"><span>${esc(r[0])}${r[1]?`<em>${esc(r[1])}</em>`:""}</span><b>${esc(r[2])}</b></div>`).join("")}</div>
       ${p?`<button class="btn" data-open="${esc(p.n)}" style="width:100%;margin-top:10px">Zobacz restaurację</button>`:""}
-    </div>`}).join("")+`<div class="note" style="text-align:center;margin:16px 8px">Znasz inny catering świąteczny w Wągrowcu? Wyślij screena, a go dodam.</div>`;
+      </div>
+    </details>`}).join("")+`<div class="note" style="text-align:center;margin:16px 8px">Znasz inny catering świąteczny w Wągrowcu? Wyślij screena, a go dodam.</div>`;
 }
 xmasSetup();
 
